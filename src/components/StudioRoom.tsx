@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import StudioStory from "./StudioStory";
 import { STORIES } from "./studioStories";
@@ -158,6 +158,7 @@ const PAST_ASSETS: Asset[] = [
 ];
 
 type Era = "present" | "past";
+const FOUND_KEY = "mb-studio-found";
 const ERAS: Record<Era, { src: string; alt: string; assets: Asset[]; focusX: number }> = {
   present: {
     src: ROOM.src,
@@ -198,8 +199,10 @@ const preload = (src: string) => {
   return img.decode().catch(() => {});
 };
 
-function RoomAsset({ a, onOpen }: { a: Asset; onOpen?: (id: string) => void }) {
+function RoomAsset({ a, onOpen, found, onFind }: { a: Asset; onOpen?: (id: string) => void; found: boolean; onFind: (id: string) => void }) {
   const story = onOpen ? STORIES[a.id] : undefined;
+  // Objects without a story or caption yet still reward the click.
+  const note = a.note ?? (story || a.action ? undefined : `${a.label} · story coming soon`);
   const [idleReady, setIdleReady] = useState(!a.still);
   const [acting, setActing] = useState(false);
   const [hop, setHop] = useState(0);            // click count: replays the hop + caption
@@ -207,11 +210,11 @@ function RoomAsset({ a, onOpen }: { a: Asset; onOpen?: (id: string) => void }) {
   useEffect(() => () => { if (noteTimer.current) clearTimeout(noteTimer.current); }, []);
   // One caption at a time: opening one closes the others.
   useEffect(() => {
-    if (!a.note) return;
+    if (!note) return;
     const close = (e: Event) => { if ((e as CustomEvent<string>).detail !== a.id) setHop(0); };
     window.addEventListener("studio-note", close);
     return () => window.removeEventListener("studio-note", close);
-  }, [a.id, a.note]);
+  }, [a.id, note]);
   const showNote = () => {
     window.dispatchEvent(new CustomEvent("studio-note", { detail: a.id }));
     setHop((n) => n + 1);
@@ -276,21 +279,23 @@ function RoomAsset({ a, onOpen }: { a: Asset; onOpen?: (id: string) => void }) {
     ? <img key={actionSrc} src={actionSrc} alt="" draggable={false} />
     : <img key="idle" src={idleSrc} alt="" draggable={false} />;
 
-  if (!a.action && a.note && !story) {
+  const foundAttr = found ? "true" : "false";
+  if (!a.action && note && !story) {
     return (
       <button
         type="button"
         className="studio__asset studio__asset--interactive studio__asset--note"
         style={style}
         data-asset={a.id}
+        data-found={foundAttr}
         data-open={hop > 0 || undefined}
-        onClick={showNote}
+        onClick={() => { onFind(a.id); showNote(); }}
         onKeyDown={(e) => { if (e.key === "Escape") setHop(0); }}
-        aria-label={a.label}
+        aria-label={found ? a.label : `${a.label} (not found yet)`}
         aria-expanded={hop > 0}
       >
         <span key={hop} className={hop > 0 ? "studio__hop" : undefined} style={{ display: "block", width: "100%", height: "100%" }}>{img}</span>
-        {hop > 0 && <span className="studio__note" role="status">{a.note}</span>}
+        {hop > 0 && <span className="studio__note" role="status">{note}</span>}
       </button>
     );
   }
@@ -301,7 +306,8 @@ function RoomAsset({ a, onOpen }: { a: Asset; onOpen?: (id: string) => void }) {
         className="studio__asset studio__asset--interactive studio__asset--story"
         style={style}
         data-asset={a.id}
-        onClick={() => onOpen?.(a.id)}
+        data-found={foundAttr}
+        onClick={() => { onFind(a.id); onOpen?.(a.id); }}
         aria-haspopup="dialog"
         aria-label={`${a.label}: ${story.title}`}
         title={a.label}
@@ -310,13 +316,7 @@ function RoomAsset({ a, onOpen }: { a: Asset; onOpen?: (id: string) => void }) {
       </button>
     );
   }
-  if (!a.action) {
-    return (
-      <div className="studio__asset" style={style} data-asset={a.id} role="img" aria-label={a.label} title={a.label}>
-        {img}
-      </div>
-    );
-  }
+  if (!a.action) return null;
   return (
     <button
       type="button"
@@ -324,7 +324,8 @@ function RoomAsset({ a, onOpen }: { a: Asset; onOpen?: (id: string) => void }) {
       style={style}
       data-asset={a.id}
       data-acting={acting || undefined}
-      onClick={play}
+      data-found={foundAttr}
+      onClick={() => { onFind(a.id); play(); }}
       onPointerEnter={() => { if (!reduced) loadAction(); }}
       aria-label={acting ? `${a.label} is dancing` : `${a.label}${a.sleepy ? " is asleep" : ""}. ${a.action.cta}`}
     >
@@ -335,6 +336,30 @@ function RoomAsset({ a, onOpen }: { a: Asset; onOpen?: (id: string) => void }) {
     </button>
   );
 }
+
+// Every object in both rooms counts toward the discovery counter.
+const ALL_IDS = new Set([...ASSETS, ...PAST_ASSETS].map((a) => a.id));
+
+// Found objects live in localStorage (this browser only), read through
+// useSyncExternalStore so the prerendered page (everything grey) hydrates cleanly.
+// If storage is unavailable, progress is kept in memory for the visit.
+let memoryFound = "[]";
+const FOUND_EVENT = "studio-found";
+const readFound = () => { try { return localStorage.getItem(FOUND_KEY) ?? memoryFound; } catch { return memoryFound; } };
+const writeFound = (ids: string[]) => {
+  memoryFound = JSON.stringify(ids);
+  try { if (ids.length) localStorage.setItem(FOUND_KEY, memoryFound); else localStorage.removeItem(FOUND_KEY); } catch { /* memory only */ }
+  window.dispatchEvent(new Event(FOUND_EVENT));
+};
+const subscribeFound = (cb: () => void) => {
+  window.addEventListener(FOUND_EVENT, cb);
+  window.addEventListener("storage", cb);
+  return () => { window.removeEventListener(FOUND_EVENT, cb); window.removeEventListener("storage", cb); };
+};
+const parseFound = (raw: string) => {
+  try { const v = JSON.parse(raw); return new Set<string>(Array.isArray(v) ? v.filter((id) => ALL_IDS.has(id)) : []); }
+  catch { return new Set<string>(); }
+};
 
 export default function StudioRoom() {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -347,6 +372,21 @@ export default function StudioRoom() {
   const opener = useRef<HTMLElement | null>(null);
   const openStory = (id: string) => { opener.current = document.querySelector<HTMLElement>(`[data-asset="${id}"]`); setOpenId(id); };
   const closeStory = useCallback(() => { setOpenId(null); opener.current?.focus(); }, []);
+
+  // Discovery game: every object starts greyed out and turns to full colour once
+  // clicked. Progress is remembered in this browser only (a per-visitor nicety).
+  const foundRaw = useSyncExternalStore(subscribeFound, readFound, () => "[]");
+  const found = useMemo(() => parseFound(foundRaw), [foundRaw]);
+  const [justFinished, setJustFinished] = useState(false);
+  const find = useCallback((id: string) => {
+    const cur = parseFound(readFound());
+    if (cur.has(id)) return;
+    cur.add(id);
+    writeFound([...cur]);
+    if (cur.size === ALL_IDS.size) setJustFinished(true);
+  }, []);
+  const resetFound = () => { setJustFinished(false); writeFound([]); };
+  const roomFound = room.assets.filter((a) => found.has(a.id)).length;
 
   useEffect(() => {
     const sync = () => setEra(window.location.hash === "#past" ? "past" : "present");
@@ -448,8 +488,12 @@ export default function StudioRoom() {
 
         @media (prefers-reduced-motion: reduce) { .studio__zzz i { animation: none; opacity: 0.8; } }
 
+        .studio__hud {
+          position: absolute; z-index: 3; left: var(--gutter); top: clamp(16px, 3vw, 32px);
+          display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; max-width: calc(100% - 2 * var(--gutter) - 60px); pointer-events: none;
+        }
         .studio__label {
-          position: absolute; z-index: 2; left: var(--gutter); top: clamp(16px, 3vw, 32px); margin: 0; pointer-events: none;
+          margin: 0; pointer-events: none;
           font-family: var(--font-body); font-weight: 800; font-size: clamp(14px, 1.5vw, 22px);
           letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink);
         }
@@ -494,15 +538,76 @@ export default function StudioRoom() {
         .studio[data-era="past"] .studio__era svg { transform: scaleX(-1); }
         .studio[data-era="past"] .studio__era:hover svg { transform: scaleX(-1) rotate(-30deg); }
         .studio__era-tag {
-          position: absolute; z-index: 2; left: var(--gutter); top: calc(clamp(16px, 3vw, 32px) + clamp(22px, 2.2vw, 32px)); margin: 0; pointer-events: none;
+          order: 3; flex-basis: 100%; margin: 0; pointer-events: none;
           font-family: var(--font-body); font-size: clamp(11px, 0.95vw, 13px); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bauhaus-blue);
         }
         @media (max-width: 560px) { .studio__era-text { display: none; } .studio__era { padding: 10px; } }
         ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.6s; }
+
+        /* discovery counter: one compact pill beside the title */
+        .studio__count {
+          display: inline-flex; align-items: center; gap: 10px; padding: 5px 10px 5px 12px;
+          border: 2px solid var(--ink); border-radius: 999px; background: var(--cream);
+          box-shadow: 2px 2px 0 var(--ink); pointer-events: auto; font-family: var(--font-body); color: var(--ink);
+        }
+        .studio__count-num { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
+        .studio__count-num strong { font-family: var(--font-display); font-size: 17px; letter-spacing: 0; color: var(--bauhaus-red); }
+        .studio__count-num span { font-size: 12px; letter-spacing: 0; margin-right: 4px; }
+        .studio__count-bar { width: clamp(56px, 7vw, 110px); height: 9px; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; background: #fff; }
+        .studio__count-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--bauhaus-red), var(--bauhaus-yellow), var(--bauhaus-blue)); transition: width 0.6s cubic-bezier(0.22,1,0.36,1); }
+        .studio__count[data-complete] { background: var(--bauhaus-yellow); }
+        .studio__count-reset {
+          width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer;
+          font: 800 14px/1 var(--font-body); color: var(--ink); opacity: 0.5; transition: opacity 0.2s, transform 0.3s;
+        }
+        .studio__count-reset:hover { opacity: 1; transform: rotate(-90deg); }
+        .studio__count-reset:focus-visible { outline: 2px solid var(--bauhaus-blue); outline-offset: 2px; opacity: 1; }
+        .studio__toast {
+          position: absolute; z-index: 4; left: 50%; bottom: 16px; transform: translateX(-50%); margin: 0; pointer-events: none;
+          padding: 8px 16px; border: 2px solid var(--ink); border-radius: 999px; background: var(--cream); color: var(--ink);
+          box-shadow: 3px 3px 0 var(--ink); white-space: nowrap; max-width: calc(100% - 32px); overflow: hidden; text-overflow: ellipsis;
+          font: 800 12px/1.2 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; animation: studioToast 0.5s cubic-bezier(0.22,1,0.36,1);
+        }
+        .studio__toast[data-pan] { bottom: 56px; }
+        .studio__toast--done { background: var(--bauhaus-yellow); }
+        @keyframes studioToast { from { opacity: 0; transform: translate(-50%, 10px) } }
+        @media (max-width: 560px) { .studio__toast { font-size: 10px; letter-spacing: 0.06em; } }
+
+        /* greyed out until found; colour floods in on the first click */
+        .studio__asset img { transition: filter 0.6s ease; }
+        .studio__asset[data-found="false"] img { filter: grayscale(1) contrast(0.85) brightness(1.08) opacity(0.7); }
+        .studio__asset[data-found="false"]:hover img,
+        .studio__asset[data-found="false"]:focus-visible img {
+          filter: grayscale(0.55) opacity(0.9) drop-shadow(0 0 2px rgba(255,255,255,0.95)) drop-shadow(0 0 10px rgba(251,191,36,0.75)) drop-shadow(0 0 22px rgba(251,191,36,0.4));
+        }
+        .studio__asset[data-found="true"] img { animation: studioReveal 0.7s ease; }
+        @keyframes studioReveal { 0% { filter: saturate(2.2) brightness(1.12) } 100% { filter: none } }
+        @media (prefers-reduced-motion: reduce) { .studio__asset[data-found="true"] img { animation: none } }
       `}</style>
 
-      <h1 id="studio-title" className="studio__label"><span>✦</span> Interactive Studio</h1>
-      {era === "past" && <p className="studio__era-tag">A look into the past</p>}
+      <div className="studio__hud">
+        <h1 id="studio-title" className="studio__label"><span>✦</span> Interactive Studio</h1>
+        {era === "past" && <p className="studio__era-tag">A look into the past</p>}
+        <div
+          className="studio__count"
+          data-complete={found.size === ALL_IDS.size || undefined}
+          title={`${roomFound} of ${room.assets.length} found in this room`}
+        >
+          <p className="studio__count-num" aria-live="polite">
+            <strong>{found.size}</strong><span>/{ALL_IDS.size}</span> found
+          </p>
+          <div className="studio__count-bar" role="progressbar" aria-label="Objects found" aria-valuemin={0} aria-valuemax={ALL_IDS.size} aria-valuenow={found.size}>
+            <i style={{ width: `${(found.size / ALL_IDS.size) * 100}%` }} />
+          </div>
+          {found.size > 0 && (
+            <button type="button" className="studio__count-reset" onClick={resetFound} aria-label="Reset found objects" title="Start over">↺</button>
+          )}
+        </div>
+      </div>
+      {found.size === 0 && <p className="studio__toast" data-pan={canPan || undefined}>✦ Click every object to bring the room to colour</p>}
+      {justFinished && found.size === ALL_IDS.size && (
+        <p className="studio__toast studio__toast--done" data-pan={canPan || undefined} role="status">✦ You found all {ALL_IDS.size}. Thanks for exploring!</p>
+      )}
 
       <button
         type="button"
@@ -530,7 +635,7 @@ export default function StudioRoom() {
             fetchPriority="high"
             draggable={false}
           />
-          {room.assets.map((a) => <RoomAsset key={a.id} a={a} onOpen={openStory} />)}
+          {room.assets.map((a) => <RoomAsset key={a.id} a={a} onOpen={openStory} found={found.has(a.id)} onFind={find} />)}
         </div>
       </div>
 
