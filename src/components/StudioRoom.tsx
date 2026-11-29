@@ -124,6 +124,8 @@ const ASSETS: Asset[] = [
   // Coat stand in the front-left corner (drawn last, in front) with the motion-capture suit hanging on it
   { id: "coat-stand", label: "Coat stand", x: 0, y: 458, w: 146, h: 470, src: "/studio/objects/coat-stand-7356f0c5.webp" },
   { id: "mocap-suit", label: "Motion-capture suit", x: 36.4, y: 495.6, w: 90.8, h: 272.6, src: "/studio/objects/mocap-suit-ef3481b7.webp" },
+  // ISO 2026 T-shirt draped over the coat stand's right hook
+  { id: "iso-shirt", label: "ISO 2026 T-shirt: The World Is Ours", x: 96, y: 466, w: 80, h: 259, src: "/studio/objects/iso-shirt-8e33aeb5.webp" },
   // Symsys cap hanging on the coat stand's left hook
   { id: "symsys-cap", label: "Symsys cap", x: 8, y: 452, w: 72, h: 89, src: "/studio/objects/symsys-cap-62a868ff.webp" },
 ];
