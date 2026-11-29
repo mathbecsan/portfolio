@@ -106,6 +106,7 @@ const ASSETS: Asset[] = [
   { id: "peru-flag", label: "Peruvian flag", x: 1602, y: 485, w: 52, h: 73.8, src: "/studio/objects/peru-flag-068d00f0.webp" },
   // Sofa: plush on the left cushion, letters on the right
   { id: "plush", label: "Sonic plush", x: 584.0, y: 528.3, w: 112, h: 111.7, src: "/studio/objects/plush-30768680.webp" },
+  { id: "board-game", label: "Tabletop game", x: 700, y: 578, w: 118, h: 63.2, src: "/studio/objects/board-game-d7c7f4e1.webp" },
   { id: "letter", label: "Letter from a mentor", x: 820.0, y: 556.7, w: 80, h: 83.3, src: "/studio/objects/letter-d2f5b815.webp" },
   { id: "envelope", label: "Sealed envelope", x: 921.0, y: 603.2, w: 58, h: 36.8, src: "/studio/objects/envelope-c560ea45.webp" },
   // Electric guitar leaning against Reachy's pedestal, beside the sofa's right arm
@@ -275,7 +276,7 @@ function RoomAsset({ a, onOpen }: { a: Asset; onOpen?: (id: string) => void }) {
     ? <img key={actionSrc} src={actionSrc} alt="" draggable={false} />
     : <img key="idle" src={idleSrc} alt="" draggable={false} />;
 
-  if (!a.action && a.note) {
+  if (!a.action && a.note && !story) {
     return (
       <button
         type="button"
@@ -529,7 +530,7 @@ export default function StudioRoom() {
             fetchPriority="high"
             draggable={false}
           />
-          {room.assets.map((a) => <RoomAsset key={a.id} a={a} onOpen={era === "present" ? openStory : undefined} />)}
+          {room.assets.map((a) => <RoomAsset key={a.id} a={a} onOpen={openStory} />)}
         </div>
       </div>
 

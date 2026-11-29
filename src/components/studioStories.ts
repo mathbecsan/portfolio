@@ -1,8 +1,8 @@
 /* Pop-up stories for the Interactive Studio: what each object opens when clicked.
  * Keyed by asset id (see ASSETS in StudioRoom.tsx). Media lives in /public/studio/stories/
- * (content-hashed). Edit `title` and `text` freely; keep them to a line or two. */
+ * (content-hashed); for "youtube" media, `src` is the video id. Edit `title` and `text` freely. */
 
-export type StoryMedia = { type: "image" | "video"; src: string; poster?: string; w: number; h: number; alt: string };
+export type StoryMedia = { type: "image" | "video" | "youtube"; src: string; poster?: string; w: number; h: number; alt: string };
 export type Story = { title: string; text: string; media: StoryMedia[] };
 
 export const STORIES: Record<string, Story> = {
@@ -67,6 +67,7 @@ export const STORIES: Record<string, Story> = {
     text: "Chicha morada, Peru's purple-corn drink, shared around the table.",
     media: [
       { type: "image", src: "/studio/stories/chicha-morada-1fa1d5ad.webp", w: 1200, h: 900, alt: "Mathias and others at a table in a Peruvian restaurant" },
+      { type: "image", src: "/studio/stories/chicha-morada-2-dff4e750.webp", w: 1024, h: 768, alt: "Mathias and friends at a waterfront table" },
     ],
   },
   badge: {
@@ -151,6 +152,37 @@ export const STORIES: Record<string, Story> = {
     text: "Building in virtual reality: I worked at Stanford's Virtual Human Interaction Lab.",
     media: [
       { type: "image", src: "/studio/stories/vr-headset-bf928998.webp", w: 1200, h: 716, alt: "A wooden mannequin standing in a virtual reality scene" },
+    ],
+  },
+  "origami-humanoid": {
+    title: "Giant origami",
+    text: "A time-lapse of folding one giant sheet of paper, from the first crease to the finished figure.",
+    media: [
+      { type: "video", src: "/studio/stories/origami-video-f26d5207.mp4", poster: "/studio/stories/origami-video-poster-a5c0efb2.webp", w: 464, h: 832, alt: "Time-lapse of two people folding a giant sheet of paper on the floor" },
+    ],
+  },
+  "board-game": {
+    title: "Tabletop game: AI futures",
+    text: "A card game about steering AI: train or stay safe, push the doom track up or keep it down.",
+    media: [
+      { type: "image", src: "/studio/stories/board-game-4-78e8097c.webp", w: 1200, h: 900, alt: "The game laid out on a table: cards, tokens and the doom track" },
+      { type: "image", src: "/studio/stories/board-game-1-22a3293d.webp", w: 1200, h: 900, alt: "Round summary and Export Controls cards" },
+      { type: "image", src: "/studio/stories/board-game-2-d8418088.webp", w: 1200, h: 900, alt: "Aligned and Accelerationist cards next to a stack of 404 cards" },
+      { type: "image", src: "/studio/stories/board-game-3-ccf0e13f.webp", w: 1200, h: 900, alt: "Train and Safe cards with orange tokens" },
+    ],
+  },
+  "postcard-lighthouse": {
+    title: "Moments from home",
+    text: "A collage of moments from Peru: family, mountains, markets and old streets.",
+    media: [
+      { type: "image", src: "/studio/stories/picture-1-wall-7d7fece9.webp", w: 960, h: 1200, alt: "A photo collage of family, landscapes and streets in Peru" },
+    ],
+  },
+  monitor: {
+    title: "Music waveform visualization",
+    text: "Visualizing music waveforms with FL Studio and 3D imagery, from my YouTube channel.",
+    media: [
+      { type: "youtube", src: "Ue30f29NB2o", w: 16, h: 9, alt: "Music Waveform Visualization Using FL Studio and 3D Imagery" },
     ],
   },
 };

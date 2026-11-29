@@ -21,6 +21,21 @@ function Media({ m }: { m: StoryMedia }) {
     v.play().catch(() => { v.muted = true; setMuted(true); v.play().catch(() => {}); });
   }, [m.src]);
 
+  if (m.type === "youtube") {
+    // Privacy-friendly embed; the click that opened the pop-up allows autoplay with sound.
+    return (
+      <div className="story__media" style={{ aspectRatio: "16 / 9" }}>
+        <iframe
+          key={m.src}
+          src={`https://www.youtube-nocookie.com/embed/${m.src}?autoplay=1&rel=0&playsinline=1&modestbranding=1`}
+          title={m.alt}
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowFullScreen
+          style={{ width: "100%", height: "100%", border: 0, display: "block" }}
+        />
+      </div>
+    );
+  }
   if (m.type === "video") {
     return (
       <div className="story__media" style={{ aspectRatio: `${m.w} / ${m.h}` }}>
