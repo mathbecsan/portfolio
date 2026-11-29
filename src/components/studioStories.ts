@@ -78,8 +78,8 @@ export const STORIES: Record<string, Story> = {
     ],
   },
   "iso-shirt": {
-    title: "International Student Orientation 2026",
-    text: "“The World Is Ours”: the shirt from Stanford's International Student Orientation.",
+    title: "I designed the ISO 2026 shirt",
+    text: "“The World Is Ours”: the shirt I designed for Stanford's International Student Orientation, worn by around 200 international freshmen.",
     media: [
       { type: "image", src: "/studio/stories/iso-tshirt-54439b9f.webp", w: 900, h: 1200, alt: "Red ISO 2026 T-shirt reading The World Is Ours" },
       { type: "image", src: "/studio/stories/iso-tshirt-2-fcb1f484.webp", w: 900, h: 1200, alt: "Back of the ISO T-shirt with country names" },
@@ -183,6 +183,27 @@ export const STORIES: Record<string, Story> = {
     text: "Visualizing music waveforms with FL Studio and 3D imagery, from my YouTube channel.",
     media: [
       { type: "youtube", src: "Ue30f29NB2o", w: 16, h: 9, alt: "Music Waveform Visualization Using FL Studio and 3D Imagery" },
+    ],
+  },
+  "flag-bunting": {
+    title: "International Student Orientation",
+    text: "Around 200 international freshmen from 50 countries wore the T-shirt I designed at ISO, one of the best designs the event has used.",
+    media: [
+      { type: "image", src: "/studio/stories/iso-team-a74f8c12.webp", w: 1200, h: 859, alt: "The ISO team in red \u201cThe World Is Ours\u201d T-shirts outside the Bechtel International Center" },
+    ],
+  },
+  recipe: {
+    title: "Peruvian food, coast to coast",
+    text: "Inviting friends, and getting invited, to Peruvian restaurants around California and New York: a taste of home I love to share.",
+    media: [
+      { type: "image", src: "/studio/stories/peru-food-2-c0635b01.webp", w: 900, h: 1200, alt: "A friend behind a tray of ceviches" },
+      { type: "image", src: "/studio/stories/peru-food-6-7e010e9f.webp", w: 900, h: 1200, alt: "Lomo saltado with rice" },
+      { type: "image", src: "/studio/stories/peru-food-7-0dff39cc.webp", w: 900, h: 1200, alt: "Arroz con mariscos" },
+      { type: "image", src: "/studio/stories/peru-food-5-94347c41.webp", w: 900, h: 1200, alt: "A friend at a Peruvian restaurant, amazed by the food" },
+      { type: "image", src: "/studio/stories/peru-food-1-a2ec0808.webp", w: 1200, h: 900, alt: "A seafood rice dish in a skillet" },
+      { type: "image", src: "/studio/stories/peru-food-8-af382e80.webp", w: 900, h: 1200, alt: "Ceviche with scallops and sweet potato" },
+      { type: "image", src: "/studio/stories/peru-food-3-5ad59d08.webp", w: 1200, h: 900, alt: "Two shared plates on the table" },
+      { type: "image", src: "/studio/stories/peru-food-4-e2ed9663.webp", w: 900, h: 1200, alt: "The storefront of a Peruvian restaurant" },
     ],
   },
 };
