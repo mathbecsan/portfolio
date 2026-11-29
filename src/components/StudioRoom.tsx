@@ -337,7 +337,7 @@ function RoomAsset({ a, onOpen, found, onFind }: { a: Asset; onOpen?: (id: strin
   );
 }
 
-// Every object in both rooms counts toward the discovery counter.
+// Ids from both rooms (used to drop stale saved ids); each room is counted separately.
 const ALL_IDS = new Set([...ASSETS, ...PAST_ASSETS].map((a) => a.id));
 
 // Found objects live in localStorage (this browser only), read through
@@ -377,16 +377,24 @@ export default function StudioRoom() {
   // clicked. Progress is remembered in this browser only (a per-visitor nicety).
   const foundRaw = useSyncExternalStore(subscribeFound, readFound, () => "[]");
   const found = useMemo(() => parseFound(foundRaw), [foundRaw]);
-  const [justFinished, setJustFinished] = useState(false);
+  // Each room keeps its own count; "justFinished" remembers which room was just completed.
+  const [justFinished, setJustFinished] = useState<Era | null>(null);
   const find = useCallback((id: string) => {
     const cur = parseFound(readFound());
     if (cur.has(id)) return;
     cur.add(id);
     writeFound([...cur]);
-    if (cur.size === ALL_IDS.size) setJustFinished(true);
-  }, []);
-  const resetFound = () => { setJustFinished(false); writeFound([]); };
+    if (room.assets.every((a) => cur.has(a.id))) setJustFinished(era);
+  }, [room, era]);
+  // Reset clears only the room you are in.
+  const resetFound = () => {
+    const ids = new Set(room.assets.map((a) => a.id));
+    setJustFinished(null);
+    writeFound([...parseFound(readFound())].filter((id) => !ids.has(id)));
+  };
   const roomFound = room.assets.filter((a) => found.has(a.id)).length;
+  const roomTotal = room.assets.length;
+  const roomDone = roomFound === roomTotal;
 
   useEffect(() => {
     const sync = () => setEra(window.location.hash === "#past" ? "past" : "present");
@@ -588,25 +596,23 @@ export default function StudioRoom() {
       <div className="studio__hud">
         <h1 id="studio-title" className="studio__label"><span>✦</span> Interactive Studio</h1>
         {era === "past" && <p className="studio__era-tag">A look into the past</p>}
-        <div
-          className="studio__count"
-          data-complete={found.size === ALL_IDS.size || undefined}
-          title={`${roomFound} of ${room.assets.length} found in this room`}
-        >
+        <div className="studio__count" data-complete={roomDone || undefined}>
           <p className="studio__count-num" aria-live="polite">
-            <strong>{found.size}</strong><span>/{ALL_IDS.size}</span> found
+            <strong>{roomFound}</strong><span>/{roomTotal}</span> found
           </p>
-          <div className="studio__count-bar" role="progressbar" aria-label="Objects found" aria-valuemin={0} aria-valuemax={ALL_IDS.size} aria-valuenow={found.size}>
-            <i style={{ width: `${(found.size / ALL_IDS.size) * 100}%` }} />
+          <div className="studio__count-bar" role="progressbar" aria-label={`Objects found in the ${era === "past" ? "past room" : "studio"}`} aria-valuemin={0} aria-valuemax={roomTotal} aria-valuenow={roomFound}>
+            <i style={{ width: `${(roomFound / roomTotal) * 100}%` }} />
           </div>
-          {found.size > 0 && (
-            <button type="button" className="studio__count-reset" onClick={resetFound} aria-label="Reset found objects" title="Start over">↺</button>
+          {roomFound > 0 && (
+            <button type="button" className="studio__count-reset" onClick={resetFound} aria-label="Reset found objects in this room" title="Start over">↺</button>
           )}
         </div>
       </div>
-      {found.size === 0 && <p className="studio__toast" data-pan={canPan || undefined}>✦ Click every object to bring the room to colour</p>}
-      {justFinished && found.size === ALL_IDS.size && (
-        <p className="studio__toast studio__toast--done" data-pan={canPan || undefined} role="status">✦ You found all {ALL_IDS.size}. Thanks for exploring!</p>
+      {roomFound === 0 && <p className="studio__toast" data-pan={canPan || undefined}>✦ Click every object to bring the room to colour</p>}
+      {justFinished === era && roomDone && (
+        <p className="studio__toast studio__toast--done" data-pan={canPan || undefined} role="status">
+          ✦ You found all {roomTotal} {era === "past" ? "in the past" : "in the studio"}{era === "present" ? ". Now take a look into the past!" : ". Thanks for exploring!"}
+        </p>
       )}
 
       <button
