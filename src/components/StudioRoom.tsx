@@ -46,6 +46,7 @@ type Asset = {
   sleepy?: boolean;       // show floating "z z z" while idle
   clipBottom?: number;    // room-px y below which the asset is hidden (e.g. behind the sofa)
   note?: string;          // makes the asset clickable: it hops and shows this caption
+  decor?: boolean;        // plain furniture: always in colour, not clickable, not counted
 };
 
 // Reachy Mini stands on the white pedestal between the sofa and the desk.
@@ -129,7 +130,7 @@ const ASSETS: Asset[] = [
   { id: "sneakers", label: "Sneakers", x: 615.0, y: 845.7, w: 150, h: 84.3, src: "/studio/objects/sneakers-6ab51ba8.webp" },
   { id: "dumbbells", label: "Dumbbells", x: 162, y: 855.1, w: 104, h: 74.9, src: "/studio/objects/dumbbells-88b8bb72.webp" },
   // Coat stand in the front-left corner (drawn last, in front) with the motion-capture suit hanging on it
-  { id: "coat-stand", label: "Coat stand", x: 0, y: 458, w: 146, h: 470, src: "/studio/objects/coat-stand-7356f0c5.webp" },
+  { id: "coat-stand", label: "Coat stand", x: 0, y: 458, w: 146, h: 470, src: "/studio/objects/coat-stand-7356f0c5.webp", decor: true },
   { id: "mocap-suit", label: "Motion-capture suit", x: 36.4, y: 495.6, w: 90.8, h: 272.6, src: "/studio/objects/mocap-suit-ef3481b7.webp" },
   // ISO 2026 T-shirt draped over the coat stand's right hook
   { id: "iso-shirt", label: "ISO 2026 T-shirt: The World Is Ours", x: 96, y: 466, w: 80, h: 259, src: "/studio/objects/iso-shirt-8e33aeb5.webp" },
@@ -287,6 +288,9 @@ function RoomAsset({ a, onOpen, found, onFind }: { a: Asset; onOpen?: (id: strin
     ? <img key={actionSrc} src={actionSrc} alt="" draggable={false} />
     : <img key="idle" src={idleSrc} alt="" draggable={false} />;
 
+  if (a.decor) {
+    return <div className="studio__asset studio__asset--decor" style={style} data-asset={a.id} aria-hidden="true">{img}</div>;
+  }
   const foundAttr = found ? "true" : "false";
   if (!a.action && note && !story) {
     return (
@@ -346,7 +350,7 @@ function RoomAsset({ a, onOpen, found, onFind }: { a: Asset; onOpen?: (id: strin
 }
 
 // Ids from both rooms (used to drop stale saved ids); each room is counted separately.
-const ALL_IDS = new Set([...ASSETS, ...PAST_ASSETS].map((a) => a.id));
+const ALL_IDS = new Set([...ASSETS, ...PAST_ASSETS].filter((a) => !a.decor).map((a) => a.id));
 
 // Found objects live in localStorage (this browser only), read through
 // useSyncExternalStore so the prerendered page (everything grey) hydrates cleanly.
@@ -392,7 +396,7 @@ export default function StudioRoom() {
     if (cur.has(id)) return;
     cur.add(id);
     writeFound([...cur]);
-    if (room.assets.every((a) => cur.has(a.id))) setJustFinished(era);
+    if (room.assets.every((a) => a.decor || cur.has(a.id))) setJustFinished(era);
   }, [room, era]);
   // Reset clears only the room you are in.
   const resetFound = () => {
@@ -400,8 +404,8 @@ export default function StudioRoom() {
     setJustFinished(null);
     writeFound([...parseFound(readFound())].filter((id) => !ids.has(id)));
   };
-  const roomFound = room.assets.filter((a) => found.has(a.id)).length;
-  const roomTotal = room.assets.length;
+  const roomFound = room.assets.filter((a) => !a.decor && found.has(a.id)).length;
+  const roomTotal = room.assets.filter((a) => !a.decor).length;
   const roomDone = roomFound === roomTotal;
 
   useEffect(() => {
@@ -482,6 +486,7 @@ export default function StudioRoom() {
         .studio__asset { transition: transform 0.35s cubic-bezier(0.22,1,0.36,1); transform-origin: 50% 100%; }
         .studio__asset--interactive:not([data-acting]):hover { transform: translateY(-2%) scale(1.03); }
         .studio__asset:not(.studio__asset--interactive):hover { transform: translateY(-3%) scale(1.04); }
+        .studio__asset--decor { pointer-events: none; }   /* furniture: no hover, no glow, clicks pass through */
         /* soft warm glow that follows the object's outline on hover / keyboard focus */
         .studio__asset img { transition: filter 0.3s ease; }
         .studio__asset:hover img,
