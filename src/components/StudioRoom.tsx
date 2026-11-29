@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { flushSync } from "react-dom";
 
 /* ── Interactive Studio room ────────────────────────────────────────────
  * A full-bleed illustrated room that we furnish one asset group at a time.
@@ -118,8 +119,45 @@ const ASSETS: Asset[] = [
   { id: "mocap-suit", label: "Motion-capture suit", x: 36.4, y: 495.6, w: 90.8, h: 272.6, src: "/studio/objects/mocap-suit-ef3481b7.webp" },
 ];
 
-// Horizontal point (room pixels) the mobile view starts centred on — Reachy for now.
-const FOCUS_X = 1112;
+// ── "A look into the past" ─────────────────────────────────────────────
+// A second, sparser version of the room: a bed, an empty shelf, a folding table
+// and chair. Same artwork size as the present room, so assets use the same
+// room-pixel coordinates. The room image holds the furniture only; the objects
+// below sit on top of it, placed to match the reference layout.
+const P = "/studio/past";
+const PAST_ASSETS: Asset[] = [
+  // Bookshelf: subject books on the second shelf, stacks on the third and bottom shelves
+  { id: "past-books", label: "Mathematics, Physics and Computer Science books", x: 693.4, y: 380, w: 77.2, h: 102, src: `${P}/books-upright-d5debaeb.webp` },
+  { id: "past-book-stack", label: "Stack of books", x: 709.6, y: 538, w: 108.9, h: 64, src: `${P}/book-stack-73178e4b.webp` },
+  { id: "past-book-stack-low", label: "Another stack of books", x: 690.7, y: 657, w: 110.6, h: 65, src: `${P}/book-stack-73178e4b.webp` },
+  // Folding table: thermos, notebook, laptop, pencil pot, printer
+  { id: "past-thermos", label: "Thermos", x: 1043.5, y: 394, w: 32, h: 117, src: `${P}/thermos-622a6e9d.webp` },
+  { id: "past-notebook", label: "Spiral notebook", x: 1076, y: 482.4, w: 76, h: 35.6, src: `${P}/notebook-5c592bfc.webp` },
+  { id: "past-laptop", label: "First laptop", x: 1135, y: 395.4, w: 176, h: 129.6, src: `${P}/laptop-948bae38.webp` },
+  { id: "past-pencil-pot", label: "Pencil pot", x: 1319.5, y: 420, w: 45.1, h: 96, src: `${P}/pencil-pot-a40046ba.webp` },
+  { id: "past-printer", label: "Printer", x: 1377.8, y: 426, w: 123.4, h: 92, src: `${P}/printer-d7b3467b.webp` },
+  // Charger hanging under the table
+  { id: "past-power-cable", label: "Laptop charger", x: 1080, y: 530, w: 200, h: 167.6, src: `${P}/power-cable-f2ddcf54.webp` },
+  // Floor, right: moving boxes with a bundle of jumper wires on top
+  { id: "past-boxes", label: "Moving boxes", x: 1501.7, y: 662, w: 152.6, h: 90, src: `${P}/boxes-7043c609.webp` },
+  { id: "past-jumper-wires", label: "Jumper wires", x: 1512, y: 651.8, w: 68, h: 24.2, src: `${P}/jumper-wires-7a4b008e.webp` },
+];
+
+type Era = "present" | "past";
+const ERAS: Record<Era, { src: string; alt: string; assets: Asset[]; focusX: number }> = {
+  present: {
+    src: ROOM.src,
+    alt: "An illustrated Bauhaus-style studio: a sideboard, a sofa, a coffee table on a rug, a pedestal, a desk and chair, and a window looking out on Stanford's Hoover Tower.",
+    assets: ASSETS,
+    focusX: 1112, // Reachy
+  },
+  past: {
+    src: "/studio/past/room-past-c5a3157e.webp",
+    alt: "The same room in the past: a single bed with a blue blanket, an empty bookshelf, a small window, and a folding table with a red folding chair.",
+    assets: PAST_ASSETS,
+    focusX: 794, // the empty shelf
+  },
+};
 
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
@@ -235,28 +273,55 @@ function RoomAsset({ a }: { a: Asset }) {
 export default function StudioRoom() {
   const stageRef = useRef<HTMLDivElement>(null);
   const [canPan, setCanPan] = useState(false);
+  // The present room is what everyone sees; "#past" (or the button) opens the past.
+  const [era, setEra] = useState<Era>("present");
+  const room = ERAS[era];
+
+  useEffect(() => {
+    const sync = () => setEra(window.location.hash === "#past" ? "past" : "present");
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+
+  // Warm the past room so the switch is instant.
+  useEffect(() => { const t = setTimeout(() => preload(ERAS.past.src), 1500); return () => clearTimeout(t); }, []);
+
+  const toggleEra = () => {
+    const next: Era = era === "present" ? "past" : "present";
+    const go = () => {
+      flushSync(() => setEra(next)); // commit inside the view transition so it captures the new room
+      history.replaceState(null, "", next === "past" ? "#past" : window.location.pathname + window.location.search);
+    };
+    // Cross-fade between the two rooms where the browser supports it.
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    if (doc.startViewTransition && !prefersReducedMotion()) doc.startViewTransition(go);
+    else go();
+  };
 
   // On narrow/portrait screens the room is wider than the viewport: start the
-  // view centred on the newest asset (FOCUS_X) and let people swipe to explore.
+  // view centred on the room's focus point and let people swipe to explore.
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
+    let first = true;
     const update = () => {
       const overflow = stage.scrollWidth - stage.clientWidth;
       const pans = getComputedStyle(stage).overflowX === "auto" && overflow > 40;
       setCanPan(pans);
-      if (pans && stage.scrollLeft === 0) {
-        const target = (FOCUS_X / ROOM.w) * stage.scrollWidth - stage.clientWidth / 2;
+      if (pans && (first || stage.scrollLeft === 0)) {
+        const target = (room.focusX / ROOM.w) * stage.scrollWidth - stage.clientWidth / 2;
         stage.scrollLeft = Math.max(0, Math.min(overflow, target));
       }
+      first = false;
     };
     update();
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
-  }, []);
+  }, [room.focusX]);
 
   return (
-    <section className="studio" aria-labelledby="studio-title">
+    <section className="studio" aria-labelledby="studio-title" data-era={era}>
       <style>{`
         .studio { position: relative; margin-top: var(--site-nav-h); height: calc(100svh - var(--site-nav-h)); min-height: 320px; background: ${ROOM.wall}; }
         .studio__stage { position: absolute; inset: 0; overflow: hidden; }
@@ -325,22 +390,61 @@ export default function StudioRoom() {
           white-space: nowrap; animation: studioHint 4s ease forwards;
         }
         @keyframes studioHint { 0%, 70% { opacity: 1 } 100% { opacity: 0 } }
+
+        /* era switch: "A look into the past" / "Back to the present" */
+        .studio__era {
+          position: absolute; z-index: 3; right: var(--gutter); top: clamp(12px, 2.6vw, 28px);
+          display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 12px;
+          border: 2px solid var(--ink); border-radius: 999px; background: var(--cream); color: var(--ink);
+          box-shadow: 3px 3px 0 var(--ink); cursor: pointer;
+          font-family: var(--font-body); font-weight: 800; font-size: clamp(11px, 1vw, 13px); letter-spacing: 0.1em; text-transform: uppercase;
+          transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+        }
+        .studio__era:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); background: #fff; }
+        .studio__era:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+        .studio__era:focus-visible { outline: 3px solid var(--bauhaus-blue); outline-offset: 3px; }
+        .studio__era svg { width: 18px; height: 18px; flex: none; transition: transform 0.5s cubic-bezier(0.22,1,0.36,1); }
+        .studio__era:hover svg { transform: rotate(-30deg); }
+        .studio[data-era="past"] .studio__era svg { transform: scaleX(-1); }
+        .studio[data-era="past"] .studio__era:hover svg { transform: scaleX(-1) rotate(-30deg); }
+        .studio__era-tag {
+          position: absolute; z-index: 2; left: var(--gutter); top: calc(clamp(16px, 3vw, 32px) + clamp(22px, 2.2vw, 32px)); margin: 0; pointer-events: none;
+          font-family: var(--font-body); font-size: clamp(11px, 0.95vw, 13px); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bauhaus-blue);
+        }
+        @media (max-width: 560px) { .studio__era-text { display: none; } .studio__era { padding: 10px; } }
+        ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.6s; }
       `}</style>
 
       <h1 id="studio-title" className="studio__label"><span>✦</span> Interactive Studio</h1>
+      {era === "past" && <p className="studio__era-tag">A look into the past</p>}
+
+      <button
+        type="button"
+        className="studio__era"
+        onClick={toggleEra}
+        aria-pressed={era === "past"}
+        aria-label={era === "past" ? "Back to the present studio" : "A look into the past: see the room as it used to be"}
+      >
+        {/* rewind clock */}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v4.5h4.5" /><path d="M12 7.5V12l3 2" />
+        </svg>
+        <span className="studio__era-text">{era === "past" ? "Back to the present" : "A look into the past"}</span>
+      </button>
 
       <div className="studio__stage" ref={stageRef}>
         <div className="studio__scene">
           <img
+            key={room.src}
             className="studio__room"
-            src={ROOM.src}
-            alt="An illustrated Bauhaus-style studio: a sideboard, a sofa, a coffee table on a rug, a pedestal, a desk and chair, and a window looking out on Stanford's Hoover Tower."
+            src={room.src}
+            alt={room.alt}
             width={ROOM.w}
             height={ROOM.h}
             fetchPriority="high"
             draggable={false}
           />
-          {ASSETS.map((a) => <RoomAsset key={a.id} a={a} />)}
+          {room.assets.map((a) => <RoomAsset key={a.id} a={a} />)}
         </div>
       </div>
 
