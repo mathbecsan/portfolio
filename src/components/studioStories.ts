@@ -221,9 +221,9 @@ export const STORIES: Record<string, Story> = {
   },
   tablet: {
     title: "Kawsay Ripuy · Short film",
-    text: "My short film, Kawsay Ripuy, playing at double speed. Open it on YouTube for the full experience.",
+    text: "My animated short film, sped up 8×: the whole four-minute story in 30 seconds. The full version, with narration, is on my YouTube channel.",
     media: [
-      { type: "youtube", src: "GQHVI6H8Aig", w: 16, h: 9, rate: 2, alt: "Kawsay Ripuy - Official Short Film" },
+      { type: "video", src: "/studio/stories/kawsay-ripuy-fast-78c18410.mp4", poster: "/studio/stories/kawsay-ripuy-fast-poster-fe5add68.webp", w: 960, h: 540, alt: "Kawsay Ripuy, sped up: a boy in a plaid shirt in a dim room, then mountains and stars" },
     ],
   },
 };
