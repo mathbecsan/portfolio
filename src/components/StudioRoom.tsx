@@ -19,8 +19,10 @@ import { STORIES } from "./studioStories";
  *
  * Reachy clips were built from Downloads/reachy_150_transparent_images
  * (frames 1–14 asleep, 15–121 awake/dancing, 122–135 dozing off again):
- *   sleep: frames 1–7,10–12 ping-pong   img2webp -loop 0 -mixed -q 82 -m 6 -d 90 …
- *   dance: frames 13–135, played once   img2webp -loop 1 -mixed -q 82 -m 6 -d 42 …   (24 fps)
+ *   sleep: frames 1–7,10–12 with two blended in-betweens per pair, ping-pong (54 frames)
+ *          img2webp -loop 0 -mixed -q 70 -m 6 -d 30 …   (~33 fps, same 1.6 s breath)
+ *   dance: frames 13–135, played once   img2webp -loop 1 -mixed -q 82 -m 6 -d 28 …   (~36 fps, 3.4 s)
+ *   The source folder is gone; frames were re-extracted from the previous WebPs.
  */
 
 const ROOM = { w: 1672, h: 941, src: "/studio/room-empty-d65d6a4b.webp", wall: "#FCEEDF" };
@@ -30,6 +32,7 @@ type Action = {
   durationMs: number;     // frames × frame delay
   still?: string;         // shown instead of the animation for reduced motion
   cta: string;            // accessible hint read by screen readers, e.g. "Wake me up!"
+  storyAtMs?: number;     // open the object's story this far into the performance (default: when it ends)
 };
 
 type Asset = {
@@ -56,12 +59,13 @@ const ASSETS: Asset[] = [
     y: 556 - 217 * REACHY_SCALE,
     w: 192 * REACHY_SCALE,
     h: 224 * REACHY_SCALE,
-    src: "/studio/reachy-sleep-c5b692d6.webp",
+    src: "/studio/reachy-sleep-d2ab66e4.webp",
     still: "/studio/reachy-still-5e4e5a38.webp",
     sleepy: true,
     action: {
-      src: "/studio/reachy-dance-073d30a4.webp",
-      durationMs: 123 * 42,
+      src: "/studio/reachy-dance-af47aeb7.webp",
+      durationMs: 123 * 28,
+      storyAtMs: 2000,
       still: "/studio/reachy-awake-36123216.webp",
       cta: "Wake me up!",
     },
@@ -250,7 +254,8 @@ function RoomAsset({ a, onOpen, found, onFind }: { a: Asset; onOpen?: (id: strin
   }, [a.src, a.still, reduced]);
 
   // Tidy up the timer and the last object URL.
-  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  const storyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); if (storyTimer.current) clearTimeout(storyTimer.current); }, []);
   useEffect(() => () => { if (actionUrl) URL.revokeObjectURL(actionUrl); }, [actionUrl]);
 
   const play = async () => {
@@ -263,8 +268,11 @@ function RoomAsset({ a, onOpen, found, onFind }: { a: Asset; onOpen?: (id: strin
       setActionUrl(blob ? URL.createObjectURL(blob) : `${a.action.src}?play=${Date.now()}`);
       ms = a.action.durationMs;
     }
-    // after the performance, open the object's story (e.g. Reachy dances first, then the pop-up appears)
-    timer.current = setTimeout(() => { setActing(false); setActionUrl(null); if (story) onOpen?.(a.id); }, ms);
+    // Open the object's story partway through (or at the end of) the performance,
+    // e.g. Reachy dances for ~2 s, then the pop-up appears while it finishes.
+    const storyAt = Math.min(ms, reduced ? ms : (a.action.storyAtMs ?? ms));
+    if (story) storyTimer.current = setTimeout(() => onOpen?.(a.id), storyAt);
+    timer.current = setTimeout(() => { setActing(false); setActionUrl(null); }, ms);
   };
 
   const style: CSSProperties = {
