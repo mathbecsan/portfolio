@@ -9,7 +9,24 @@ import type { Story, StoryMedia } from "./studioStories";
 
 function Media({ m }: { m: StoryMedia }) {
   const vid = useRef<HTMLVideoElement>(null);
+  const yt = useRef<HTMLIFrameElement>(null);
   const [muted, setMuted] = useState(false);
+  const speedTimer = useRef<ReturnType<typeof setInterval> | null>(null);
+  useEffect(() => () => { if (speedTimer.current) clearInterval(speedTimer.current); }, []);
+
+  // The YouTube player only accepts commands once it is ready, so keep asking for
+  // the faster playback rate for a few seconds after the iframe loads.
+  const speedUp = () => {
+    const send = (func: string, args: unknown[] = []) =>
+      yt.current?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+    let tries = 0;
+    if (speedTimer.current) clearInterval(speedTimer.current);
+    speedTimer.current = setInterval(() => {
+      send("setPlaybackRate", [m.rate]);
+      if (++tries > 16 && speedTimer.current) clearInterval(speedTimer.current);
+    }, 500);
+    yt.current?.contentWindow?.postMessage(JSON.stringify({ event: "listening" }), "*");
+  };
 
   // The click that opened the pop-up lets the video play with sound. If the
   // browser still refuses (e.g. strict autoplay settings), play muted and
@@ -23,11 +40,14 @@ function Media({ m }: { m: StoryMedia }) {
 
   if (m.type === "youtube") {
     // Privacy-friendly embed; the click that opened the pop-up allows autoplay with sound.
+    // With `rate`, the player is sped up through YouTube's iframe API (YouTube caps it at 2×).
     return (
       <div className="story__media" style={{ aspectRatio: "16 / 9" }}>
         <iframe
           key={m.src}
-          src={`https://www.youtube-nocookie.com/embed/${m.src}?autoplay=1&rel=0&playsinline=1&modestbranding=1`}
+          ref={yt}
+          onLoad={m.rate ? speedUp : undefined}
+          src={`https://www.youtube-nocookie.com/embed/${m.src}?autoplay=1&rel=0&playsinline=1&modestbranding=1${m.rate ? "&enablejsapi=1" : ""}`}
           title={m.alt}
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen

@@ -2,7 +2,7 @@
  * Keyed by asset id (see ASSETS in StudioRoom.tsx). Media lives in /public/studio/stories/
  * (content-hashed); for "youtube" media, `src` is the video id. Edit `title` and `text` freely. */
 
-export type StoryMedia = { type: "image" | "video" | "youtube"; src: string; poster?: string; w: number; h: number; alt: string };
+export type StoryMedia = { type: "image" | "video" | "youtube"; src: string; poster?: string; w: number; h: number; alt: string; rate?: number };
 export type Story = { title: string; text: string; media: StoryMedia[] };
 
 export const STORIES: Record<string, Story> = {
@@ -204,6 +204,26 @@ export const STORIES: Record<string, Story> = {
       { type: "image", src: "/studio/stories/peru-food-8-af382e80.webp", w: 900, h: 1200, alt: "Ceviche with scallops and sweet potato" },
       { type: "image", src: "/studio/stories/peru-food-3-5ad59d08.webp", w: 1200, h: 900, alt: "Two shared plates on the table" },
       { type: "image", src: "/studio/stories/peru-food-4-e2ed9663.webp", w: 900, h: 1200, alt: "The storefront of a Peruvian restaurant" },
+    ],
+  },
+  sketchbook: {
+    title: "Nightfall · Concept sketches",
+    text: "My hand-drawn concepts for Nightfall, our narrative platformer: the original Infinity Train, Butch, Mara and the Conductor.",
+    media: [
+      { type: "image", src: "/studio/stories/nightfall-train-97b920a5.webp", w: 768, h: 506, alt: "Pencil sketch of the Infinity Train interior" },
+      { type: "image", src: "/studio/stories/nightfall-butch-8d34d7c6.webp", w: 1200, h: 680, alt: "Character sheet of Butch with facial expressions" },
+      { type: "image", src: "/studio/stories/nightfall-mara-7fcd31c8.webp", w: 1001, h: 1200, alt: "Character sheet of Mara" },
+      { type: "image", src: "/studio/stories/nightfall-conductor-8edd12f2.webp", w: 1200, h: 902, alt: "Sketches of the Conductor and train creatures" },
+      { type: "image", src: "/studio/stories/nightfall-cars-6cf16f31.webp", w: 1200, h: 948, alt: "Train cars sketch, each car a different world" },
+      { type: "image", src: "/studio/stories/nightfall-map-458cd6e7.webp", w: 1200, h: 848, alt: "Concept map of puzzles, exploration and dialogue" },
+      { type: "image", src: "/studio/stories/nightfall-shield-7b6c78d7.webp", w: 1200, h: 822, alt: "Sketch of the camouflage shield mechanic" },
+    ],
+  },
+  tablet: {
+    title: "Kawsay Ripuy · Short film",
+    text: "My short film, Kawsay Ripuy, playing at double speed. Open it on YouTube for the full experience.",
+    media: [
+      { type: "youtube", src: "GQHVI6H8Aig", w: 16, h: 9, rate: 2, alt: "Kawsay Ripuy - Official Short Film" },
     ],
   },
 };
