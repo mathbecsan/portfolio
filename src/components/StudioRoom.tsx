@@ -106,6 +106,8 @@ const ASSETS: Asset[] = [
   { id: "plush", label: "Sonic plush", x: 584.0, y: 528.3, w: 112, h: 111.7, src: "/studio/objects/plush-30768680.webp" },
   { id: "letter", label: "Letter from a mentor", x: 820.0, y: 556.7, w: 80, h: 83.3, src: "/studio/objects/letter-d2f5b815.webp" },
   { id: "envelope", label: "Sealed envelope", x: 921.0, y: 603.2, w: 58, h: 36.8, src: "/studio/objects/envelope-c560ea45.webp" },
+  // Electric guitar leaning against Reachy's pedestal, beside the sofa's right arm
+  { id: "guitar", label: "Electric guitar", x: 968, y: 470, w: 107, h: 260, src: "/studio/objects/guitar-ad70b93a.webp" },
   // Coffee table (y≈780): back row, then front row
   { id: "chicha-morada", label: "Bottle of chicha morada", x: 436, y: 703, w: 30, h: 82.4, src: "/studio/objects/chicha-morada-6b5f717c.webp" },
   { id: "origami-dog", label: "Origami dog", x: 514, y: 705.3, w: 92, h: 79.7, src: "/studio/objects/origami-dog-e3f3ffcb.webp" },
@@ -124,8 +126,6 @@ const ASSETS: Asset[] = [
   { id: "mocap-suit", label: "Motion-capture suit", x: 36.4, y: 495.6, w: 90.8, h: 272.6, src: "/studio/objects/mocap-suit-ef3481b7.webp" },
   // Symsys cap hanging on the coat stand's left hook
   { id: "symsys-cap", label: "Symsys cap", x: 8, y: 452, w: 72, h: 89, src: "/studio/objects/symsys-cap-62a868ff.webp" },
-  // Electric guitar leaning against the desk, in front of the pedestal and chair
-  { id: "guitar", label: "Electric guitar", x: 1152, y: 450, w: 119.5, h: 290, src: "/studio/objects/guitar-ad70b93a.webp" },
 ];
 
 // ── "A look into the past" ─────────────────────────────────────────────
