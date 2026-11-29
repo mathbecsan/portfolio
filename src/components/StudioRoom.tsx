@@ -1,6 +1,8 @@
 "use client";
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
+import StudioStory from "./StudioStory";
+import { STORIES } from "./studioStories";
 
 /* ── Interactive Studio room ────────────────────────────────────────────
  * A full-bleed illustrated room that we furnish one asset group at a time.
@@ -195,7 +197,8 @@ const preload = (src: string) => {
   return img.decode().catch(() => {});
 };
 
-function RoomAsset({ a }: { a: Asset }) {
+function RoomAsset({ a, onOpen }: { a: Asset; onOpen?: (id: string) => void }) {
+  const story = onOpen ? STORIES[a.id] : undefined;
   const [idleReady, setIdleReady] = useState(!a.still);
   const [acting, setActing] = useState(false);
   const [hop, setHop] = useState(0);            // click count: replays the hop + caption
@@ -256,7 +259,8 @@ function RoomAsset({ a }: { a: Asset }) {
       setActionUrl(blob ? URL.createObjectURL(blob) : `${a.action.src}?play=${Date.now()}`);
       ms = a.action.durationMs;
     }
-    timer.current = setTimeout(() => { setActing(false); setActionUrl(null); }, ms);
+    // after the performance, open the object's story (e.g. Reachy dances first, then the pop-up appears)
+    timer.current = setTimeout(() => { setActing(false); setActionUrl(null); if (story) onOpen?.(a.id); }, ms);
   };
 
   const style: CSSProperties = {
@@ -286,6 +290,22 @@ function RoomAsset({ a }: { a: Asset }) {
       >
         <span key={hop} className={hop > 0 ? "studio__hop" : undefined} style={{ display: "block", width: "100%", height: "100%" }}>{img}</span>
         {hop > 0 && <span className="studio__note" role="status">{a.note}</span>}
+      </button>
+    );
+  }
+  if (!a.action && story) {
+    return (
+      <button
+        type="button"
+        className="studio__asset studio__asset--interactive studio__asset--story"
+        style={style}
+        data-asset={a.id}
+        onClick={() => onOpen?.(a.id)}
+        aria-haspopup="dialog"
+        aria-label={`${a.label}: ${story.title}`}
+        title={a.label}
+      >
+        {img}
       </button>
     );
   }
@@ -321,6 +341,11 @@ export default function StudioRoom() {
   // The present room is what everyone sees; "#past" (or the button) opens the past.
   const [era, setEra] = useState<Era>("present");
   const room = ERAS[era];
+  // Story pop-up: which object is open, and the element to return focus to on close.
+  const [openId, setOpenId] = useState<string | null>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const openStory = (id: string) => { opener.current = document.querySelector<HTMLElement>(`[data-asset="${id}"]`); setOpenId(id); };
+  const closeStory = useCallback(() => { setOpenId(null); opener.current?.focus(); }, []);
 
   useEffect(() => {
     const sync = () => setEra(window.location.hash === "#past" ? "past" : "present");
@@ -504,11 +529,12 @@ export default function StudioRoom() {
             fetchPriority="high"
             draggable={false}
           />
-          {room.assets.map((a) => <RoomAsset key={a.id} a={a} />)}
+          {room.assets.map((a) => <RoomAsset key={a.id} a={a} onOpen={era === "present" ? openStory : undefined} />)}
         </div>
       </div>
 
       {canPan && <p className="studio__hint" aria-hidden="true">← Swipe to explore →</p>}
+      {openId && STORIES[openId] && <StudioStory story={STORIES[openId]} onClose={closeStory} />}
     </section>
   );
 }

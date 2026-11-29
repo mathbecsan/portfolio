@@ -1,0 +1,156 @@
+/* Pop-up stories for the Interactive Studio: what each object opens when clicked.
+ * Keyed by asset id (see ASSETS in StudioRoom.tsx). Media lives in /public/studio/stories/
+ * (content-hashed). Edit `title` and `text` freely; keep them to a line or two. */
+
+export type StoryMedia = { type: "image" | "video"; src: string; poster?: string; w: number; h: number; alt: string };
+export type Story = { title: string; text: string; media: StoryMedia[] };
+
+export const STORIES: Record<string, Story> = {
+  reachy: {
+    title: "Reachy Mini · Human-robot interaction",
+    text: "At Stanford's Human Perception Lab I work on multimodal human-robot interaction. My honors thesis asks whether robots like Reachy can make language learning more meaningful.",
+    media: [
+      { type: "video", src: "/studio/stories/reachy-7d665a41.mp4", poster: "/studio/stories/reachy-poster-8ab56866.webp", w: 478, h: 850, alt: "Mathias sitting at a table with Reachy Mini" },
+    ],
+  },
+  "mocap-suit": {
+    title: "Connection · Motion capture",
+    text: "Stephanie Zhao and I improvised a duet in motion-capture suits, then turned it into a short film about two strangers finding a shared rhythm.",
+    media: [
+      { type: "video", src: "/studio/stories/mocap-suit-9f2cb549.mp4", poster: "/studio/stories/mocap-suit-poster-de7794cd.webp", w: 720, h: 792, alt: "Two dancers in motion-capture suits, with their live 3D skeletons below" },
+    ],
+  },
+  headphones: {
+    title: "Seeing a voice",
+    text: "An animation of the vocal tract singing along, word by word: a place where music meets the science of speech.",
+    media: [
+      { type: "video", src: "/studio/stories/headphones-05377374.mp4", poster: "/studio/stories/headphones-poster-ba34604c.webp", w: 720, h: 900, alt: "Animated cross-section of a head showing the tongue and lips forming sung words" },
+    ],
+  },
+  vinyl: {
+    title: "Composing music",
+    text: "From the timeline in my music software to a live room: I compose and produce my own music.",
+    media: [
+      { type: "video", src: "/studio/stories/music-player-84826116.mp4", poster: "/studio/stories/music-player-poster-cbff3899.webp", w: 720, h: 900, alt: "A music production session on screen next to footage of a performance" },
+    ],
+  },
+  plush: {
+    title: "Building a game",
+    text: "A Sonic-inspired 3D platformer I've been building: running, jumping and collecting rings.",
+    media: [
+      { type: "video", src: "/studio/stories/sonic-gameplay-461dc819.mp4", poster: "/studio/stories/sonic-gameplay-poster-1db07606.webp", w: 960, h: 574, alt: "Gameplay of a blue character running through a 3D level" },
+    ],
+  },
+  "printer-3d": {
+    title: "3D printing",
+    text: "Fresh off the 3D printer: a little blue dog with a red bow.",
+    media: [
+      { type: "image", src: "/studio/stories/3d-print-bc52ab8a.webp", w: 675, h: 1200, alt: "A blue 3D-printed dog wearing a red ribbon" },
+    ],
+  },
+  camera: {
+    title: "Behind the camera",
+    text: "Lights, tripod, interview: setting up a shoot for one of my films.",
+    media: [
+      { type: "image", src: "/studio/stories/camera-action-4678926d.webp", w: 1024, h: 768, alt: "An interview being filmed with studio lights and a camera on a tripod" },
+    ],
+  },
+  projector: {
+    title: "Filmmaking",
+    text: "Framing a scene inside an elevator. Every short film starts with a shot like this.",
+    media: [
+      { type: "image", src: "/studio/stories/filmaking-shot-eca1f012.webp", w: 1200, h: 900, alt: "Filming an actor in an elevator with a camera on a tripod" },
+    ],
+  },
+  "chicha-morada": {
+    title: "A taste of home",
+    text: "Chicha morada, Peru's purple-corn drink, shared around the table.",
+    media: [
+      { type: "image", src: "/studio/stories/chicha-morada-1fa1d5ad.webp", w: 1200, h: 900, alt: "Mathias and others at a table in a Peruvian restaurant" },
+    ],
+  },
+  badge: {
+    title: "Stanford Medicine · Biomedical Data Science",
+    text: "My badge as a Program Assistant in the School of Medicine's Biomedical Data Science department.",
+    media: [
+      { type: "image", src: "/studio/stories/id-card-table-40b51f26.webp", w: 1200, h: 900, alt: "Stanford Medicine ID badge: Biomedical Data Science, Program Assistant" },
+    ],
+  },
+  "iso-shirt": {
+    title: "International Student Orientation 2026",
+    text: "“The World Is Ours”: the shirt from Stanford's International Student Orientation.",
+    media: [
+      { type: "image", src: "/studio/stories/iso-tshirt-54439b9f.webp", w: 900, h: 1200, alt: "Red ISO 2026 T-shirt reading The World Is Ours" },
+      { type: "image", src: "/studio/stories/iso-tshirt-2-fcb1f484.webp", w: 900, h: 1200, alt: "Back of the ISO T-shirt with country names" },
+    ],
+  },
+  llama: {
+    title: "Animal friends",
+    text: "Up close with a new friend.",
+    media: [
+      { type: "image", src: "/studio/stories/llama-plushie-2020f1d3.webp", w: 1200, h: 1200, alt: "Mathias smiling while holding a sloth" },
+    ],
+  },
+  "origami-dog": {
+    title: "Origami",
+    text: "Dogs, peacocks and birds: folding paper, one crease at a time.",
+    media: [
+      { type: "image", src: "/studio/stories/origami-cocker-be074cd9.webp", w: 900, h: 1200, alt: "Origami dog on a shelf" },
+      { type: "image", src: "/studio/stories/origami-1-237cd957.webp", w: 1200, h: 954, alt: "White origami peacock" },
+      { type: "image", src: "/studio/stories/origami-2-db95455f.webp", w: 528, h: 960, alt: "Blue and white origami bird" },
+      { type: "image", src: "/studio/stories/origami-3-f6968f8b.webp", w: 839, h: 960, alt: "Purple origami bird" },
+      { type: "image", src: "/studio/stories/origami-4-d0f1c262.webp", w: 960, h: 690, alt: "Origami dog and peacock among flowers" },
+      { type: "image", src: "/studio/stories/origami-5-e45d475c.webp", w: 960, h: 528, alt: "White origami bird" },
+    ],
+  },
+  "peru-flag": {
+    title: "Peru",
+    text: "Holding the Peruvian flag at Machu Picchu. Home, always.",
+    media: [
+      { type: "image", src: "/studio/stories/peru-flag-2dbbd66b.webp", w: 886, h: 882, alt: "Mathias holding the Peruvian flag in front of Machu Picchu" },
+      { type: "image", src: "/studio/stories/picture-wall-3-34918236.webp", w: 1200, h: 799, alt: "A group of friends holding the Peruvian flag on Stanford's campus" },
+    ],
+  },
+  "postcard-archway": {
+    title: "Research poster · AISES",
+    text: "Presenting “Empowering Digitally Disadvantaged Languages”: community-led terminology and policy research for inclusive digital standards.",
+    media: [
+      { type: "image", src: "/studio/stories/picture-2-wall-4264c8f5.webp", w: 900, h: 1200, alt: "Mathias next to his research poster at the AISES conference" },
+    ],
+  },
+  "postcard-mountain": {
+    title: "Peruvians at Stanford",
+    text: "Celebrating with friends and the Peruvian flag on campus.",
+    media: [
+      { type: "image", src: "/studio/stories/picture-wall-3-34918236.webp", w: 1200, h: 799, alt: "A group of friends holding the Peruvian flag under Stanford's arcades" },
+    ],
+  },
+  plant: {
+    title: "School days",
+    text: "Before Stanford: school days back home.",
+    media: [
+      { type: "image", src: "/studio/stories/plant-89b53c79.webp", w: 1152, h: 864, alt: "Mathias in a school uniform in a classroom with a potted plant" },
+    ],
+  },
+  calendar: {
+    title: "Wata Killakuna 2024",
+    text: "A Quechua calendar (“Wata Killakuna”, the months of the year) that keeps my language and Andean culture close.",
+    media: [
+      { type: "image", src: "/studio/stories/quechua-calendar-cfebb63a.webp", w: 900, h: 1200, alt: "Mathias holding the Wata Killakuna 2024 calendar" },
+    ],
+  },
+  "symsys-cap": {
+    title: "SymSys Advising Fellow",
+    text: "As a first-gen international student and SymSys Advising Fellow, I help make Symbolic Systems a little more accessible.",
+    media: [
+      { type: "image", src: "/studio/stories/symsys-cap-e5968ec0.webp", w: 898, h: 910, alt: "Mathias's SymSys Advising Fellow profile" },
+    ],
+  },
+  "vr-headset": {
+    title: "Virtual Human Interaction Lab",
+    text: "Building in virtual reality: I worked at Stanford's Virtual Human Interaction Lab.",
+    media: [
+      { type: "image", src: "/studio/stories/vr-headset-bf928998.webp", w: 1200, h: 716, alt: "A wooden mannequin standing in a virtual reality scene" },
+    ],
+  },
+};
