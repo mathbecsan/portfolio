@@ -68,6 +68,7 @@ const ASSETS: Asset[] = [
   // ── Room objects (Downloads/Assets for Playground + its assets/ subfolder) ──
   // Listed in paint order: wall → shelves → sideboard → desk → sofa → coffee table → floor → coat stands.
   // Wall: geometric print and pinned postcards
+  { id: "flag-bunting", label: "String of flags", x: 660, y: 46, w: 520, h: 100.2, src: "/studio/objects/flag-bunting-2a677c1f.webp" },
   { id: "print", label: "Geometric print", x: 708, y: 172, w: 140, h: 193.0, src: "/studio/objects/print-19ad0dd1.webp" },
   { id: "postcard-lighthouse", label: "Lighthouse postcard", x: 866, y: 262, w: 72, h: 67.9, src: "/studio/objects/postcard-lighthouse-68545016.webp" },
   { id: "postcard-archway", label: "Archway postcard", x: 952, y: 298, w: 62, h: 67.4, src: "/studio/objects/postcard-archway-cecc32d3.webp" },
@@ -95,15 +96,18 @@ const ASSETS: Asset[] = [
   // Desk (y≈525–600): creative setup
   { id: "pencil-pot", label: "Pencil pot", x: 1210, y: 490.5, w: 36, h: 77.5, src: "/studio/objects/pencil-pot-a8e80d02.webp" },
   { id: "monitor", label: "Computer monitor", x: 1285, y: 440.8, w: 130, h: 111.2, src: "/studio/objects/monitor-296ecfce.webp" },
+  { id: "calendar", label: "Wata Killakuna 2024 desk calendar", x: 1250, y: 512, w: 66, h: 53.6, src: "/studio/objects/calendar-99cfdad2.webp" },
   { id: "tablet", label: "Drawing tablet", x: 1311, y: 516.1, w: 108, h: 61.9, src: "/studio/objects/tablet-e66de9b7.webp" },
   { id: "stylus", label: "Stylus", x: 1440, y: 519.9, w: 24, h: 55.1, src: "/studio/objects/stylus-055980ac.webp" },
   { id: "printer-3d", label: "3D printer", x: 1506, y: 432.4, w: 108, h: 129.6, src: "/studio/objects/printer-3d-5abe6156.webp" },
   { id: "circuit-board", label: "Circuit board", x: 1489, y: 555.2, w: 92, h: 42.8, src: "/studio/objects/circuit-board-54e37958.webp" },
+  { id: "peru-flag", label: "Peruvian flag", x: 1602, y: 485, w: 52, h: 73.8, src: "/studio/objects/peru-flag-068d00f0.webp" },
   // Sofa: plush on the left cushion, letters on the right
   { id: "plush", label: "Sonic plush", x: 584.0, y: 528.3, w: 112, h: 111.7, src: "/studio/objects/plush-30768680.webp" },
   { id: "letter", label: "Letter from a mentor", x: 820.0, y: 556.7, w: 80, h: 83.3, src: "/studio/objects/letter-d2f5b815.webp" },
   { id: "envelope", label: "Sealed envelope", x: 921.0, y: 603.2, w: 58, h: 36.8, src: "/studio/objects/envelope-c560ea45.webp" },
   // Coffee table (y≈780): back row, then front row
+  { id: "chicha-morada", label: "Bottle of chicha morada", x: 436, y: 703, w: 30, h: 82.4, src: "/studio/objects/chicha-morada-6b5f717c.webp" },
   { id: "origami-dog", label: "Origami dog", x: 514, y: 705.3, w: 92, h: 79.7, src: "/studio/objects/origami-dog-e3f3ffcb.webp" },
   { id: "mug", label: "Mug of tea", x: 871, y: 735.9, w: 58, h: 49.1, src: "/studio/objects/mug-d6f2d260.webp" },
   { id: "house-key", label: "House key", x: 1038, y: 757, w: 64, h: 51, src: "/studio/objects/house-key-0ecfefa9.webp" },
@@ -118,6 +122,10 @@ const ASSETS: Asset[] = [
   // Coat stand in the front-left corner (drawn last, in front) with the motion-capture suit hanging on it
   { id: "coat-stand", label: "Coat stand", x: 0, y: 458, w: 146, h: 470, src: "/studio/objects/coat-stand-7356f0c5.webp" },
   { id: "mocap-suit", label: "Motion-capture suit", x: 36.4, y: 495.6, w: 90.8, h: 272.6, src: "/studio/objects/mocap-suit-ef3481b7.webp" },
+  // Symsys cap hanging on the coat stand's left hook
+  { id: "symsys-cap", label: "Symsys cap", x: 8, y: 452, w: 72, h: 89, src: "/studio/objects/symsys-cap-62a868ff.webp" },
+  // Electric guitar leaning against the desk, in front of the pedestal and chair
+  { id: "guitar", label: "Electric guitar", x: 1152, y: 450, w: 119.5, h: 290, src: "/studio/objects/guitar-ad70b93a.webp" },
 ];
 
 // ── "A look into the past" ─────────────────────────────────────────────
