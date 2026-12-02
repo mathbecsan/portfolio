@@ -22,6 +22,10 @@ export default function FootageExplorer({ items, base }: { items: FootageItem[];
   const [f, setF] = useState<"all" | FootageCat>("all");
   const grid = useRef<HTMLDivElement>(null);
   const shown = f === "all" ? items : items.filter((i) => i.cats.includes(f));
+  /* "All" is grouped by each clip's first category, so the library reads in order; a filter shows one flat group. */
+  const groups = f === "all"
+    ? FILTERS.slice(1).map((x) => ({ id: x.id, label: x.label, items: items.filter((i) => i.cats[0] === x.id) })).filter((g) => g.items.length)
+    : [{ id: f, label: FILTERS.find((x) => x.id === f)!.label, items: shown }];
   const count = (id: "all" | FootageCat) => (id === "all" ? items.length : items.filter((i) => i.cats.includes(id)).length);
 
   useEffect(() => {
@@ -41,16 +45,23 @@ export default function FootageExplorer({ items, base }: { items: FootageItem[];
         ))}
       </div>
       <p className="fx__status" aria-live="polite">{shown.length} clip{shown.length === 1 ? "" : "s"}{f === "all" ? "" : ` · ${FILTERS.find((x) => x.id === f)?.label}`}</p>
-      <div className="fx__grid" ref={grid}>
-        {shown.map((i) => (
-          <figure key={i.v} className={`fx__card${i.wide ? " is-wide" : ""}`}>
-            <video src={`${base}/${i.v}.mp4`} poster={`${base}/${i.p}.jpg`} controls playsInline preload="none" muted={!i.sound} aria-label={i.title} />
-            <figcaption>
-              <span className="fx__meta">{i.src}{i.speed ? ` · ${i.speed}` : ""}{i.sound ? "" : " · no sound"}</span>
-              <b>{i.title}</b>
-              <span>{i.cap}</span>
-            </figcaption>
-          </figure>
+      <div ref={grid}>
+        {groups.map((g) => (
+          <section key={g.id} className="fx__group" aria-label={g.label}>
+            {f === "all" ? <h3 className="fx__h">{g.label} <span>{g.items.length}</span></h3> : null}
+            <div className="fx__grid">
+              {g.items.map((i) => (
+                <figure key={i.v} className={`fx__card${i.wide ? " is-wide" : ""}`}>
+                  <video src={`${base}/${i.v}.mp4`} poster={`${base}/${i.p}.jpg`} controls playsInline preload="none" muted={!i.sound} aria-label={i.title} />
+                  <figcaption>
+                    <span className="fx__meta">{i.src}{i.speed ? ` · ${i.speed}` : ""}{i.sound ? "" : " · no sound"}</span>
+                    <b>{i.title}</b>
+                    <span>{i.cap}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
         ))}
       </div>
       <style>{`
@@ -62,8 +73,13 @@ export default function FootageExplorer({ items, base }: { items: FootageItem[];
         .fx__bar button[aria-pressed="true"] { background: var(--ink); color: var(--gita, #D4E43A); }
         .fx__bar button:focus-visible { outline: 3px solid var(--bauhaus-blue); outline-offset: 2px; }
         .fx__status { margin: 14px 0 0; font-family: var(--font-geist-mono), monospace; font-size: 12px; color: rgba(31,41,55,0.65); }
-        .fx__grid { margin-top: 14px; columns: 4 230px; column-gap: clamp(12px, 1.6vw, 20px); }
-        .fx__card { break-inside: avoid; margin: 0 0 clamp(14px, 1.8vw, 22px); border: 2px solid var(--ink); background: #FFFDF7; }
+        .fx__group + .fx__group { margin-top: clamp(28px, 4vw, 44px); }
+        .fx__h { margin: 18px 0 0; padding-top: 10px; border-top: 2px solid var(--ink); font-family: var(--font-body); font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+        .fx__h span { font-family: var(--font-geist-mono), monospace; font-weight: 500; opacity: 0.6; }
+        .fx__grid { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); grid-auto-flow: dense; gap: clamp(12px, 1.6vw, 20px); align-items: start; }
+        .fx__card.is-wide { grid-column: span 2; }
+        @media (max-width: 520px) { .fx__grid { grid-template-columns: 1fr; } .fx__card.is-wide { grid-column: auto; } }
+        .fx__card { border: 2px solid var(--ink); background: #FFFDF7; }
         .fx__card video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #000; }
         .fx__card.is-wide video { aspect-ratio: 16 / 9; }
         .fx__card video:focus-visible { outline: 3px solid var(--bauhaus-blue); outline-offset: -3px; }

@@ -171,8 +171,8 @@ export function CaseStudyStyles() {
       .cs-four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); align-items: start; }
       @media (max-width: 900px) { .cs-two, .cs-three { grid-template-columns: 1fr; } .cs-four { grid-template-columns: 1fr 1fr; } }
       .cs-card { border: 2px solid var(--ink); background: #FFFDF7; padding: clamp(20px, 2.4vw, 30px); box-shadow: 6px 6px 0 var(--c, var(--ink)); }
-      .cs-card .cs-p { font-size: 16px; margin-bottom: 0; }
-      .cs-card__tag { display: inline-block; margin-bottom: 12px; padding: 4px 10px; background: var(--c, var(--ink)); color: #fff; font-family: var(--font-body); font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+      .cs-card .cs-p, .cs-sec--ink .cs-card .cs-p { font-size: 16px; margin-bottom: 0; color: rgba(31,41,55,0.88); }
+      .cs-card__tag { display: inline-block; margin-bottom: 12px; padding: 4px 10px; background: var(--c, var(--ink)); color: var(--tc, #fff); font-family: var(--font-body); font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
 
       /* story arc */
       .cs-arc { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 2px solid var(--ink); }

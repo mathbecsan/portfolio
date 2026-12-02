@@ -434,7 +434,7 @@ export default function GitaCaseStudy() {
             ["It waits instead of searching", "When it lost me, it didn't go looking. It held its place and turned a little, and it resumed only when I walked back into a clear line in front of it. That's a sensible, safe default, but it means someone like me has to come back and get it.", "var(--bauhaus-blue)"],
             ["Every stop was silent", "Nothing told me it had stopped. From across the room, “lost you”, “waiting for you” and “finished” look identical: a still yellow shell. That's the clearest case for the sound cues in the reflection below.", "var(--bauhaus-red)"],
           ].map(([t, d, c]) => (
-            <div key={t} className="cs-card" style={{ "--c": c } as CSSProperties}><span className="cs-card__tag">{t}</span><p className="cs-p">{d}</p></div>
+            <div key={t} className="cs-card" style={{ "--c": c, "--tc": c === GITA ? "var(--ink)" : "#fff" } as CSSProperties}><span className="cs-card__tag">{t}</span><p className="cs-p">{d}</p></div>
           ))}
         </div>
         <p className="cs-p gt-note">
@@ -504,7 +504,7 @@ export default function GitaCaseStudy() {
             ["I lost you", "When tracking drops, could the robot say so, out loud and in a way you'd notice from down the hall? Today the failure is silent.", "var(--bauhaus-red)"],
             ["I'm waiting", "Waiting and being lost look identical. A distinct, calm idle sound could make “I'll stay here” different from “where did you go?”", "var(--bauhaus-blue)"],
           ].map(([t, d, c]) => (
-            <div key={t} className="cs-card" style={{ "--c": c } as CSSProperties}><span className="cs-card__tag">{t}</span><p className="cs-p">{d}</p></div>
+            <div key={t} className="cs-card" style={{ "--c": c, "--tc": c === GITA ? "var(--ink)" : "#fff" } as CSSProperties}><span className="cs-card__tag">{t}</span><p className="cs-p">{d}</p></div>
           ))}
         </div>
         <blockquote className="cs-quote">
