@@ -46,6 +46,14 @@ const PROJECTS: Record<string, ProjectCard[]> = {
       image: "/case-studies/connection/hero-dance-poster-56b7bd40.jpg",
       video: "/case-studies/connection/hero-dance-dafb9352.mp4",
     },
+    {
+      title: "Following or Chasing?",
+      summary: "Gita, a robot that follows one person, filmed and scored four ways: companion, comedy, horror and the original sound.",
+      meta: "Case study · Oct 2026 · Robot following, sound design, film",
+      href: "/experience/human-robot-interaction/gita",
+      image: "/case-studies/gita/hero-still-81daff9c.jpg",
+      video: "/case-studies/gita/e-night-c6770c95.mp4",
+    },
   ],
 };
 
