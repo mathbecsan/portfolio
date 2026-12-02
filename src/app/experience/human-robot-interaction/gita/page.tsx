@@ -4,32 +4,49 @@ import Link from "next/link";
 import SiteNav, { Breadcrumbs } from "@/components/SiteNav";
 import { CaseStudyStyles, Figure, Section, SectionNav } from "@/components/CaseStudy";
 import SoundtrackSwitcher, { type Track } from "./SoundtrackSwitcher";
+import FilmPlayer, { type Chapter } from "./FilmPlayer";
+import FootageExplorer, { type FootageItem } from "./FootageExplorer";
 
 /* Following or Chasing? — Gita case study.
  * Footage: 7 phone clips recorded Oct 6 2026, 8:28–9:16 PM (VID_20261006_*), reviewed frame by frame,
- * plus 3 Zoom-recorded floor-camera takes (GMT20261007-*: A tables, B lounge, C hallway), cut by scratchpad/newgita/build-new.sh.
+ * plus 3 Zoom-recorded floor-camera takes (GMT20261007-*: A tables, B lounge, C hallway), cut by scratchpad/newgita/build-new*.sh.
  * The comparison uses one picture-locked shot (VID_20261006_211559, 1:50.0–2:07.5) with four soundtracks.
  * Music and sound design are original, synthesized for this page (scratchpad/gita/score.py); no samples.
- * Media: /public/case-studies/gita, cut by scratchpad/gita/build.sh. */
+ * The final film (3:56) was edited in DaVinci Resolve; showcase-*.mp4 is its 720p web encode, chapters from its edit plan. */
 
 export const metadata: Metadata = {
   title: "Following or Chasing? — Mathias Becerra",
-  description: "Gita, a robot that follows one person, filmed in the Stanford Robotics Center. Switch the soundtrack on the same clip and watch a companion turn into a pursuer, then see the footage where following breaks down.",
+  description: "Gita, a robot that follows one person, filmed in the Stanford Robotics Center. A 4-minute film, a soundtrack switch that turns a companion into a pursuer, every clip from the shoot, and what I learned about why it stops.",
 };
 
 const M = "/case-studies/gita";
 const GITA = "#D4E43A"; // Gita's chartreuse shell
 
 const SECTIONS = [
+  { id: "film", label: "The film" },
   { id: "try", label: "Try it" },
   { id: "context", label: "Context" },
-  { id: "experiment", label: "Footage → experiment" },
-  { id: "practice", label: "Following in practice" },
-  { id: "obstacles", label: "Obstacles" },
-  { id: "film", label: "Short film" },
-  { id: "outtakes", label: "Outtakes" },
-  { id: "log", label: "Footage log" },
+  { id: "experiment", label: "Experiment" },
+  { id: "footage", label: "All footage" },
+  { id: "findings", label: "Why it stops" },
+  { id: "bloopers", label: "Bloopers" },
+  { id: "log", label: "Log" },
   { id: "reflection", label: "Reflection" },
+];
+
+/* Chapter starts in the final film (seconds), from its edit plan. */
+const CHAPTERS: Chapter[] = [
+  { t: 0, label: "Cold open" },
+  { t: 14, label: "The robot and my questions" },
+  { t: 36.9, label: "Filming it" },
+  { t: 75.9, label: "The experiment" },
+  { t: 89.8, label: "Live demo", note: "The soundtrack switch on this page" },
+  { t: 113.5, label: "Same frame, different intent" },
+  { t: 129.4, label: "Limits" },
+  { t: 161.3, label: "Obstacles", note: "Tables, armchairs and stops" },
+  { t: 189.2, label: "Short film and outtakes" },
+  { t: 206.3, label: "Reflection and sound cues" },
+  { t: 223.8, label: "Close" },
 ];
 
 /* Sound captions for the locked clip (seconds into the 17.5 s clip). */
@@ -86,6 +103,69 @@ const SOUND_CHOICES = [
   { k: "Natural sound", o: "All of it", c: "Footsteps kept low under the music", f: "Footsteps kept low", h: "Footsteps boosted and reverberant" },
 ];
 
+/* Every clip from the shoot. Phone takes are portrait; the Zoom floor-camera recordings (A, B, C) are landscape. */
+const FOOTAGE: FootageItem[] = [
+  // Following me
+  { v: "e-pairing-a8e4bfc9", p: "e-pairing-poster-90947aa1", src: "211559 · 0:00–0:13", sound: true, cats: ["following"],
+    title: "Setting off", cap: "I lift Gita and set it down; it turns and falls in behind me. Every take starts like this." },
+  { v: "e-start-3c1f027f", p: "e-start-poster-19e18d24", src: "210925 · 0:00–0:09", sound: true, cats: ["following"],
+    title: "Walking off together", cap: "Down a long corridor, Gita settles about a step behind me." },
+  { v: "e-night-c6770c95", p: "e-night-poster-11936fd6", src: "202819 · 0:00–0:15", sound: true, wide: true, cats: ["following"],
+    title: "Keeping its distance, until I stop", cap: "A steady gap down the night hallway; it closes to arm's length when I slow at 0:12." },
+  { v: "n-hall-ea6f8d47", p: "n-hall-poster-fd447490", src: "Recording C · 0:38–0:56", sound: true, wide: true, cats: ["following"],
+    title: "In the clear, a shadow", cap: "An empty hallway: Gita holds a step behind me all the way down." },
+  { v: "b-lefttables-608fda5a", p: "b-lefttables-poster-b8af376d", src: "Recording A · 1:44–2:03", wide: true, cats: ["following", "obstacles"],
+    title: "Behind the tables and back", cap: "It follows me behind the table row toward the back counter, out of frame, and catches up as I come back." },
+  { v: "e-loop-05ca4bdb", p: "e-loop-poster-0161a829", src: "210645 · 0:02–0:48", sound: true, cats: ["following"],
+    title: "Two laps, from Gita's side", cap: "A phone on top of Gita: the painted-sky panel passes overhead twice as it circles after me." },
+  { v: "o-close-7125d0e9", p: "o-close-poster-c6e4ba3f", src: "203005 · 0:00–0:09", sound: true, cats: ["following", "bloopers"],
+    title: "The world's most attentive suitcase", cap: "Nine seconds of Gita following close on the carpet. Nothing happens; it just keeps being there." },
+  // Obstacles
+  { v: "n-tables-c8b191e3", p: "n-tables-poster-a6bc9a6c", src: "Recording A · 0:37–0:53", sound: true, wide: true, cats: ["obstacles"],
+    title: "Threading the table bases", cap: "It goes through the same gaps between the pedestal bases that I walked through, a step or two behind." },
+  { v: "n-pivot-f965f5e3", p: "n-pivot-poster-422debaa", src: "Recording A · 0:57–1:06", sound: true, wide: true, cats: ["obstacles"],
+    title: "Turning before it moves", cap: "When I double back around a table, it spins in place until it faces me, then rolls." },
+  { v: "n-laps-5dd0628c", p: "n-laps-poster-23dc4426", src: "Recording B · 0:19–0:50", speed: "2×", wide: true, cats: ["obstacles"],
+    title: "Laps around the coffee table", cap: "Lap after lap, through the gaps between the armchairs, without stopping." },
+  { v: "e-kitchen-dc923050", p: "e-kitchen-poster-5ddde504", src: "203110 · 0:00–0:34", sound: true, cats: ["obstacles"],
+    title: "The kitchen", cap: "Past a glass wall, cabinets and black stool legs, looking down at Gita. It keeps turning with me." },
+  { v: "e-kitchen-slow-912b83a5", p: "e-kitchen-slow-poster-02f07d54", src: "203110 · 0:14–0:24", speed: "½×", sound: true, cats: ["obstacles"],
+    title: "The kitchen legs, slowed down", cap: "Half speed through the stretch where table and stool legs come between us. No visible stop." },
+  // Stops & mistakes
+  { v: "n-holds-dbb22619", p: "n-holds-poster-838f3f8d", src: "Recording B · 0:52–1:32", speed: "4×", wide: true, cats: ["stops", "obstacles"],
+    title: "Holding its ground", cap: "I go behind the armchairs and move two of them. Gita stays put for about half a minute, then follows when I pass it." },
+  { v: "b-lostchairs-f6e9ecb2", p: "b-lostchairs-poster-37fe345e", src: "Recording B · 2:14–2:46", speed: "2×", wide: true, cats: ["stops", "obstacles"],
+    title: "Where did it go?", cap: "I weave through the armchairs and Gita drops out of frame until 2:41, when it turns up by the coffee table. The camera can't tell me if it was stuck." },
+  { v: "b-wontbudge-0652b5cc", p: "b-wontbudge-poster-848d9c8e", src: "Recording A · 2:06–2:21", wide: true, cats: ["stops", "bloopers"],
+    title: "It won't budge", cap: "Gita has stopped at my feet. I bend over it again and again; it stays where it is." },
+  { v: "n-repair-3387b95d", p: "n-repair-poster-93480ad1", src: "Recording B · 3:28–3:46", sound: true, wide: true, cats: ["stops"],
+    title: "Starting it again", cap: "Stopped beside me, I press the top of its shell (green light) and it follows me around the table again." },
+  { v: "e-alone-76160a21", p: "e-alone-poster-4b6a565f", src: "210925 · 0:40–0:59", sound: true, cats: ["stops"],
+    title: "Coming back alone", cap: "Gita followed me out of frame. I walk back and it never reappears. Lost, waiting or done? The footage can't say." },
+  // Bloopers
+  { v: "b-bridge-060f9401", p: "b-bridge-poster-23c5ba47", src: "Recording A · 0:05–0:24", wide: true, cats: ["bloopers"],
+    title: "Live from the Golden Gate Bridge", cap: "Zoom's virtual background was still on while I set up the floor camera. The real atrium arrives at the very end." },
+  { v: "b-tailgate-ae623d89", p: "b-tailgate-poster-7766c9c4", src: "Recording B · 4:15–4:36", wide: true, cats: ["bloopers"],
+    title: "Tailgating the camera", cap: "It follows me right up to the phone on the floor and parks inches from the lens." },
+  { v: "o-peek-dd252ab4", p: "o-peek-poster-e9cfb6f1", src: "210645 · 0:00–0:07", sound: true, cats: ["bloopers"],
+    title: "Checking on the passenger", cap: "I lean over Gita to see if the phone on top is recording. From Gita's side, I'm a face hovering over a ceiling." },
+  { v: "o-grab-b53fd0b5", p: "o-grab-poster-88681e92", src: "203110 · 0:28–0:34", sound: true, cats: ["bloopers"],
+    title: "Too close to film", cap: "Gita has caught up to my shoes, so the only way to stop recording is to reach down past it." },
+  { v: "o-loom-ec6c5ffc", p: "o-loom-poster-1e24701a", src: "211559 · 2:04–2:10", sound: true, cats: ["bloopers"],
+    title: "Retrieving the camera", cap: "Gita parks politely by my feet while I fold myself in half to pick up the floor camera." },
+  { v: "b-thumbs-d689aca2", p: "b-thumbs-poster-a2a44f53", src: "Recording C · 2:01–2:13", wide: true, cats: ["bloopers"],
+    title: "Thumbs up to nobody", cap: "End of the hallway run: a thumbs-up to a phone lying on the floor." },
+  // Whole takes
+  { v: "t-tables-0f87133f", p: "t-tables-poster-f017511f", src: "Recording A · 0:30–2:38", speed: "6×", wide: true, cats: ["full", "obstacles"],
+    title: "The whole tables session", cap: "Pairing, weaving the pedestal tables, doubling back, and the stop at my feet." },
+  { v: "t-lounge-f437d9c0", p: "t-lounge-poster-96c7030b", src: "Recording B · 0:10–4:42", speed: "8×", wide: true, cats: ["full", "obstacles", "stops"],
+    title: "The whole lounge session", cap: "Laps, the half-minute hold behind the chairs, the restart, and the tailgate at the end." },
+  { v: "t-hall-b32fad46", p: "t-hall-poster-cf2c3b74", src: "Recording C · 0:35–2:13", speed: "6×", wide: true, cats: ["full", "following"],
+    title: "The whole hallway run", cap: "The control: out to the far end and back with nothing in the way." },
+  { v: "e-roundtrip-6229df7f", p: "e-roundtrip-poster-7a296f3c", src: "211347 · 0:00–3:08", speed: "8×", sound: true, cats: ["full", "following"],
+    title: "One round trip, uninterrupted", cap: "We vanish down the corridor for almost three minutes and come back, Gita a few steps behind." },
+];
+
 /* Footage log. Times are into each source file. "Heard" is from the files' audio; speech was auto-transcribed and is marked uncertain. */
 const LOG = [
   { f: "VID_20261006_202819", t: "0:00–0:15", me: "Walk a carpeted corridor at night, phone pointed back at Gita.", gita: "Follows centered about 2–3 m behind, tracking the hallway's bends; closes to arm's length at 0:12–0:15 when I slow and reach back.", heard: "Room tone, a steady motor/footstep hum.", why: "The clearest pursuit POV. Used under the horror bed in the film." },
@@ -99,30 +179,22 @@ const LOG = [
   { f: "VID_20261006_211559", t: "2:04–2:10", me: "Bend down to pick up the floor camera.", gita: "Parked at my feet.", heard: "Footsteps, handling.", why: "Outtake: my face looming into the lens." },
 ];
 
-const OUTTAKES = [
-  { v: "o-peek-dd252ab4", p: "o-peek-poster-e9cfb6f1", t: "Checking on the passenger", c: "Before the loop take, I lean over Gita to see if the phone on top is recording. From Gita's side, I'm a face hovering over a ceiling." },
-  { v: "o-grab-b53fd0b5", p: "o-grab-poster-88681e92", t: "Too close to film", c: "End of the kitchen take: Gita has caught up to my shoes, so the only way to stop recording is to reach down past it." },
-  { v: "o-loom-ec6c5ffc", p: "o-loom-poster-1e24701a", t: "Retrieving the camera", c: "Gita parks politely by my feet while I fold myself in half to pick up the floor camera." },
-  { v: "o-close-7125d0e9", p: "o-close-poster-c6e4ba3f", t: "The world's most attentive suitcase", c: "Nine seconds of Gita following close on the carpet. Nothing happens; it just keeps being there." },
-];
-
-/* Obstacle findings from the three Zoom-recorded floor-camera takes (A tables, B lounge, C hallway). Observed, not measured;
- * the recordings are nearly silent, so everything comes from the picture. */
-const OBSTACLES = [
-  { v: "n-hall-ea6f8d47", p: "n-hall-poster-fd447490", src: "Recording C · 0:38–0:56", t: "In the clear, it's a shadow",
-    d: "The control. In an empty hallway Gita settles about a step behind me and holds that gap all the way down and back (1:55–2:02). I can't see it stop, though at the far end we're too small in frame to be sure." },
-  { v: "n-tables-c8b191e3", p: "n-tables-poster-a6bc9a6c", src: "Recording A · 0:37–0:53", t: "It takes my route, not a shortcut",
-    d: "Among the pedestal tables it goes through the same gaps between the bases that I walked through, a step or two behind. It follows where I've been rather than heading straight for where I am." },
-  { v: "n-pivot-f965f5e3", p: "n-pivot-poster-422debaa", src: "Recording A · 0:57–1:06", t: "It turns before it moves",
-    d: "When I double back around the end of a table, it spins in place on its two wheels until it's facing me, then rolls. Every sharp change of direction costs it a beat." },
-  { v: "n-laps-5dd0628c", p: "n-laps-poster-23dc4426", src: "Recording B · 0:19–0:50 at 2×", t: "Around the coffee table, it keeps up",
-    d: "Lap after lap around a low table, it follows me through the gaps between the armchairs without stopping. Furniture alone doesn't stop it, as long as I stay in front of it." },
-];
-
 const LOG_NEW = [
-  { f: "Zoom recording A (033507)", t: "0:30–2:38", me: "Floor camera in a glass-walled atrium. I pair Gita (0:30–0:37), then weave between two rows of pedestal tables and double back around their ends.", gita: "Threads the table bases a step or two behind me; pivots in place each time I reverse (0:57–1:06, 1:30–1:34). From 2:08 it sits by my feet while I bend over it several times.", heard: "Near-silent (−70 LUFS); no usable speech.", why: "Tables: how it moves through a forest of legs." },
-  { f: "Zoom recording B (040215)", t: "0:10–4:42", me: "Floor camera in a lounge of armchairs and low coffee tables. Laps around the table (0:19–0:50); behind the chairs, sliding two of them (0:53–1:28); weaving between chairs (2:18–2:38).", gita: "Keeps up on the laps. Holds its place by the camera for about half a minute while I'm behind the chairs, then follows when I pass it (1:30). At 3:08 it has stopped beside me; I press its top (green light) at 3:18–3:35 and it follows again at 3:36.", heard: "Very quiet (−52 LUFS). The transcriber returned fragments that don't match anything visible, so I'm not quoting any of it.", why: "The clearest stops of the night, and what it took to get it moving again." },
-  { f: "Zoom recording C (041226)", t: "0:25–2:12", me: "Floor camera in a long, empty hallway. I set Gita off (0:35–0:40), walk to the far end and back, and give a thumbs-up at 2:05.", gita: "Follows a step behind the whole way out and back.", heard: "Quiet room tone (−34 LUFS).", why: "The control: following with nothing in the way." },
+  { f: "Zoom recording A (033507)", t: "0:05–2:38", me: "Floor camera in a glass-walled atrium; a Zoom virtual background (the Golden Gate Bridge) covers the room until ~0:23. I pair Gita (0:30–0:37), weave between two rows of pedestal tables, double back around their ends, and go behind the tables to the back counter (1:44–2:03).", gita: "Threads the table bases a step or two behind me; pivots in place each time I reverse (0:57–1:06, 1:30–1:34); follows me behind the tables and back. From 2:06 it sits by my feet while I bend over it several times.", heard: "Near-silent (−70 LUFS); no usable speech.", why: "Tables: how it moves through a forest of legs." },
+  { f: "Zoom recording B (040215)", t: "0:10–4:42", me: "Floor camera in a lounge of armchairs and low coffee tables. Laps around the table (0:19–0:50); behind the chairs, sliding two of them (0:53–1:28); weaving between chairs (2:14–2:46); walking up to the camera at the end (4:15–4:36).", gita: "Keeps up on the laps. Holds its place by the camera for about half a minute while I'm behind the chairs, then follows when I pass it (1:30). Out of frame among the chairs until 2:41. At 3:08 it has stopped beside me; I press its top (green light) at 3:18–3:35 and it follows again at 3:36. Parks inches from the lens at the end.", heard: "Very quiet (−52 LUFS). The transcriber returned fragments that don't match anything visible, so I'm not quoting any of it.", why: "The clearest stops of the night, and what it took to get it moving again." },
+  { f: "Zoom recording C (041226)", t: "0:25–2:13", me: "Floor camera in a long, empty hallway. I set Gita off (0:35–0:40), walk to the far end and back, and give a thumbs-up at 2:05.", gita: "Follows a step behind the whole way out and back.", heard: "Quiet room tone (−34 LUFS).", why: "The control: following with nothing in the way." },
+];
+
+/* What the footage taught me about how it moves. Observed, not measured. */
+const MOVES = [
+  { v: "n-hall-ea6f8d47", p: "n-hall-poster-fd447490", src: "Recording C · 0:38–0:56", t: "In the clear, it's a shadow",
+    d: "In an empty hallway Gita settles about a step behind me and holds that gap all the way down and back." },
+  { v: "n-tables-c8b191e3", p: "n-tables-poster-a6bc9a6c", src: "Recording A · 0:37–0:53", t: "It takes my route, not a shortcut",
+    d: "Among the pedestal tables it goes through the same gaps I walked through. It follows where I've been, not where I am." },
+  { v: "n-pivot-f965f5e3", p: "n-pivot-poster-422debaa", src: "Recording A · 0:57–1:06", t: "It turns before it moves",
+    d: "When I double back, it spins in place on its two wheels until it faces me, then rolls. Every sharp turn costs it a beat." },
+  { v: "n-laps-5dd0628c", p: "n-laps-poster-23dc4426", src: "Recording B · 0:19–0:50 at 2×", t: "Furniture alone doesn't stop it",
+    d: "Lap after lap around a coffee table, through the gaps between armchairs, it keeps up. So does the kitchen take, past stool and table legs." },
 ];
 
 function Clip({ v, p, label, caption, sound = true, wide = false }: { v: string; p: string; label: string; caption: React.ReactNode; sound?: boolean; wide?: boolean }) {
@@ -132,6 +204,8 @@ function Clip({ v, p, label, caption, sound = true, wide = false }: { v: string;
     </Figure>
   );
 }
+
+const pick = (ids: string[]) => ids.map((id) => FOOTAGE.find((f) => f.v.startsWith(id + "-"))!);
 
 export default function GitaCaseStudy() {
   return (
@@ -153,15 +227,19 @@ export default function GitaCaseStudy() {
               <p className="cs-hero__eyebrow">Case study · Human-robot interaction · October 2026</p>
               <h1>Following <em>or</em> Chasing?</h1>
               <p className="cs-lede">
-                Gita only knows how to follow one person. I filmed it following me, then scored the same shot four ways
-                to find out how much of its “intent” comes from sound.
+                Gita only knows how to follow one person. I filmed it following me through hallways, tables and armchairs,
+                then scored the same shot four ways to find out how much of its “intent” comes from sound.
               </p>
               <dl className="cs-meta">
                 <div><dt>Role</dt><dd>Concept, script, performance, filming, edit and sound design</dd></div>
                 <div><dt>Platform</dt><dd>Gita, a two-wheeled following robot by Piaggio Fast Forward, in follow mode</dd></div>
-                <div><dt>Footage</dt><dd>7 phone takes and 3 floor-camera recordings, Oct 6 2026, 8:28–9:16 PM, Stanford Robotics Center</dd></div>
+                <div><dt>Footage</dt><dd>7 phone takes and 3 floor-camera recordings, Oct 6 2026, Stanford Robotics Center</dd></div>
+                <div><dt>Output</dt><dd>A 3:56 film edited in DaVinci Resolve, an interactive soundtrack switch, and {FOOTAGE.length} clips</dd></div>
               </dl>
-              <a className="cs-btn cs-btn--solid gt-jump" href="#try">Try the soundtrack switch ↓</a>
+              <div className="gt-ctas">
+                <a className="cs-btn cs-btn--solid gt-jump" href="#film">▶ Watch the film (3:56)</a>
+                <a className="cs-btn gt-ghost" href="#try">Try the soundtrack switch</a>
+              </div>
             </div>
             <figure className="gt-hero__still">
               <img src={`${M}/hero-still-81daff9c.jpg`} alt="Gita, a round chartreuse robot on two wheels, rolling after the camera down a carpeted hallway at night" />
@@ -173,8 +251,37 @@ export default function GitaCaseStudy() {
 
       <SectionNav items={SECTIONS} />
 
-      {/* ── 01 Try it ─────────────────────────────────────────────────── */}
-      <Section id="try" n={1} label="Try it" title="Same 17.5 seconds, four soundtracks" tone="cream">
+      {/* ── 01 The film ───────────────────────────────────────────────── */}
+      <Section id="film" n={1} label="The film" title="Following or Chasing? The film (3:56)" tone="ink">
+        <p className="cs-p gt-intro">
+          The final output: four minutes that walk through the whole project, from my first questions about Gita to the
+          live soundtrack switch, the obstacle runs, the moments it lost me, and what I&apos;d want a following robot to sound
+          like. I edited it in DaVinci Resolve from every take on this page. Pick a chapter to jump in; captions are under CC.
+        </p>
+        <FilmPlayer src={`${M}/showcase-1b3bfadc.mp4`} poster={`${M}/showcase-poster-372d49db.jpg`} captions={`${M}/showcase-captions.vtt`}
+          chapters={CHAPTERS} title="Following or Chasing? Project film, 3 minutes 56 seconds" />
+        <details className="gt-short">
+          <summary>Also: the 1:58 short film, story only, no explanation</summary>
+          <div className="gt-short__body">
+            <Figure className="gt-film">
+              <video className="cs-video" src={`${M}/film-2c9d5771.mp4`} poster={`${M}/film-poster-0be7897d.jpg`} controls playsInline preload="none"
+                aria-label="Short film: Following or Chasing?, 1 minute 58 seconds">
+                <track kind="captions" src={`${M}/film-captions.vtt`} srcLang="en" label="English (sound captions)" default />
+              </video>
+            </Figure>
+            <ol className="gt-beats" aria-label="The short film's structure">
+              <li><small>0:00</small><b>The routine</b><span>Pairing Gita and setting off. Original sound.</span></li>
+              <li><small>0:14</small><b>A companion</b><span>The locked clip with the warm score.</span></li>
+              <li><small>0:32</small><b>A pursuit</b><span>The night corridor under a low drone, then the same locked clip again, now scored as horror. The repeat is the point.</span></li>
+              <li><small>1:05</small><b>The limits</b><span>Coming back alone; circling under the painted sky. The original sound returns.</span></li>
+              <li><small>1:41</small><b>An outtake</b><span>Peering into Gita&apos;s camera; folding over the floor camera. Then one line from my script.</span></li>
+            </ol>
+          </div>
+        </details>
+      </Section>
+
+      {/* ── 02 Try it ─────────────────────────────────────────────────── */}
+      <Section id="try" n={2} label="Try it" title="Same 17.5 seconds, four soundtracks" tone="cream">
         <p className="cs-p">
           I&apos;m walking back toward a camera on the floor. Gita drifts behind me, falls back, catches up and stops at my
           feet. The picture, cuts and speed never change. Only the sound does. Switch while it plays; the clip keeps going
@@ -183,8 +290,8 @@ export default function GitaCaseStudy() {
         <SoundtrackSwitcher picture={`${M}/cmp-picture-fc22d218.mp4`} poster={`${M}/cmp-poster-08ca3af1.jpg`} duration={17.5} tracks={TRACKS} />
       </Section>
 
-      {/* ── 02 Context ────────────────────────────────────────────────── */}
-      <Section id="context" n={2} label="Context" title="A robot with one behavior">
+      {/* ── 03 Context ────────────────────────────────────────────────── */}
+      <Section id="context" n={3} label="Context" title="A robot with one behavior">
         <div className="gt-split">
           <div>
             <p className="cs-p">
@@ -194,8 +301,8 @@ export default function GitaCaseStudy() {
               that never speeds up, never gives up, and stops when you stop.
             </p>
             <p className="cs-p">
-              I wrote, performed and filmed it myself, holding the phone or leaving it on the floor, in the corridors, atrium
-              and small domestic suite of the Stanford Robotics Center, with Gita paired to me and following.
+              I wrote, performed and filmed it myself, holding the phone or leaving it on the floor, in the corridors, atrium,
+              lounge and small domestic suite of the Stanford Robotics Center, with Gita paired to me and following.
             </p>
           </div>
           <ol className="gt-versions" aria-label="How the idea changed">
@@ -210,8 +317,8 @@ export default function GitaCaseStudy() {
         </blockquote>
       </Section>
 
-      {/* ── 03 Footage → experiment ───────────────────────────────────── */}
-      <Section id="experiment" n={3} label="From footage to experiment" title="The footage was neutral. The sound wasn't." tone="ink">
+      {/* ── 04 Footage → experiment ───────────────────────────────────── */}
+      <Section id="experiment" n={4} label="From footage to experiment" title="The footage was neutral. The sound wasn't." tone="ink">
         <p className="cs-p">
           Reviewing the takes, I noticed the original audio is almost empty: building hum, my footsteps, wheels. Yet in my head the same shots kept flipping between “it&apos;s walking with me” and
           “it&apos;s coming for me.” My reading wasn&apos;t coming from the robot; it was coming from what I imagined hearing. So I picked one
@@ -245,123 +352,85 @@ export default function GitaCaseStudy() {
         </div>
       </Section>
 
-      {/* ── 04 Following in practice ──────────────────────────────────── */}
-      <Section id="practice" n={4} label="What following looked like" title="What following looked like in practice">
-        <p className="cs-p">
-          Underneath the soundtracks is a real robot doing one thing with varying success. These are the moments from the
-          seven phone takes that show it, with times into each source file. The obstacle runs have their own section below.
+      {/* ── 05 All footage ────────────────────────────────────────────── */}
+      <Section id="footage" n={5} label="All footage" title="Every clip from the shoot">
+        <p className="cs-p gt-intro">
+          Everything I kept from ten source files: Gita following me down hallways, the runs through the tables and armchairs,
+          the times it stopped, my own bloopers, and the whole sessions sped up. Filter by what you want to see. Phone takes
+          are portrait; the floor-camera recordings (A tables, B lounge, C hallway) are landscape and silent.
         </p>
-
-        <h3 className="cs-h3 gt-h3">Everyday following</h3>
-        <div className="gt-grid gt-grid--3">
-          <Clip v="e-pairing-a8e4bfc9" p="e-pairing-poster-90947aa1" label="I lift Gita, set it down and walk off; it turns and follows"
-            caption={<><b>Setting off</b> · 211559, 0:00–0:13. I lift Gita and set it down; it turns and falls in behind me.</>} />
-          <Clip v="e-start-3c1f027f" p="e-start-poster-19e18d24" label="Gita follows me down a long corridor away from the camera"
-            caption={<><b>Walking off together</b> · 210925, 0:00–0:09. Gita settles about a step behind me.</>} />
-          <Clip v="e-night-c6770c95" p="e-night-poster-11936fd6" label="Handheld view looking back at Gita following down a carpeted hallway"
-            caption={<><b>Keeping its distance, until I stop</b> · 202819, 0:00–0:15. Steady gap down the hall; it closes to arm&apos;s length when I slow at 0:12.</>} />
-        </div>
-
-        <h3 className="cs-h3 gt-h3">The kitchen: furniture between us</h3>
-        <p className="cs-p">
-          In the domestic suite I walked past a glass wall, cabinets, and the black legs of stools and a table, looking down
-          at Gita the whole time. I expected it to stall when a leg came between us. In this take it doesn&apos;t visibly stop: it
-          keeps turning with me and stays within about a body length. The stills below are the stretch where the legs are in
-          frame. If Gita ever paused here, occlusion would be one possible explanation, but this footage doesn&apos;t show a pause.
-        </p>
-        <div className="gt-kitchen">
-          <Clip v="e-kitchen-dc923050" p="e-kitchen-poster-5ddde504" label="Overhead view of Gita following me through a kitchen with cabinets and stool legs"
-            caption={<><b>Full take</b> · 203110, 0:00–0:34.</>} />
-          <Clip v="e-kitchen-slow-912b83a5" p="e-kitchen-slow-poster-02f07d54" label="Half-speed replay of Gita passing stool and table legs"
-            caption={<><b>Half-speed replay</b> · 203110, 0:14–0:24, the legs section.</>} />
-          <ol className="gt-strip" aria-label="Stills from 0:15 to 0:24">
-            {[["15-5-37d1311c", "0:15.5"], ["17-02f07d54", "0:17"], ["19-4c0f4089", "0:19"], ["21-5-1e11476e", "0:21.5"], ["23-5-32faa3cd", "0:23.5"]].map(([f, t]) => (
-              <li key={f}><img src={`${M}/e-kitchen-${f}.jpg`} alt={`Gita in the kitchen at ${t}`} loading="lazy" decoding="async" /><span>{t}</span></li>
-            ))}
-          </ol>
-        </div>
-
-        <h3 className="cs-h3 gt-h3">Circles, and the “infinite walk”</h3>
-        <div className="gt-grid gt-grid--2">
-          <Clip v="e-loop-05ca4bdb" p="e-loop-poster-0161a829" label="Gita's-eye view of the ceiling as it circles under a painted-sky panel twice"
-            caption={<><b>Two laps, from Gita&apos;s side</b> · 210645, 0:02–0:48, one take. With the phone on top of Gita, the painted-sky panel passes overhead at ~0:07 and again at ~0:36. The building turns; I appear at the edge of frame, leading.</>} />
-          <Clip v="e-roundtrip-6229df7f" p="e-roundtrip-poster-7a296f3c" label="Eight times speed: I walk away down a long corridor with Gita and come back"
-            caption={<><b>One round trip, uninterrupted</b> · 211347, 0:00–3:08 at 8× speed. We vanish down the corridor for almost three minutes and come back, Gita a few steps behind. A single take says “infinite” better than a montage could.</>} />
-        </div>
-
-        <h3 className="cs-h3 gt-h3">Where following broke down</h3>
-        <div className="gt-split gt-split--media">
-          <Clip v="e-alone-76160a21" p="e-alone-poster-4b6a565f" label="I walk back toward the floor camera alone; Gita does not appear"
-            caption={<><b>Coming back alone</b> · 210925, 0:40–0:59. Original sound.</>} />
-          <div>
-            <p className="cs-p">
-              In this take Gita follows me out of frame, and I come back alone. It never reappears before I pick up the
-              camera. The footage doesn&apos;t show what happened at the far end. It may have lost track of me, or I may have
-              walked back faster than it follows. What the camera does show is how little it tells you: an empty
-              corridor reads the same whether the robot is waiting, lost, or simply done.
-            </p>
-            <p className="cs-p">
-              I also wanted a clear running shot, where I sprint and Gita falls away. None of my takes has one; the
-              fastest I move is a brisk walk. In the locked clip you can see the softer version: Gita drops back a step and
-              then catches up.
-            </p>
-          </div>
-        </div>
+        <FootageExplorer items={FOOTAGE} base={M} />
       </Section>
 
-      {/* ── 05 Obstacles ──────────────────────────────────────────────── */}
-      <Section id="obstacles" n={5} label="Obstacles" title="How it moves, and why it stops" tone="cream">
-        <p className="cs-p">
-          Later that night I took Gita through two rooms full of furniture, with a phone propped on the floor and recorded over
-          Zoom: an atrium of pedestal tables and a lounge of red armchairs around low coffee tables. A third recording in an
-          empty hallway is the control. The audio on these is nearly silent, so everything below comes from watching the picture,
-          with times into each recording.
+      {/* ── 06 Findings ───────────────────────────────────────────────── */}
+      <Section id="findings" n={6} label="Findings" title="How it moves, and why it stops" tone="cream">
+        <p className="cs-p gt-intro">
+          Underneath the soundtracks is a real robot doing one thing with varying success. These are my observations from
+          watching the picture, with times into each recording. They aren&apos;t measurements.
         </p>
 
-        <h3 className="cs-h3 gt-h3">How it moves</h3>
-        <div className="gt-obst">
-          {OBSTACLES.map((o) => (
-            <article key={o.v} className="gt-obst__item">
+        <h3 className="cs-h3 gt-h3 gt-h3--first">How it moves</h3>
+        <ol className="gt-obst">
+          {MOVES.map((o, i) => (
+            <li key={o.v} className="gt-obst__item">
               <Clip wide sound={false} v={o.v} p={o.p} label={o.t} caption={<>{o.src}</>} />
-              <div><h4>{o.t}</h4><p className="cs-p">{o.d}</p></div>
-            </article>
+              <div className="gt-obst__text"><span className="gt-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><h4>{o.t}</h4><p className="cs-p">{o.d}</p></div>
+            </li>
           ))}
-        </div>
+        </ol>
 
         <h3 className="cs-h3 gt-h3">Where it stopped</h3>
-        <div className="gt-split gt-split--wide">
-          <Clip wide sound={false} v="n-holds-dbb22619" p="n-holds-poster-838f3f8d" label="Gita holds its place beside an armchair while I walk behind the chairs and move them, then follows when I pass it"
-            caption={<><b>Holding its ground</b> · Recording B, 0:52–1:32 at 4×.</>} />
-          <div>
-            <p className="cs-p">
-              The longest stop came when I went <em>behind</em> the furniture. I walked past Gita into the armchairs and started
-              sliding two of them around. For about half a minute Gita stayed beside the chair nearest the camera, shifting and
-              turning a little but not following. When I walked back past it at 1:28, it fell in behind me as if nothing had happened.
-            </p>
-            <ol className="gt-strip gt-strip--wide" aria-label="Stills from 0:54 to 1:30">
-              {[["54-2abfabad", "0:54", "I walk past it"], ["66-fd6129d2", "1:06", "I move a chair"], ["78-6f0df5b3", "1:18", "still waiting"], ["90-96213ebe", "1:30", "following again"]].map(([f, t, c]) => (
-                <li key={f}><img src={`${M}/n-holds-${f}.jpg`} alt={`Recording B at ${t}: ${c}`} loading="lazy" decoding="async" /><span>{t} · {c}</span></li>
-              ))}
-            </ol>
+        <div className="gt-stop">
+          <div className="gt-stop__row">
+            <Clip wide sound={false} v="n-holds-dbb22619" p="n-holds-poster-838f3f8d" label="Gita holds its place beside an armchair while I walk behind the chairs and move them, then follows when I pass it"
+              caption={<><b>Holding its ground</b> · Recording B, 0:52–1:32 at 4×</>} />
+            <div>
+              <span className="gt-num" aria-hidden="true">05</span>
+              <h4>When I went behind the furniture, it waited</h4>
+              <p className="cs-p">
+                I walked past Gita into the armchairs and started sliding two of them around. For about half a minute it stayed
+                beside the chair nearest the camera, shifting and turning a little but not following. When I walked back past it
+                at 1:28, it fell in behind me as if nothing had happened.
+              </p>
+              <ol className="gt-strip gt-strip--wide" aria-label="Stills from 0:54 to 1:30">
+                {[["54-2abfabad", "0:54", "I walk past it"], ["66-fd6129d2", "1:06", "I move a chair"], ["78-6f0df5b3", "1:18", "still waiting"], ["90-96213ebe", "1:30", "following again"]].map(([f, t, c]) => (
+                  <li key={f}><img src={`${M}/n-holds-${f}.jpg`} alt={`Recording B at ${t}: ${c}`} loading="lazy" decoding="async" /><span>{t} · {c}</span></li>
+                ))}
+              </ol>
+            </div>
           </div>
-        </div>
-        <div className="gt-split gt-split--wide">
-          <Clip wide v="n-repair-3387b95d" p="n-repair-poster-93480ad1" label="Gita has stopped beside me; I press the top of its shell and it starts following again"
-            caption={<><b>Starting it again</b> · Recording B, 3:28–3:46.</>} />
-          <div>
-            <p className="cs-p">
-              Twice it stopped next to me and stayed stopped. In the lounge (3:08) I bent down and pressed the top of its shell, its
-              light glowing green, and at 3:36 it was following me around the table again. In the atrium (2:08–2:34) there&apos;s a
-              similar stretch where it sits by my feet while I bend over it several times. I read both as re-pairing it, but the
-              recordings can&apos;t tell me what state it was in.
-            </p>
+          <div className="gt-stop__row">
+            <Clip wide v="n-repair-3387b95d" p="n-repair-poster-93480ad1" label="Gita has stopped beside me; I press the top of its shell and it starts following again"
+              caption={<><b>Starting it again</b> · Recording B, 3:28–3:46</>} />
+            <div>
+              <span className="gt-num" aria-hidden="true">06</span>
+              <h4>Sometimes it stopped right beside me</h4>
+              <p className="cs-p">
+                In the lounge (3:08) it stopped next to me and stayed stopped. I bent down and pressed the top of its shell, its light
+                glowing green, and at 3:36 it was following me around the table again. In the atrium (2:06–2:34) it sat by my feet
+                while I bent over it several times. I read both as re-pairing it, but the recordings can&apos;t tell me what state it was in.
+              </p>
+            </div>
+          </div>
+          <div className="gt-stop__row gt-stop__row--tall">
+            <Clip v="e-alone-76160a21" p="e-alone-poster-4b6a565f" label="I walk back toward the floor camera alone; Gita does not appear"
+              caption={<><b>Coming back alone</b> · 210925, 0:40–0:59</>} />
+            <div>
+              <span className="gt-num" aria-hidden="true">07</span>
+              <h4>And once, it didn&apos;t come back</h4>
+              <p className="cs-p">
+                In this corridor take Gita follows me out of frame and I come back alone. It never reappears before I pick up the
+                camera. It may have lost track of me, or I may have walked back faster than it follows. An empty corridor reads the
+                same whether the robot is waiting, lost, or simply done.
+              </p>
+            </div>
           </div>
         </div>
 
         <h3 className="cs-h3 gt-h3">Why it stops: my reading</h3>
         <div className="cs-three">
           {[
-            ["Out of sight, not out of room", "Wherever I can see it in frame, Gita made it through the gaps I walked through, so the furniture itself didn't seem to block it. The longest stop began when the furniture hid me: behind the armchairs, it stayed put. My guess is that it follows what it can see, and an armchair back is enough to make me disappear. (The 3:08 stop happened with me right beside it, so this isn't the only reason it stops.)", GITA],
+            ["Out of sight, not out of room", "Wherever I can see it in frame, Gita made it through the gaps I walked through, so the furniture itself didn't seem to block it. The longest stop began when the furniture hid me. My guess is that it follows what it can see, and an armchair back is enough to make me disappear. (The 3:08 stop happened with me right beside it, so this isn't the only reason it stops.)", GITA],
             ["It waits instead of searching", "When it lost me, it didn't go looking. It held its place and turned a little, and it resumed only when I walked back into a clear line in front of it. That's a sensible, safe default, but it means someone like me has to come back and get it.", "var(--bauhaus-blue)"],
             ["Every stop was silent", "Nothing told me it had stopped. From across the room, “lost you”, “waiting for you” and “finished” look identical: a still yellow shell. That's the clearest case for the sound cues in the reflection below.", "var(--bauhaus-red)"],
           ].map(([t, d, c]) => (
@@ -369,35 +438,32 @@ export default function GitaCaseStudy() {
           ))}
         </div>
         <p className="cs-p gt-note">
-          These are my observations from three recordings, not measurements, and I haven&apos;t checked them against Gita&apos;s
+          These come from seven phone takes and three floor-camera recordings, and I haven&apos;t checked them against Gita&apos;s
           documentation. I have one session in each room, so a stop I saw once may not happen every time.
         </p>
       </Section>
 
-      {/* ── 06 Short film ─────────────────────────────────────────────── */}
-      <Section id="film" n={6} label="Short film" title="Following or Chasing? (1:58)" tone="ink">
-        <div className="gt-split gt-split--film">
-          <Figure className="gt-film">
-            <video className="cs-video" src={`${M}/film-2c9d5771.mp4`} poster={`${M}/film-poster-0be7897d.jpg`} controls playsInline preload="none"
-              aria-label="Short film: Following or Chasing?">
-              <track kind="captions" src={`${M}/film-captions.vtt`} srcLang="en" label="English (sound captions)" default />
-            </video>
-          </Figure>
-          <ol className="gt-beats" aria-label="The film's structure">
-            <li><small>0:00</small><b>The routine</b><span>Pairing Gita and setting off. Original sound.</span></li>
-            <li><small>0:14</small><b>A companion</b><span>The locked clip with the warm score.</span></li>
-            <li><small>0:32</small><b>A pursuit</b><span>The night corridor under a low drone, then the same locked clip again, now scored as horror. The repeat is the point.</span></li>
-            <li><small>1:05</small><b>The limits</b><span>Coming back alone; circling under the painted sky. The original sound returns.</span></li>
-            <li><small>1:41</small><b>An outtake</b><span>Peering into Gita&apos;s camera; folding over the floor camera. Then one line from my script.</span></li>
-          </ol>
+      {/* ── 07 Bloopers ───────────────────────────────────────────────── */}
+      <Section id="bloopers" n={7} label="Bloopers" title="Bloopers and mistakes" tone="ink">
+        <p className="cs-p gt-intro">
+          Not everything went to plan, for Gita or for me. These stayed in because they show the robot honestly: it gets stuck,
+          it loses me, it parks in the shot. And I started one recording in front of the Golden Gate Bridge without noticing.
+        </p>
+        <h3 className="cs-h3 gt-h3 gt-h3--light gt-h3--first">Gita&apos;s mistakes</h3>
+        <div className="gt-grid gt-grid--3">
+          {pick(["b-wontbudge", "b-lostchairs", "b-tailgate"]).map((o) => (
+            <Clip key={o.v} wide sound={false} v={o.v} p={o.p} label={o.title} caption={<><b>{o.title}</b> · {o.cap} <span className="gt-src">{o.src}{o.speed ? ` · ${o.speed}` : ""}</span></>} />
+          ))}
         </div>
-      </Section>
-
-      {/* ── 07 Outtakes ───────────────────────────────────────────────── */}
-      <Section id="outtakes" n={7} label="Outtakes" title="Outtakes worth keeping" tone="cream">
+        <h3 className="cs-h3 gt-h3 gt-h3--light">Mine</h3>
+        <div className="gt-grid gt-grid--2">
+          {pick(["b-bridge", "b-thumbs"]).map((o) => (
+            <Clip key={o.v} wide sound={false} v={o.v} p={o.p} label={o.title} caption={<><b>{o.title}</b> · {o.cap} <span className="gt-src">{o.src}</span></>} />
+          ))}
+        </div>
         <div className="gt-grid gt-grid--4">
-          {OUTTAKES.map((o) => (
-            <Clip key={o.v} v={o.v} p={o.p} label={o.t} caption={<><b>{o.t}</b> · {o.c}</>} />
+          {pick(["o-peek", "o-grab", "o-loom", "o-close"]).map((o) => (
+            <Clip key={o.v} v={o.v} p={o.p} label={o.title} caption={<><b>{o.title}</b> · {o.cap}</>} />
           ))}
         </div>
       </Section>
@@ -408,8 +474,8 @@ export default function GitaCaseStudy() {
           Every take, reviewed frame by frame before choosing selects. Speech was auto-transcribed; almost nothing is said,
           and uncertain words are marked. The three Zoom recordings were reviewed at one frame every 1–2 seconds.
         </p>
-        <details className="gt-log" open>
-          <summary>12 logged moments from 10 source files</summary>
+        <details className="gt-log">
+          <summary>Open the log: 12 logged moments from 10 source files</summary>
           <div className="gt-log__scroll">
             <table>
               <thead><tr><th>Source · time</th><th>What I did</th><th>What Gita did</th><th>Heard</th><th>Why it belongs</th></tr></thead>
@@ -451,7 +517,7 @@ export default function GitaCaseStudy() {
       <section className="cs-sec cs-sec--ink" aria-label="Credits">
         <div className="cs-sec__inner">
           <div className="cs-credits">
-            <div><h3>Made by</h3><p>Mathias Becerra: script, performance, camera, edit, sound</p></div>
+            <div><h3>Made by</h3><p>Mathias Becerra: script, performance, camera, edit (DaVinci Resolve), sound</p></div>
             <div><h3>Followed by</h3><p>Gita (Piaggio Fast Forward)</p></div>
             <div><h3>Music &amp; sound</h3><p>Original score synthesized for this page in code; no third-party music or samples. Original audio from the takes.</p></div>
           </div>
@@ -474,23 +540,37 @@ const GT_CSS = `
   .gt-hero__still { margin: 0; }
   .gt-hero__still img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 2px solid var(--gita); }
   .gt-hero__still figcaption { margin-top: 8px; font-family: var(--font-geist-mono), monospace; font-size: 11px; color: rgba(240,237,230,0.55); }
-  .gt-jump { margin-top: 20px; background: var(--gita) !important; border-color: var(--gita) !important; color: var(--ink) !important; }
+  .gt-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+  .gt-jump { background: var(--gita) !important; border-color: var(--gita) !important; color: var(--ink) !important; }
+  .gt-ghost { background: transparent !important; border-color: rgba(240,237,230,0.6) !important; color: var(--cream) !important; }
+  .gt-ghost:hover { border-color: var(--gita) !important; color: var(--gita) !important; }
+  .gt-intro { max-width: 72ch; margin-bottom: clamp(18px, 2.6vw, 28px); }
   .gt-h3 { margin-top: clamp(36px, 5vw, 56px); }
+  .gt-h3--first { margin-top: 8px; }
   .gt-h3--light { color: var(--cream); }
+  .gt-src { display: block; margin-top: 4px; font-family: var(--font-geist-mono), monospace; font-size: 11px; opacity: 0.65; }
+  .gt-num { display: block; font-family: var(--font-geist-mono), monospace; font-size: 12px; font-weight: 700; color: var(--bauhaus-red); margin-bottom: 4px; }
+  .gt-obst h4, .gt-stop h4 { margin: 0 0 6px; font-family: var(--font-body); font-size: 18px; font-weight: 800; line-height: 1.3; }
 
   .gt-split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(20px, 3.4vw, 48px); align-items: start; }
-  .gt-split--media { grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr); }
-  .gt-split--film { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); }
-  @media (max-width: 860px) { .gt-split, .gt-split--media, .gt-split--film { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) { .gt-split { grid-template-columns: 1fr; } }
 
-  .gt-grid { display: grid; gap: clamp(12px, 1.6vw, 20px); margin-top: 16px; }
+  .gt-grid { display: grid; gap: clamp(12px, 1.6vw, 20px); margin-top: 16px; align-items: start; }
   .gt-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gt-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .gt-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  @media (max-width: 900px) { .gt-grid--3, .gt-grid--4 { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 560px) { .gt-grid--2, .gt-grid--3, .gt-grid--4 { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .gt-grid--3 { grid-template-columns: 1fr; } .gt-grid--4 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .gt-grid--2, .gt-grid--4 { grid-template-columns: 1fr; } }
   .gt-clip .cs-video, .gt-film .cs-video { aspect-ratio: 9 / 16; object-fit: cover; background: #000; max-height: 80vh; }
-  .gt-grid--2 .gt-clip .cs-video { max-height: 70vh; }
+  .gt-clip--wide .cs-video { aspect-ratio: 16 / 9 !important; max-height: none !important; }
+
+  .gt-short { margin-top: clamp(28px, 4vw, 44px); border: 2px solid rgba(240,237,230,0.25); }
+  .gt-short summary { cursor: pointer; padding: 14px 18px; font-family: var(--font-body); font-size: 15px; font-weight: 800; color: var(--cream); }
+  .gt-short summary:hover { color: var(--gita); }
+  .gt-short summary:focus-visible { outline: 3px solid var(--gita); outline-offset: 2px; }
+  .gt-short__body { display: grid; grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr); gap: clamp(18px, 3vw, 40px); padding: 0 18px 18px; align-items: start; }
+  @media (max-width: 760px) { .gt-short__body { grid-template-columns: 1fr; } }
+  .gt-short .gt-film .cs-video { max-height: 70vh; }
 
   .gt-versions { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
   .gt-versions li { display: grid; gap: 4px; padding: 14px 16px; border: 2px solid var(--ink); background: #FFFDF7; }
@@ -512,26 +592,23 @@ const GT_CSS = `
   .gt-moment figcaption { margin-top: 6px; font-family: var(--font-geist-mono), monospace; font-size: 11px; opacity: 0.6; }
   .gt-moment .cs-h3 { color: var(--cream); }
 
-  .gt-kitchen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.55fr); gap: clamp(12px, 1.6vw, 20px); margin-top: 16px; align-items: start; }
-  @media (max-width: 900px) { .gt-kitchen { grid-template-columns: 1fr 1fr; } .gt-strip { grid-column: 1 / -1; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; } }
-  .gt-strip { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-  .gt-strip li { position: relative; }
-  .gt-strip img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; border: 1px solid var(--ink); }
-  @media (min-width: 901px) { .gt-strip img { aspect-ratio: 16 / 10; } }
-  .gt-strip span { position: absolute; left: 4px; bottom: 4px; padding: 1px 5px; background: var(--ink); color: var(--gita); font-family: var(--font-geist-mono), monospace; font-size: 10px; }
-
-  .gt-clip--wide .cs-video { aspect-ratio: 16 / 9 !important; max-height: none !important; }
-  .gt-obst { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); margin-top: 16px; }
+  .gt-obst { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(22px, 3vw, 36px); }
   @media (max-width: 760px) { .gt-obst { grid-template-columns: 1fr; } }
   .gt-obst__item { display: grid; gap: 10px; align-content: start; }
-  .gt-obst__item h4 { margin: 0 0 4px; font-family: var(--font-body); font-size: 17px; font-weight: 800; }
-  .gt-split--wide { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); margin-top: clamp(20px, 3vw, 32px); }
+  .gt-stop { display: grid; gap: clamp(28px, 4vw, 44px); margin-top: 16px; }
+  .gt-stop__row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(20px, 3.4vw, 44px); align-items: start; }
+  .gt-stop__row--tall { grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr); }
+  .gt-stop__row--tall .cs-video { max-height: 64vh; }
+  @media (max-width: 860px) { .gt-stop__row { grid-template-columns: 1fr; } .gt-stop__row--tall { grid-template-columns: minmax(0, 0.6fr); } }
+  @media (max-width: 480px) { .gt-stop__row--tall { grid-template-columns: 1fr; } }
+  .gt-strip { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .gt-strip li { position: relative; }
+  .gt-strip img { width: 100%; display: block; border: 1px solid var(--ink); }
+  .gt-strip span { position: absolute; left: 4px; bottom: 4px; padding: 1px 5px; background: var(--ink); color: var(--gita); font-family: var(--font-geist-mono), monospace; font-size: 10px; }
   .gt-strip--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 14px; }
-  .gt-strip--wide img { aspect-ratio: 16 / 9 !important; }
+  .gt-strip--wide img { aspect-ratio: 16 / 9; object-fit: cover; }
   .gt-strip--wide span { right: 4px; }
   .gt-note { margin-top: 18px; font-size: 14px; opacity: 0.75; }
-  @media (max-width: 860px) { .gt-split--wide { grid-template-columns: 1fr; } }
-  @media (max-width: 900px) { .gt-strip--wide { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
 
   .gt-beats { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; border-top: 2px solid var(--gita); }
   .gt-beats li { display: grid; grid-template-columns: 56px 1fr; column-gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(240,237,230,0.15); }
