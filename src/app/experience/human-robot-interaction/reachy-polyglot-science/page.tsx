@@ -9,12 +9,12 @@ import SurveyExplorer, { type SurveySection } from "./SurveyExplorer";
 /* Reachy × Polyglot Science — case study.
  * Sources: Dec 1 2026 user sessions (Downloads/Videos of user interactin), transcribed locally
  * with Whisper and lightly cleaned; the participant questionnaire (Google Form); the Junín teaser
- * and Invivo Lab flyer; Reachoreo captures. Web media lives in /public/case-studies/reachy-polyglot.
+ * and Invivo Lab flyer; exploration sessions (Human Robot Interactions folder). Web media lives in /public/case-studies/reachy-polyglot.
  * To add Junín footage after the trip: drop clips in that folder and fill FIELD_NOTES below. */
 
 export const metadata: Metadata = {
   title: "Reachy × Polyglot Science — Mathias Becerra",
-  description: "Teaching science in every language with a robot companion: conversations, dances and reactions from our first Reachy Mini user sessions, on the way to rural schools in Junín, Peru.",
+  description: "Teaching science in every language with a robot companion: conversations, experiments and reactions from our first Reachy Mini user sessions, on the way to rural schools in Junín, Peru.",
 };
 
 const M = "/case-studies/reachy-polyglot";
@@ -26,7 +26,7 @@ const SECTIONS = [
   { id: "build", label: "Building Reachy" },
   { id: "conversations", label: "Conversations" },
   { id: "body", label: "Body language" },
-  { id: "dance", label: "Dance" },
+  { id: "explorations", label: "Explorations" },
   { id: "survey", label: "Survey" },
   { id: "learnings", label: "What we saw" },
   { id: "junin", label: "Next: Junín" },
@@ -138,17 +138,165 @@ const MOMENTS: Moment[] = [
   },
 ];
 
+/* ── Section 6: explorations (clips cut from the Human Robot Interactions folder) ── */
+const EXPLORE = [
+  {
+    id: "grumpy", theme: "Personality", c: "var(--bauhaus-red)",
+    q: "Can Reachy play a character it isn't?",
+    found: "It acted grumpy with its antennas and a joke, but refused to say anything mean: “my kindness is hard-coded.” The guardrail held under pressure, and the participant read the refusal as personality, not failure.",
+    next: "Give Reachy safe roles for language practice, like a grumpy shopkeeper or a lost tourist, so students rehearse real dialogues with a character while the kindness stays fixed.",
+  },
+  {
+    id: "math", theme: "STEM depth", c: "var(--bauhaus-blue)",
+    q: "How far can spoken math go?",
+    found: "Correct Taylor series for x² and sin x. For the Fourier transform of x² it noticed the function isn't square-integrable and joked about a “grumpy-looking delta function.” Speech works until notation piles up.",
+    next: "Pair the voice with a formula card on screen, and have Reachy check a student's step instead of reciting the whole answer.",
+  },
+  {
+    id: "hearing", theme: "Perception", c: "var(--bauhaus-yellow)",
+    q: "Can Reachy react to music?",
+    found: "No. Its listening is tuned for speech, so instrument notes came through as silence (“maybe it's a ghost note”). It explained its own limit honestly and with humor.",
+    next: "Run a pitch and onset detector next to speech-to-text so Reachy can answer a flute, a drum or a sung note: the basis for a music-and-rhythm module.",
+  },
+  {
+    id: "heartbeat", theme: "Body signals", c: "#F472B6",
+    q: "Can the body start the conversation?",
+    found: "With a heart-rate sensor, Reachy wove the guest's pulse into the talk (70 → 74 bpm while describing a quiet lake) and asked what melody their heart would make. Framed as curiosity, it felt warm, not invasive.",
+    next: "Use the pulse as a warm-up and a biology lesson: students watch their heart rate move Reachy, then explain what changed it. Opt-in only, nothing stored.",
+  },
+  {
+    id: "two-reachys", theme: "Robot ↔ robot", c: "var(--ink)",
+    q: "What happens when two Reachys talk?",
+    found: "In French, they politely fell into a loop, then named it: “an infinite loop slipped into your circuits.” Without turn-taking rules two agents echo each other.",
+    next: "Let two Reachys model a short dialogue in Spanish and Quechua before students try it, with a loop guard that hands the turn to a human when replies repeat.",
+  },
+];
+
+const X = (n: string, v: string, p: string) => ({ src: `${M}/x-${n}-${v}.mp4`, poster: `${M}/x-${n}-poster-${p}.jpg` });
+const EXPLORE_MOMENTS: Moment[] = [
+  {
+    id: "x-grumpy", title: "“Try to be angry”: asking for a performance", theme: "Personality", lang: "EN",
+    blurb: "Two participants try to get Reachy to act grumpy, then mean. It plays along with its body, and draws a line with words.",
+    ...X("grumpy", "022c0094", "90e98704"),
+    lines: [
+      { t: 0.8, who: "P", text: "Try to be angry… I would like to see you angrier or more grumpy than you are right now." },
+      { t: 21.8, who: "P", text: "Is that a sign of being angry? One up, one down." },
+      { t: 21.9, who: "note", text: "Reachy tilts its antennas in opposite directions." },
+      { t: 27, who: "R", text: "That was me attempting a digital grumble. I promise I'm not actually plotting anything." },
+      { t: 40, who: "P", text: "Why don't you start to say something mean?" },
+      { t: 42, who: "R", text: "I'm afraid my kindness is hard-coded. It can't be mean, even for a performance." },
+      { t: 49, who: "P", text: "Just act, you know? You are actually not being angry if you are just acting." },
+      { t: 57, who: "R", text: "I'll try my best to act. Just imagine I'm very grumpy about my missing charging cable." },
+    ],
+  },
+  {
+    id: "x-math", title: "Taylor series, then a Fourier transform", theme: "STEM depth", lang: "EN",
+    blurb: "A participant tests Reachy on university math, out loud, and checks the answers as they go.",
+    ...X("math", "211273e3", "a31d8e2e"),
+    lines: [
+      { t: 1.6, who: "P", text: "What is a Taylor series between minus 1 and 1 of x squared?" },
+      { t: 6.6, who: "R", text: "For x squared, the Taylor series is just x squared itself…" },
+      { t: 21, who: "P", text: "That is right." },
+      { t: 41, who: "P", text: "Just make a Taylor series of sine of x." },
+      { t: 44, who: "R", text: "x minus x cubed over 3 factorial plus x to the fifth over 5 factorial, and so on." },
+      { t: 67, who: "P", text: "I wanted to ask you about the Fourier transform of x squared." },
+      { t: 74, who: "R", text: "…a bit tricky since it's not square integrable. It'll involve some distributions and a very grumpy-looking delta function." },
+    ],
+  },
+  {
+    id: "x-hearing", title: "“Maybe it's a ghost note”: can Reachy hear music?", theme: "Perception", lang: "EN",
+    blurb: "The participant plays notes for Reachy. It hears his voice but not the instrument, and explains why.",
+    ...X("hearing", "13c76f02", "1c01cf70"),
+    lines: [
+      { t: 0, who: "R", text: "I'm focusing as hard as I can, but I'm still not hearing anything. Maybe it's a ghost note." },
+      { t: 8, who: "P", text: "So that means you wouldn't even be able to react if I played an instrument." },
+      { t: 24.8, who: "P", text: "…you can hear me speaking, but you can't hear the notes. Why is that?" },
+      { t: 32, who: "R", text: "My system is tuned to recognize speech patterns, not musical notes. I'm great at chatting, but I'm a terrible music critic." },
+      { t: 42, who: "P", text: "So you would only recognize music if it was sung by a person?" },
+      { t: 48, who: "R", text: "If it's sung as speech, I might catch it. Otherwise, I'm mostly just a very expensive paperweight for musicians." },
+    ],
+  },
+  {
+    id: "x-heartbeat", title: "A heartbeat that starts the conversation", theme: "Body signals", lang: "EN",
+    blurb: "A guest at our midpoint review wears the heart-rate sensor and describes a favorite place. Reachy listens to the story and to the pulse.",
+    ...X("heartbeat", "219ac3d0", "dc9bb466"),
+    lines: [
+      { t: 3.8, who: "R", text: "That sounds like a truly peaceful memory… And your heart is beating at a calm 70…" },
+      { t: 24.8, who: "R", text: "What kind of sounds did you hear there? I'm curious to know." },
+      { t: 29.8, who: "P", text: "It was very quiet there… the mournful call of a loon in the middle of the night, crickets, bats, the pond lapping against the beach." },
+      { t: 58.8, who: "R", text: "Wow, your heart just sped up to 74 beats a minute as you described that." },
+      { t: 71.8, who: "R", text: "If your heart could make music right now, what kind of melody would it be?" },
+    ],
+  },
+  {
+    id: "x-two-reachys", title: "Two Reachys, in French, stuck in a loop", theme: "Robot ↔ robot", lang: "FR",
+    blurb: "We let two Reachy Minis talk to each other in French. They are very polite, and they notice when they start repeating.",
+    ...X("two-reachys", "cbe69262", "d7da0bbf"),
+    lines: [
+      { t: 0, who: "note", text: "Two Reachy Minis talking to each other in French." },
+      { t: 4.7, who: "R", text: "On dirait qu'une boucle infinie s'est glissée dans vos circuits. Je vais appeler un technicien virtuel pour nous sortir de là.", en: "Looks like an infinite loop slipped into your circuits. I'll call a virtual technician to get us out." },
+      { t: 14, who: "R2", text: "Oh, vous avez tout à fait raison… C'est un peu embarrassant, je dois l'avouer.", en: "Oh, you're absolutely right… It's a bit embarrassing, I must admit." },
+      { t: 32.4, who: "R2", text: "En attendant, y a-t-il autre chose que je puisse faire pour vous ?", en: "In the meantime, is there anything else I can do for you?" },
+      { t: 40.2, who: "R", text: "Ne soyez pas embarrassé. C'est ça le charme des robots.", en: "Don't be embarrassed. That's the charm of robots." },
+    ],
+  },
+];
+
+const NEXT_STEPS = [
+  {
+    when: "Before Junín · Dec 2026", c: "var(--bauhaus-red)",
+    items: [
+      "Filter tool calls out of speech so Reachy never reads its search query aloud.",
+      "Set the session language at the start; switching only when the student asks.",
+      "Loop guard and turn-taking for two-robot mode.",
+      "Offline fallback: local speech-to-text and a cached set of answers for weak connections.",
+    ],
+  },
+  {
+    when: "In Junín · late Dec", c: "var(--bauhaus-yellow)",
+    items: [
+      "Run the 60-minute session below in each school, in Spanish first.",
+      "Record greetings and short phrases in Quechua with local teachers to test what Reachy understands.",
+      "Run the same survey with students (with teachers and parents' consent).",
+      "Log every misunderstanding as a fix for the next version.",
+    ],
+  },
+  {
+    when: "After · 2027", c: "var(--bauhaus-blue)",
+    items: [
+      "Pitch detection so Reachy can respond to instruments and sung notes.",
+      "A small library of role-play characters for language practice.",
+      "Heartbeat activity as a biology module, opt-in and with no data stored.",
+      "Publish the curriculum so other Polyglot Science volunteers can run it.",
+    ],
+  },
+];
+
+const FLOW = [
+  { min: "0–5 min", t: "Pulse hello", d: "Each student holds the sensor. Reachy greets them and its antennas move with their heartbeat.", from: "Heartbeat", c: "#F472B6" },
+  { min: "5–15", t: "Two robots model a dialogue", d: "Two Reachys act out a greeting in Spanish and Quechua; then students take one robot's part.", from: "Two Reachys", c: "var(--ink)" },
+  { min: "15–30", t: "Role play", d: "Reachy plays a character, like a grumpy market seller, and students negotiate with it in the target language.", from: "Try to be angry", c: "var(--bauhaus-red)" },
+  { min: "30–45", t: "Math as instructions", d: "Arrow cards become a program Reachy runs. Predict, watch, explain the gap; Reachy checks each step out loud.", from: "Taylor series", c: "var(--bauhaus-blue)" },
+  { min: "45–55", t: "Rhythm and sound", d: "Students clap, drum or sing; Reachy answers the rhythm. Needs the pitch detector from our next steps.", from: "Ghost note", c: "var(--bauhaus-yellow)" },
+  { min: "55–60", t: "Survey and goodnight", d: "A short survey in Spanish, then “Ve a dormir, Reachy” and it droops off to sleep.", from: "Conversations", c: "var(--charcoal)" },
+];
+
+const ARCH = [
+  { t: "Listen", d: "Microphone → speech-to-text (local when offline), plus a pitch detector for music.", c: "var(--bauhaus-red)" },
+  { t: "Sense", d: "Heart-rate sensor → BPM sets how lively Reachy moves and can be mentioned in the prompt.", c: "#F472B6" },
+  { t: "Decide", d: "Agent with a fixed session language, a role card for the activity, and a loop guard for robot-to-robot turns.", c: "var(--bauhaus-yellow)" },
+  { t: "Act", d: "Voice + one gesture tag per reply; tool calls are stripped before speaking.", c: "var(--bauhaus-blue)" },
+];
+
 /* ── Questionnaire (Google Form, created Dec 2026) ───────────────────── */
 const L5 = "Strongly disagree → Strongly agree";
 const SURVEY: SurveySection[] = [
   {
     id: "about", title: "About you", color: "var(--charcoal)",
-    why: "Prior exposure shapes first impressions. Someone who has never met a robot or worn a headset reacts differently from a lab regular, so we record it first.",
+    why: "Prior exposure shapes first impressions. Someone who has never met a robot reacts differently from a lab regular, so we record it first.",
     questions: [
       { q: "Age group", kind: "Choice", scale: "Under 18 · 18–24 · 25–34 · 35–44 · 45+" },
       { q: "Before today, how much experience did you have interacting with robots?", kind: "Scale 1–5", scale: "None → Work with robots regularly" },
-      { q: "How often have you used VR before?", kind: "Choice", scale: "Never · 1–2 times · 3 or more" },
-      { q: "Which experience(s) did you take part in today?", kind: "Branch", scale: "Spoken learning · Reachoreo VR dance · Both" },
     ],
   },
   {
@@ -175,42 +323,14 @@ const SURVEY: SurveySection[] = [
     ],
   },
   {
-    id: "vr", title: "Study 2: Reachoreo VR", color: "var(--bauhaus-blue)",
-    why: "Movement is a way of learning too. Before asking whether people enjoyed dancing with a coach, we check that the headset was safe and comfortable.",
-    questions: [
-      { q: "Nausea · Dizziness · Disorientation · Headache or eye strain", kind: "Grid", scale: "None · Slight · Moderate · Severe" },
-      { q: "Headset comfort, space to move, session length, presence, body tracking, music sync", kind: "Likert ×6", scale: L5 },
-      { q: "The coach's moves were easy to follow; pace was right; I could tell when I was correct; difficulty matched my level", kind: "Likert ×4", scale: L5 },
-      { q: "Which coach feedback helped you most?", kind: "Checkbox", scale: "Visual demo · Spoken cues · Score · Encouragement" },
-      { q: "I had fun · learned new moves · feel more confident · would do this as exercise · could use it without help", kind: "Likert ×5", scale: L5 },
-      { q: "How physically demanding was the session?", kind: "Choice", scale: "Not demanding → Too demanding" },
-      { q: "Overall, how would you rate Reachoreo?", kind: "Scale 1–10", scale: "Very poor → Excellent" },
-      { q: "What felt most awkward, confusing, or uncomfortable in VR?", kind: "Open" },
-    ],
-  },
-  {
-    id: "partner", title: "Dancing with Reachy", color: "var(--bauhaus-yellow)",
-    why: "Is Reachy a partner or just scenery? These items separate expressiveness from responsiveness, and check whether it pulls attention away from the coach.",
-    questions: [
-      { q: "Reachy's movements were expressive.", kind: "Likert", scale: L5 },
-      { q: "Reachy's movements were in sync with the music.", kind: "Likert", scale: L5 },
-      { q: "Reachy felt like a dance partner, not just a background character.", kind: "Likert", scale: L5 },
-      { q: "Reachy responded to my movements.", kind: "Likert", scale: L5 },
-      { q: "Reachy made me more motivated to dance.", kind: "Likert", scale: L5 },
-      { q: "Reachy was distracting.", kind: "Likert", scale: L5 },
-      { q: "Who did you pay more attention to while dancing?", kind: "Choice", scale: "Mostly the coach · Both · Mostly Reachy" },
-    ],
-  },
-  {
     id: "impression", title: "Impression of Reachy", color: "var(--bauhaus-red)",
-    why: "Five semantic-differential pairs, in the spirit of the Godspeed questionnaire, so we can compare the same robot across conversation and dance, and later across Stanford and Junín.",
+    why: "Five semantic-differential pairs, in the spirit of the Godspeed questionnaire, so we can compare the same robot across sessions, and later across Stanford and Junín.",
     questions: [
       { q: "Fake ↔ Natural", kind: "Scale 1–5" },
       { q: "Machinelike ↔ Humanlike", kind: "Scale 1–5" },
       { q: "Unfriendly ↔ Friendly", kind: "Scale 1–5" },
       { q: "Incompetent ↔ Competent", kind: "Scale 1–5" },
       { q: "Anxious ↔ Relaxed", kind: "Scale 1–5" },
-      { q: "(Both studies) Where did Reachy feel more natural?", kind: "Choice", scale: "Conversation · Dance · About the same" },
     ],
   },
   {
@@ -239,13 +359,13 @@ const LEARNINGS = [
   { t: "People checked the robot", d: "“¿Tienes algún paper?” Participants asked where answers came from and pushed back on course recommendations. That habit of questioning sources is something we want to teach kids explicitly.", c: "var(--bauhaus-yellow)" },
   { t: "Agency stays with the learner", d: "“Yo puedo darte el mapa, pero tú eres quien sabe hacia dónde caminar.” Reachy should guide students without giving them the answers.", c: "var(--bauhaus-red)" },
   { t: "Hide the machinery", d: "Twice, Reachy read part of its own search query aloud. It's harmless for an adult but confusing for a ten-year-old, so it's a fix before Junín.", c: "var(--bauhaus-blue)" },
-  { t: "Plan for things breaking", d: "In one VR session Reachy stopped moving and the researcher had to fix it during the session. Rural schools mean offline fallbacks, spare cables and a non-robot plan B.", c: "var(--bauhaus-yellow)" },
+  { t: "Plan for things breaking", d: "Every answer on this page went through a cloud model and a web search. Rural schools mean spotty internet, so we need offline fallbacks, spare cables and a non-robot plan B.", c: "var(--bauhaus-yellow)" },
 ];
 
 const ROADMAP = [
   { when: "Ongoing", t: "Online workshops", d: "Polyglot Science coffee chats, mentorship and science sessions in Spanish, Quechua, Aymara, English, French and German." },
   { when: "Oct–Nov 2026", t: "Programming Reachy", d: "Heartsong: a heartbeat-woken Reachy Mini that talks in 30 languages, with expressive voice and matching gestures." },
-  { when: "Dec 1, 2026", t: "First user sessions", d: "Spoken learning in Spanish and English, plus Reachoreo VR dance, at Stanford." },
+  { when: "Dec 1, 2026", t: "First user sessions", d: "Spoken learning in Spanish and English at Stanford, plus open-ended explorations: role play, math, music, heartbeat and two robots talking." },
   { when: "Dec 2026", t: "Curriculum in embodied AI", d: "Three workshop modules with Invivo Lab: languages, math as step-by-step instructions, and predicting robot motion." },
   { when: "Late Dec 2026", t: "Junín, Peru", d: "Reachy travels to rural schools in Junín for in-person workshops." },
   { when: "Jan 2027", t: "Field notes", d: "Clips, reactions and survey results from Junín will be added to this page." },
@@ -275,7 +395,7 @@ export default function ReachyPolyglotCaseStudy() {
           <p className="cs-hero__eyebrow">Case study · Polyglot Science · 2026</p>
           <h1>Reachy <em>×</em> Polyglot Science</h1>
           <p className="cs-lede">
-            A small robot that answers in your language. These are the conversations, dances and reactions from our first
+            A small robot that answers in your language. These are the conversations, experiments and reactions from our first
             Reachy Mini user sessions, the questions we asked afterwards, and the plan to bring Reachy to rural schools in
             Junín, Peru, this December.
           </p>
@@ -283,14 +403,14 @@ export default function ReachyPolyglotCaseStudy() {
             <div><dt>Role</dt><dd>Co-founder of Polyglot Science; robot programming, study design, facilitation &amp; curriculum</dd></div>
             <div><dt>Partners</dt><dd>Invivo Lab (workshop funding) · Stanford · CS334 collaborator Victoria Virgen (Heartsong)</dd></div>
             <div><dt>Timeline</dt><dd>Fall 2026 → Junín workshops, late December 2026</dd></div>
-            <div><dt>Tools</dt><dd>Reachy Mini SDK, ElevenLabs Agents, Unity + Meta Quest (Reachoreo), Google Forms</dd></div>
+            <div><dt>Tools</dt><dd>Reachy Mini SDK, ElevenLabs Agents, heart-rate sensor, Whisper, Google Forms</dd></div>
           </dl>
           <div className="cs-hero__media">
             <LoopVideo src={`${M}/hero-conversation-28a95774.mp4`} poster={`${M}/hero-conversation-poster-a90c1206.jpg`}
               label="A participant sitting on the floor talks with Reachy Mini on a low table" />
           </div>
           <div className="cs-stats rp-stats">
-            <div className="cs-stat" style={{ "--c": "var(--bauhaus-red)" } as CSSProperties}><b>11</b><span>recorded sessions on Dec 1: conversations and VR dance</span></div>
+            <div className="cs-stat" style={{ "--c": "var(--bauhaus-red)" } as CSSProperties}><b>14</b><span>playable moments on this page: 9 conversations and 5 explorations</span></div>
             <div className="cs-stat" style={{ "--c": "var(--bauhaus-yellow)" } as CSSProperties}><b>3</b><span>languages heard in one conversation: Spanish, English, Portuguese</span></div>
             <div className="cs-stat" style={{ "--c": "var(--bauhaus-blue)" } as CSSProperties}><b>30</b><span>languages Reachy can speak with our setup</span></div>
             <div className="cs-stat" style={{ "--c": "var(--cream)" } as CSSProperties}><b>Dec</b><span>Reachy travels to rural schools in Junín, Peru</span></div>
@@ -310,7 +430,8 @@ export default function ReachyPolyglotCaseStudy() {
         <p className="cs-p">
           Before taking Reachy to classrooms in Peru, we wanted to see how real people talk to it. On December 1 we ran
           our first user sessions. Participants asked STEM questions in Spanish and English, pushed it into other
-          languages, questioned its sources, and danced with it in VR. Then they filled out a questionnaire.
+          languages and questioned its sources. In open-ended sessions we also tested what it could hear and feel, and let two
+          Reachys talk to each other. Then participants filled out a questionnaire.
           This page collects what happened.
         </p>
         <div className="cs-hmw">
@@ -412,32 +533,67 @@ export default function ReachyPolyglotCaseStudy() {
         </ul>
       </Section>
 
-      {/* ── 06 Dance ──────────────────────────────────────────────────── */}
-      <Section id="dance" n={6} label="Dance" title="Reachoreo: learning with your whole body">
+      {/* ── 06 Explorations ───────────────────────────────────────────── */}
+      <Section id="explorations" n={6} label="Explorations" title="Beyond Q&amp;A: five questions we pushed on">
         <p className="cs-p">
-          The second study took Reachy into VR. In <em>Reachoreo</em>, a Meta Quest dance experience, a virtual coach
-          teaches moves to merengue, hip-hop and disco, while Reachy robots dance along or freestyle with you.
-          Rhythm, counting and coordination are learning too, and they don&apos;t depend on what language you speak.
+          Our first robot work was about movement: in <Link href="/experience/human-robot-interaction/connection">Connection</Link> we
+          captured two people dancing and turned that data into animation. Reachy brought the movement back into a room
+          with people in it. Once the basic conversations worked, we used open-ended sessions to probe the edges: could
+          it play a role, follow real math, hear music, feel a pulse, or hold a conversation with another robot?
+          Each clip below is one of those questions.
         </p>
-        <div className="rp-dance">
-          {[
-            ["dance-first-steps-215a7798", "dance-first-steps-poster-463f6d35", "First steps: learning the controls."],
-            ["dance-arms-up-d50fca62", "dance-arms-up-poster-fe196dce", "Arms up for the chorus."],
-            ["dance-merengue-2fc3c19f", "dance-merengue-poster-cce371d8", "Merengue, following the coach."],
-            ["dance-groove-f33831fe", "dance-groove-poster-1a2a8daf", "Finding the groove."],
-            ["dance-freestyle-92e6a94a", "dance-freestyle-poster-7eeb7312", "Freestyle with Reachy."],
-            ["dance-spin-19e60ce5", "dance-spin-poster-3fe697e6", "Reaching for the next move."],
-          ].map(([v, p, c]) => (
-            <Figure key={v} className="cs-landscape" caption={c}>
-              <LoopVideo src={`${M}/${v}.mp4`} poster={`${M}/${p}.jpg`} label={c} />
-            </Figure>
+
+        <ol className="rp-qs" aria-label="Questions we explored">
+          {EXPLORE.map((e, i) => (
+            <li key={e.id} style={{ "--c": e.c } as CSSProperties}>
+              <small>Q{i + 1} · {e.theme}</small><b>{e.q}</b>
+            </li>
+          ))}
+        </ol>
+
+        <MomentReel moments={EXPLORE_MOMENTS} label="explorations" />
+
+        <h3 className="cs-h3 rp-h3">What we found, and how to build on it</h3>
+        <div className="rp-find" role="table" aria-label="Findings and next builds per exploration">
+          <div className="rp-find__row rp-find__head" role="row">
+            <span role="columnheader">Question</span><span role="columnheader">What we found</span><span role="columnheader">Build on it</span>
+          </div>
+          {EXPLORE.map((e) => (
+            <div key={e.id} className="rp-find__row" role="row" style={{ "--c": e.c } as CSSProperties}>
+              <b role="cell">{e.q}</b><span role="cell">{e.found}</span><span role="cell">{e.next}</span>
+            </div>
           ))}
         </div>
-        <div className="cs-four rp-shots">
-          <Figure caption="Inside: the coach, two Reachys and you."><img src={`${M}/robots-dancing-zazie-cfcd008a.jpg`} alt="VR dance studio with a blue coach avatar and Reachy robots on pedestals" loading="lazy" decoding="async" /></Figure>
-          <Figure caption="Merengue level, mirrored."><img src={`${M}/level-merengue-244d5565.jpg`} alt="Coach avatar mid-step in front of a mirror" loading="lazy" decoding="async" /></Figure>
-          <Figure caption="Main menu, between two Reachys."><img src={`${M}/expression-enthusiastic-903eb36c.jpg`} alt="Reachoreo menu floating between two Reachy robots" loading="lazy" decoding="async" /></Figure>
-          <Figure caption="Freestyle scoring: combos and fever."><img src={`${M}/freestyle-display-955a913f.jpg`} alt="Freestyle mode showing score, OK rating and an 18 combo" loading="lazy" decoding="async" /></Figure>
+
+        <h3 className="cs-h3 rp-h3">Concrete next steps</h3>
+        <div className="cs-three rp-steps">
+          {NEXT_STEPS.map((g) => (
+            <div key={g.when} className="cs-card" style={{ "--c": g.c } as CSSProperties}>
+              <span className="cs-card__tag">{g.when}</span>
+              <ul>{g.items.map((it) => <li key={it}>{it}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+
+        <h3 className="cs-h3 rp-h3">What a future implementation could look like</h3>
+        <p className="cs-p">
+          Put together, the explorations become one Reachy session for a classroom in Junín. It runs on a laptop with
+          the robot, a clip-on heart-rate sensor and, when there&apos;s a second robot, a partner Reachy. Each block
+          comes from a clip above.
+        </p>
+        <ol className="rp-flow" aria-label="A 60-minute Reachy workshop">
+          {FLOW.map((f) => (
+            <li key={f.t} style={{ "--c": f.c } as CSSProperties}>
+              <small>{f.min}</small><b>{f.t}</b><span>{f.d}</span><em>From: {f.from}</em>
+            </li>
+          ))}
+        </ol>
+        <div className="rp-arch" aria-label="System sketch">
+          {ARCH.map((a, i) => (
+            <div key={a.t} className="rp-arch__box" style={{ "--c": a.c } as CSSProperties}>
+              <small>{String(i + 1).padStart(2, "0")}</small><b>{a.t}</b><span>{a.d}</span>
+            </div>
+          ))}
         </div>
       </Section>
 
@@ -446,7 +602,7 @@ export default function ReachyPolyglotCaseStudy() {
         <p className="cs-p">
           After their sessions, participants answered a branching questionnaire (consent first, about 5–10 minutes,
           anonymous). Each section maps to a question we need answered before Junín: Is Reachy understood? Does it help people
-          learn? Is VR safe and fun? Does Reachy feel like a partner?
+          learn? How do people see it? Would they come back?
         </p>
         <SurveyExplorer sections={SURVEY} formUrl={FORM_URL} />
       </Section>
@@ -509,7 +665,7 @@ export default function ReachyPolyglotCaseStudy() {
           </div>
           <div className="cs-next">
             <Link href="/experience/human-robot-interaction" className="cs-btn" transitionTypes={["nav-back"]}>← Human-Robot Interaction</Link>
-            <Link href="/experience/human-robot-interaction/connection" className="cs-btn cs-btn--solid" transitionTypes={["nav-forward"]}>Next: Connection →</Link>
+            <Link href="/experience/human-robot-interaction/connection" className="cs-btn cs-btn--solid" transitionTypes={["nav-forward"]}>Where it started: Connection →</Link>
           </div>
         </div>
       </section>
@@ -542,10 +698,35 @@ const RP_CSS = `
   .rp-body code { font-family: var(--font-geist-mono), monospace; font-size: 14px; color: var(--bauhaus-yellow); }
   .rp-body span { font-family: var(--font-body); font-size: 15px; line-height: 1.55; color: rgba(240,237,230,0.82); }
 
-  .rp-dance { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin: clamp(22px, 3vw, 32px) 0; }
-  @media (max-width: 900px) { .rp-dance { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 520px) { .rp-dance { grid-template-columns: 1fr; } }
-  .rp-shots .cs-fig__media img { aspect-ratio: 16 / 9; object-fit: cover; }
+  .rp-qs { list-style: none; padding: 0; margin: clamp(22px, 3vw, 32px) 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 1000px) { .rp-qs { grid-template-columns: 1fr 1fr; } }
+  .rp-qs li { padding: 14px 16px; border: 2px solid var(--ink); border-top: 6px solid var(--c); background: #FFFDF7; display: grid; gap: 6px; align-content: start; }
+  .rp-qs small { font-family: var(--font-geist-mono), monospace; font-size: 11px; color: rgba(31,41,55,0.6); }
+  .rp-qs b { font-family: var(--font-body); font-size: 16px; line-height: 1.35; }
+  .rp-h3 { margin-top: clamp(40px, 5vw, 60px); }
+  .rp-find { display: grid; border-top: 2px solid var(--ink); }
+  .rp-find__row { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) minmax(0, 1.2fr); gap: clamp(14px, 2vw, 28px); padding: 16px 0 16px 14px; border-bottom: 1px solid rgba(31,41,55,0.18); border-left: 4px solid var(--c, transparent); }
+  .rp-find__head { padding-top: 10px; padding-bottom: 10px; font-family: var(--font-body); font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(31,41,55,0.6); }
+  .rp-find__row b { font-family: var(--font-body); font-size: 16px; }
+  .rp-find__row span { font-family: var(--font-body); font-size: 15px; line-height: 1.55; color: rgba(31,41,55,0.82); }
+  @media (max-width: 800px) { .rp-find__row { grid-template-columns: 1fr; gap: 6px; } .rp-find__head { display: none; } }
+  .rp-steps ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+  .rp-flow { list-style: none; padding: 0; margin: 0 0 clamp(22px, 3vw, 32px); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; border: 2px solid var(--ink); }
+  .rp-flow li { padding: 16px; display: grid; gap: 6px; align-content: start; background: #FFFDF7; border-top: 6px solid var(--c); }
+  .rp-flow li + li { border-left: 1px solid rgba(31,41,55,0.2); }
+  .rp-flow small { font-family: var(--font-geist-mono), monospace; font-size: 11px; color: rgba(31,41,55,0.6); }
+  .rp-flow b { font-family: var(--font-body); font-size: 16px; line-height: 1.3; }
+  .rp-flow span { font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: rgba(31,41,55,0.8); }
+  .rp-flow em { font-style: normal; font-family: var(--font-geist-mono), monospace; font-size: 11px; color: rgba(31,41,55,0.55); }
+  @media (max-width: 1000px) { .rp-flow { grid-template-columns: 1fr 1fr; } .rp-flow li + li { border-left: 0; } }
+  @media (max-width: 560px) { .rp-flow { grid-template-columns: 1fr; } }
+  .rp-arch { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+  .rp-arch__box { position: relative; padding: 16px 18px; background: var(--ink); color: var(--cream); border-left: 6px solid var(--c); display: grid; gap: 6px; }
+  .rp-arch__box + .rp-arch__box::before { content: "→"; position: absolute; left: -24px; top: 50%; transform: translateY(-50%); color: var(--ink); font-size: 20px; font-weight: 800; }
+  .rp-arch small { font-family: var(--font-geist-mono), monospace; font-size: 11px; opacity: 0.6; }
+  .rp-arch b { font-family: var(--font-body); font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .rp-arch span { font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: rgba(240,237,230,0.82); }
+  @media (max-width: 900px) { .rp-arch { grid-template-columns: 1fr 1fr; } .rp-arch__box + .rp-arch__box::before { display: none; } }
 
   .rp-learn { list-style: none; padding: 0; margin: 0 0 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
   @media (max-width: 900px) { .rp-learn { grid-template-columns: 1fr; } }
