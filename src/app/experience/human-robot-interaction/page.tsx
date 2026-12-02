@@ -1,0 +1,73 @@
+import type { Metadata } from "next";
+import SiteNav, { Breadcrumbs } from "@/components/SiteNav";
+import { MosaicTile } from "../filmmaking/FilmMedia";
+import styles from "../filmmaking/film.module.css";
+
+export const metadata: Metadata = {
+  title: "Human-Robot Interaction — Mathias Becerra",
+  description: "Case studies in human-robot interaction by Mathias Becerra: Reachy × Polyglot Science and Connection.",
+};
+
+/* Same reel layout as /experience/filmmaking: one looping tile per case study,
+ * staggered left/right. Hover reveals the title; click opens the case study.
+ * To add a project: put its loop + poster in /public/case-studies/<slug>/ and add an entry. */
+const PROJECTS = [
+  {
+    slug: "reachy-polyglot-science",
+    title: "Reachy × Polyglot Science",
+    meta: "2026 · Embodied AI · Multilingual STEM",
+    logline: "A robot that answers in your language, on its way to rural schools in Junín, Peru.",
+    loop: "/case-studies/reachy-polyglot/hero-conversation-28a95774.mp4",
+    poster: "/case-studies/reachy-polyglot/hero-conversation-poster-a90c1206.jpg",
+  },
+  {
+    slug: "connection",
+    title: "Connection",
+    meta: "2026 · Motion capture · Film",
+    logline: "A motion-captured duet about two strangers finding a shared rhythm.",
+    loop: "/case-studies/connection/hero-dance-dafb9352.mp4",
+    poster: "/case-studies/connection/hero-dance-poster-56b7bd40.jpg",
+  },
+];
+
+export default function HumanRobotInteractionPage() {
+  return (
+    <main className={styles.dark}>
+      <SiteNav current="Projects" />
+
+      <header className={`below-site-nav ${styles.reelHead}`}>
+        <div className={styles.heroCrumbs}>
+          <Breadcrumbs items={[{ label: "Projects", href: "/projects" }, { label: "Human-Robot Interaction" }]} />
+        </div>
+        <div className={styles.reelHeadRow}>
+          <h1 className={styles.reelTitle}>Human-Robot Interaction</h1>
+          <p className={styles.reelIntro}>
+            Robots that talk, dance and teach. Open a project to see the conversations, movement data and user
+            sessions behind it.
+          </p>
+        </div>
+      </header>
+
+      <section className={styles.reel} aria-label="Case studies">
+        {PROJECTS.map((p, i) => (
+          <figure key={p.slug} className={i % 2 ? styles.reelRight : styles.reelLeft}>
+            <MosaicTile
+              href={`/experience/human-robot-interaction/${p.slug}`}
+              src={p.loop}
+              poster={p.poster}
+              title={p.title}
+              label={p.logline}
+              cta="View case study →"
+              noun="case study"
+            />
+            <figcaption className={styles.reelCap}>
+              <span className={styles.reelNum}>{String(i + 1).padStart(2, "0")}</span>
+              <span className={styles.reelName}>{p.title}</span>
+              <span className={styles.reelMeta}>{p.meta}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </section>
+    </main>
+  );
+}

@@ -114,18 +114,18 @@ export function Outtakes({ clips }: { clips: Clip[] }) {
 
 /* Mosaic tile for the Filmmaking index: a silent loop that reveals the film's
  * title on hover/focus and links to the film's page. */
-export function MosaicTile({ href, src, poster, title, label, className, style }: {
+export function MosaicTile({ href, src, poster, title, label, className, style, cta = "View film →", noun = "film page" }: {
   href: string; src: string; poster: string; title: string; label: string;
-  className?: string; style?: React.CSSProperties;
+  className?: string; style?: React.CSSProperties; cta?: string; noun?: string;
 }) {
   return (
     <Link href={href} className={`${styles.tile} ${className ?? ""}`} style={style}
-      aria-label={`${title}: ${label}. Open the film page`}>
+      aria-label={`${title}: ${label}. Open the ${noun}`}>
       <LoopVideo src={src} poster={poster} alt="" />
       <span className={styles.tileVeil} aria-hidden="true">
         <span className={styles.tileLabel}>{label}</span>
         <span className={styles.tileTitle}>{title}</span>
-        <span className={styles.tileGo}>View film →</span>
+        <span className={styles.tileGo}>{cta}</span>
       </span>
     </Link>
   );
