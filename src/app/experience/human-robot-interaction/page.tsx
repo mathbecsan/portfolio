@@ -5,7 +5,7 @@ import styles from "../filmmaking/film.module.css";
 
 export const metadata: Metadata = {
   title: "Human-Robot Interaction — Mathias Becerra",
-  description: "Case studies in human-robot interaction by Mathias Becerra: Reachy × Polyglot Science and Connection.",
+  description: "Case studies in human-robot interaction by Mathias Becerra: Connection and Reachy × Polyglot Science.",
 };
 
 /* Same reel layout as /experience/filmmaking: one looping tile per case study,
@@ -13,20 +13,20 @@ export const metadata: Metadata = {
  * To add a project: put its loop + poster in /public/case-studies/<slug>/ and add an entry. */
 const PROJECTS = [
   {
+    slug: "connection",
+    title: "Connection",
+    meta: "2026 · Motion capture · Film",
+    logline: "A motion-captured duet, followed from dance to data, a Claude-made film and Blender.",
+    loop: "/case-studies/connection/hero-dance-dafb9352.mp4",
+    poster: "/case-studies/connection/hero-dance-poster-56b7bd40.jpg",
+  },
+  {
     slug: "reachy-polyglot-science",
     title: "Reachy × Polyglot Science",
     meta: "2026 · Embodied AI · Multilingual STEM",
     logline: "A robot that answers in your language, on its way to rural schools in Junín, Peru.",
     loop: "/case-studies/reachy-polyglot/hero-conversation-28a95774.mp4",
     poster: "/case-studies/reachy-polyglot/hero-conversation-poster-a90c1206.jpg",
-  },
-  {
-    slug: "connection",
-    title: "Connection",
-    meta: "2026 · Motion capture · Film",
-    logline: "A motion-captured duet about two strangers finding a shared rhythm.",
-    loop: "/case-studies/connection/hero-dance-dafb9352.mp4",
-    poster: "/case-studies/connection/hero-dance-poster-56b7bd40.jpg",
   },
 ];
 
@@ -42,8 +42,8 @@ export default function HumanRobotInteractionPage() {
         <div className={styles.reelHeadRow}>
           <h1 className={styles.reelTitle}>Human-Robot Interaction</h1>
           <p className={styles.reelIntro}>
-            Robots that talk, dance and teach. Open a project to see the conversations, movement data and user
-            sessions behind it.
+            From motion-capture data to a robot in the room. Start with Connection, where we turned a dance into
+            movement data, then see Reachy talk, react and teach.
           </p>
         </div>
       </header>

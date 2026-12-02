@@ -5,19 +5,20 @@ import { useRef, useState } from "react";
  * Pick a moment → the clip plays with sound and its transcript follows along;
  * click any line to jump there. Spanish/Portuguese lines carry an English gloss. */
 
-export type Line = { t: number; who: "P" | "R" | "note"; text: string; en?: string };
+export type Line = { t: number; who: "P" | "R" | "R2" | "note"; text: string; en?: string };
 export type Moment = {
-  id: string; title: string; theme: "Language" | "STEM" | "Trust" | "Reaction";
+  id: string; title: string; theme: string;
   lang: string; blurb: string; src: string; poster: string; lines: Line[];
 };
 
-const THEMES = ["All", "Language", "STEM", "Trust", "Reaction"] as const;
-const COLOR: Record<Moment["theme"], string> = {
-  Language: "var(--bauhaus-red)", STEM: "var(--bauhaus-blue)", Trust: "var(--bauhaus-yellow)", Reaction: "var(--ink)",
-};
+const PALETTE = ["var(--bauhaus-red)", "var(--bauhaus-blue)", "var(--bauhaus-yellow)", "var(--ink)", "#F472B6"];
+const WHO: Record<Line["who"], string> = { P: "Participant", R: "Reachy", R2: "Reachy 2", note: "Note" };
 
-export default function MomentReel({ moments }: { moments: Moment[] }) {
-  const [theme, setTheme] = useState<(typeof THEMES)[number]>("All");
+export default function MomentReel({ moments, label = "moments" }: { moments: Moment[]; label?: string }) {
+  const themes = [...new Set(moments.map((x) => x.theme))];
+  const THEMES = ["All", ...themes];
+  const COLOR = (t: string) => PALETTE[themes.indexOf(t) % PALETTE.length];
+  const [theme, setTheme] = useState("All");
   const [id, setId] = useState(moments[0].id);
   const [time, setTime] = useState(0);
   const [english, setEnglish] = useState(true);
@@ -39,7 +40,7 @@ export default function MomentReel({ moments }: { moments: Moment[] }) {
   return (
     <div className="reel">
       <style>{REEL_CSS}</style>
-      <div className="reel__filters" role="toolbar" aria-label="Filter moments by theme">
+      <div className="reel__filters" role="toolbar" aria-label={`Filter ${label} by theme`}>
         {THEMES.map((t) => (
           <button key={t} type="button" aria-pressed={theme === t} onClick={() => setTheme(t)}>{t}</button>
         ))}
@@ -53,7 +54,7 @@ export default function MomentReel({ moments }: { moments: Moment[] }) {
           {list.map((x, i) => (
             <li key={x.id}>
               <button type="button" aria-current={x.id === id ? "true" : undefined} onClick={() => pick(x.id)}
-                style={{ "--c": COLOR[x.theme] } as React.CSSProperties}>
+                style={{ "--c": COLOR(x.theme) } as React.CSSProperties}>
                 <img src={x.poster} alt="" loading="lazy" decoding="async" />
                 <span>
                   <small>{String(i + 1).padStart(2, "0")} · {x.theme} · {x.lang}</small>
@@ -72,7 +73,7 @@ export default function MomentReel({ moments }: { moments: Moment[] }) {
             {m.lines.map((l, i) => (
               <li key={i} className={`is-${l.who}${i === active ? " is-on" : ""}`}>
                 <button type="button" onClick={() => seek(l.t)}>
-                  <span className="reel__who">{l.who === "P" ? "Participant" : l.who === "R" ? "Reachy" : "Note"}</span>
+                  <span className="reel__who">{WHO[l.who]}</span>
                   <span className="reel__text">
                     {l.text}
                     {english && l.en && <em>{l.en}</em>}
@@ -114,6 +115,7 @@ const REEL_CSS = `
   .reel__script .is-on button { background: #FFF3DE; border-left-color: var(--bauhaus-red); }
   .reel__script .is-R.is-on button { border-left-color: var(--bauhaus-blue); }
   .reel__who { font-family: var(--font-body); font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; padding-top: 3px; }
+  .is-R2 .reel__who { color: #DB2777; } .is-R2.is-on button { border-left-color: #DB2777; }
   .is-R .reel__who { color: var(--bauhaus-blue); } .is-P .reel__who { color: var(--bauhaus-red); } .is-note .reel__who { color: rgba(31,41,55,0.5); }
   .reel__text { font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
   .is-note .reel__text { font-style: italic; color: rgba(31,41,55,0.65); font-size: 14px; }
