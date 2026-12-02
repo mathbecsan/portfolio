@@ -1,5 +1,6 @@
 "use client";
 import { use } from "react";
+import Link from "next/link";
 import ComingSoon from "@/components/ComingSoon";
 import SiteNav, { PageHero } from "@/components/SiteNav";
 
@@ -22,6 +23,22 @@ const CATEGORIES: Record<string, { title: string; description: string; accent: s
   "physical-computing-hardware": { title: "Physical Computing & Hardware", description: "Microcontrollers, sensors, prototyping, and embedded systems.",              accent: "#1F2937", thumb: "/experience-screen4/electronics-4ddf0a91.webp"       },
   "ai-governance-research": { title: "AI Governance Research", description: "Research on the policy, ethics, and governance of AI systems.",             accent: "#FBBF24", thumb: "/experience-screen4/research.svg"          },
   "community-education": { title: "Community-Centered Education Prototypes", description: "Learning tools co-designed with families, students, and educators.", accent: "#E63329", thumb: "/experience-screen4/community-education-ced63005.webp" },
+};
+
+// ── Published projects per field ─────────────────────────────────────────
+// Add a project here to replace the field's "Coming soon" placeholder with a card.
+type ProjectCard = { title: string; summary: string; meta: string; href: string; image: string; video?: string };
+const PROJECTS: Record<string, ProjectCard[]> = {
+  "human-robot-interaction": [
+    {
+      title: "Connection",
+      summary: "A motion-captured duet about two strangers finding a shared rhythm — turned into the short film The Circle and an explorable 3D world.",
+      meta: "Case study · 2026 · Motion capture, film, Blender",
+      href: "/experience/human-robot-interaction/connection",
+      image: "/case-studies/connection/hero-dance-poster-56b7bd40.jpg",
+      video: "/case-studies/connection/hero-dance-dafb9352.mp4",
+    },
+  ],
 };
 
 export default function CategoryPage({ params }: { params: Promise<{ category: string }> }) {
@@ -66,8 +83,41 @@ export default function CategoryPage({ params }: { params: Promise<{ category: s
             To add a project, copy the card below and fill in your details.
             ────────────────────────────────────────────────────────────────── */}
 
-        {/* Empty state — shown until this category has published projects */}
-        <ComingSoon />
+        {PROJECTS[category]?.length ? (
+          <div className="field-projects">
+            <style>{`
+              .field-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: clamp(20px, 3vw, 36px); }
+              .fp-card { display: block; color: var(--charcoal); text-decoration: none; border: 2px solid var(--ink); background: #FFFDF7; box-shadow: 8px 8px 0 var(--ink); transition: transform 0.2s, box-shadow 0.2s; }
+              .fp-card:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--bauhaus-red); }
+              .fp-card:focus-visible { outline: 3px solid var(--bauhaus-blue); outline-offset: 4px; }
+              .fp-card__media { aspect-ratio: 16 / 9; background: #000; overflow: hidden; border-bottom: 2px solid var(--ink); }
+              .fp-card__media img, .fp-card__media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+              .fp-card__body { padding: clamp(18px, 2.2vw, 26px); }
+              .fp-card__meta { font-family: var(--font-geist-mono), monospace; font-size: 12px; color: rgba(31,41,55,0.6); margin: 0 0 8px; }
+              .fp-card h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 3.4vw, 46px); line-height: 1; text-transform: uppercase; margin: 0 0 10px; }
+              .fp-card p { font-family: var(--font-body); font-size: 16px; line-height: 1.6; margin: 0 0 14px; }
+              .fp-card__cta { font-family: var(--font-body); font-size: 12px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--bauhaus-red); }
+            `}</style>
+            {PROJECTS[category].map((p) => (
+              <Link key={p.href} href={p.href} className="fp-card" transitionTypes={["nav-forward"]}>
+                <div className="fp-card__media">
+                  {p.video
+                    ? <video src={p.video} poster={p.image} muted loop playsInline autoPlay preload="metadata" aria-hidden="true" />
+                    : <img src={p.image} alt="" loading="lazy" decoding="async" />}
+                </div>
+                <div className="fp-card__body">
+                  <p className="fp-card__meta">{p.meta}</p>
+                  <h3>{p.title}</h3>
+                  <p>{p.summary}</p>
+                  <span className="fp-card__cta">Read the case study →</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        ) : (
+          /* Empty state — shown until this category has published projects */
+          <ComingSoon />
+        )}
 
         {/* ── PROJECT CARD TEMPLATE (copy & uncomment to add projects) ──────
         <div style={{
