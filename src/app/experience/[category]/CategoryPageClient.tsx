@@ -31,6 +31,14 @@ type ProjectCard = { title: string; summary: string; meta: string; href: string;
 const PROJECTS: Record<string, ProjectCard[]> = {
   "human-robot-interaction": [
     {
+      title: "Reachy × Polyglot Science",
+      summary: "Conversations, dances and reactions from our first Reachy Mini user sessions, on the way to co-teaching science workshops in rural schools in Junín, Peru.",
+      meta: "Case study · Dec 2026 · Embodied AI, multilingual STEM, user research",
+      href: "/experience/human-robot-interaction/reachy-polyglot-science",
+      image: "/case-studies/reachy-polyglot/hero-conversation-poster-a90c1206.jpg",
+      video: "/case-studies/reachy-polyglot/hero-conversation-28a95774.mp4",
+    },
+    {
       title: "Connection",
       summary: "A motion-captured duet about two strangers finding a shared rhythm — turned into the short film The Circle and an explorable 3D world.",
       meta: "Case study · 2026 · Motion capture, film, Blender",
