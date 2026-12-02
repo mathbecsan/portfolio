@@ -1,0 +1,451 @@
+import type { Metadata } from "next";
+import type { CSSProperties } from "react";
+import Link from "next/link";
+import SiteNav, { Breadcrumbs } from "@/components/SiteNav";
+import { CaseStudyStyles, Figure, Section, SectionNav } from "@/components/CaseStudy";
+import SoundtrackSwitcher, { type Track } from "./SoundtrackSwitcher";
+
+/* Following or Chasing? — Gita case study.
+ * Footage: 7 phone clips recorded Oct 6 2026, 8:28–9:16 PM (VID_20261006_*), reviewed frame by frame.
+ * The comparison uses one picture-locked shot (VID_20261006_211559, 1:50.0–2:07.5) with four soundtracks.
+ * Music and sound design are original, synthesized for this page (scratchpad/gita/score.py); no samples.
+ * Media: /public/case-studies/gita, cut by scratchpad/gita/build.sh. */
+
+export const metadata: Metadata = {
+  title: "Following or Chasing? — Mathias Becerra",
+  description: "Gita, a robot that follows one person, filmed in the Stanford Robotics Center. Switch the soundtrack on the same clip and watch a companion turn into a pursuer, then see the footage where following breaks down.",
+};
+
+const M = "/case-studies/gita";
+const GITA = "#D4E43A"; // Gita's chartreuse shell
+
+const SECTIONS = [
+  { id: "try", label: "Try it" },
+  { id: "context", label: "Context" },
+  { id: "experiment", label: "Footage → experiment" },
+  { id: "practice", label: "Following in practice" },
+  { id: "film", label: "Short film" },
+  { id: "outtakes", label: "Outtakes" },
+  { id: "log", label: "Footage log" },
+  { id: "reflection", label: "Reflection" },
+];
+
+/* Sound captions for the locked clip (seconds into the 17.5 s clip). */
+const TRACKS: Track[] = [
+  {
+    id: "original", label: "Original audio", mood: "The room as I recorded it", color: "var(--cream)",
+    src: `${M}/cmp-original-fcd0dd2e.m4a`, cut: `${M}/cmp-cut-original-1b8de62a.mp4`,
+    cues: [
+      { start: 0, end: 6, text: "[Building hum. Distant footsteps]" },
+      { start: 6, end: 13, text: "[Footsteps getting closer]" },
+      { start: 13, end: 17.5, text: "[Loud footsteps right by the camera, then they stop]" },
+    ],
+  },
+  {
+    id: "companion", label: "Companion", mood: "Warm, patient, walking together", color: GITA,
+    src: `${M}/cmp-companion-26fb6684.m4a`, cut: `${M}/cmp-cut-companion-0e017a6e.mp4`,
+    cues: [
+      { start: 0, end: 6.4, text: "[Soft F-major pad, low plucked notes]" },
+      { start: 6.4, end: 16, text: "[The melody climbs an octave; a light shaker joins]" },
+      { start: 16, end: 17.5, text: "[A bell chord as Gita arrives]" },
+    ],
+  },
+  {
+    id: "comedy", label: "Comedy", mood: "Persistent, a little clumsy, endearing", color: "#F472B6",
+    src: `${M}/cmp-comedy-ed499b01.m4a`, cut: `${M}/cmp-cut-comedy-1d59ae35.mp4`,
+    cues: [
+      { start: 0.8, end: 8.6, text: "[Bouncy pizzicato bass, woodblock]" },
+      { start: 8.6, end: 9, text: "[Boing! as Gita drifts]" },
+      { start: 10.4, end: 10.8, text: "[Boing (down)]" },
+      { start: 12.2, end: 12.6, text: "[Boing (up)]" },
+      { start: 15.55, end: 16, text: "[Music stops]" },
+      { start: 16, end: 16.9, text: "[Ta-da!]" },
+      { start: 16.95, end: 17.5, text: "[Slide whistle]" },
+    ],
+  },
+  {
+    id: "horror", label: "Horror", mood: "Something that keeps closing in", color: "var(--bauhaus-red)",
+    src: `${M}/cmp-horror-746bc4b3.m4a`, cut: `${M}/cmp-cut-horror-65043046.mp4`,
+    cues: [
+      { start: 0, end: 3.5, text: "[A low drone swells]" },
+      { start: 3.5, end: 8, text: "[A slow heartbeat]" },
+      { start: 8, end: 15.45, text: "[Heartbeat quickening; a high dissonant cluster rising]" },
+      { start: 15.45, end: 16, text: "[Silence. Only footsteps]" },
+      { start: 16, end: 17.5, text: "[A deep, low hit]" },
+    ],
+  },
+];
+
+const SOUND_CHOICES = [
+  { k: "Register", o: "Low building hum", c: "Mid–high: pad around middle C, melody up to C6", f: "Mid: pizzicato bass with high answers", h: "Very low (D1 drone, sub hits) under a thin high cluster" },
+  { k: "Rhythm", o: "My footsteps, uneven", c: "100 bpm, matched to my stride", f: "120 bpm oom-pah, a beat faster than me", h: "A heartbeat that speeds from 56 to 96 bpm" },
+  { k: "Instruments", o: "None", c: "Soft pad, plucked string, shaker, bell", f: "Pizzicato, woodblock, slide whistle", h: "Drone, sub thumps, tremolo sine cluster" },
+  { k: "Silence", o: "Mostly quiet", c: "None; it's continuous", f: "One beat of silence before the stop", h: "A held half-second before Gita stops" },
+  { k: "Natural sound", o: "All of it", c: "Footsteps kept low under the music", f: "Footsteps kept low", h: "Footsteps boosted and reverberant" },
+];
+
+/* Footage log. Times are into each source file. "Heard" is from the files' audio; speech was auto-transcribed and is marked uncertain. */
+const LOG = [
+  { f: "VID_20261006_202819", t: "0:00–0:15", me: "Walk a carpeted corridor at night, phone pointed back at Gita.", gita: "Follows centered about 2–3 m behind, tracking the hallway's bends; closes to arm's length at 0:12–0:15 when I slow and reach back.", heard: "Room tone, a steady motor/footstep hum.", why: "The clearest pursuit POV. Used under the horror bed in the film." },
+  { f: "VID_20261006_203005", t: "0:00–0:09", me: "Same corridor, phone angled down.", gita: "Follows close and steady.", heard: "Room tone.", why: "A tight, unremarkable follow. Outtake." },
+  { f: "VID_20261006_203110", t: "0:00–0:34", me: "Walk through the domestic suite's kitchen: past a glass wall, cabinets, stools and table legs, phone pointing down at Gita.", gita: "Turns with me and stays within about a body length. Around 0:15–0:24 it passes black stool and table legs without a visible stop. At 0:30–0:34 I reach down.", heard: "Room tone, wheel noise; a short word at 0:00 (auto-transcribed as “That's it”, uncertain).", why: "The obstruction check: what happens when furniture comes between us." },
+  { f: "VID_20261006_210645", t: "0:00–0:56", me: "Phone face-up on top of Gita; I lead it in loops through the atrium.", gita: "Its camera sees only the ceiling. The painted-sky panel passes overhead at ~0:07–0:12 and again at ~0:36–0:43: two laps. My face peers down at the start and end.", heard: "Wheels and a rumble that rises mid-take.", why: "The circular walk, seen from Gita's side. One uninterrupted take." },
+  { f: "VID_20261006_210925", t: "0:00–0:59", me: "Floor camera in a long corridor. I walk away with Gita (0:00–0:08), disappear, and come back alone (0:44–0:56).", gita: "Follows me out of frame. It is not in frame when I return.", heard: "Me at 0:00–0:04 (auto-transcribed as “Here, I'm here”, uncertain); then near-silence; my footsteps on the way back.", why: "The limit: I came back and the follower didn't. The footage doesn't show why." },
+  { f: "VID_20261006_211347", t: "0:00–3:08", me: "Same corridor. I set Gita off and walk the full length and back.", gita: "Follows me to the far end and back; on the return it trails a few steps behind me (~3:00–3:05).", heard: "Building hum, long near-silence.", why: "One uninterrupted round trip: the “infinite walking” take." },
+  { f: "VID_20261006_211559", t: "0:00–0:13", me: "Bend over Gita, lift and set it down, then walk off.", gita: "Turns and starts following.", heard: "Handling thumps at ~0:03 and ~0:09.", why: "The everyday start of every take: pairing and setting off." },
+  { f: "VID_20261006_211559", t: "1:50–2:07.5", me: "Walk back toward the floor camera.", gita: "Drifts left and right a step behind me (~1:58–2:03), falls back, catches up and stops beside the camera (~2:06).", heard: "Footsteps growing louder, then stopping.", why: "Both of us in frame and a readable change in distance: the locked clip for the comparison." },
+  { f: "VID_20261006_211559", t: "2:04–2:10", me: "Bend down to pick up the floor camera.", gita: "Parked at my feet.", heard: "Footsteps, handling.", why: "Outtake: my face looming into the lens." },
+];
+
+const OUTTAKES = [
+  { v: "o-peek-dd252ab4", p: "o-peek-poster-e9cfb6f1", t: "Checking on the passenger", c: "Before the loop take, I lean over Gita to see if the phone on top is recording. From Gita's side, I'm a face hovering over a ceiling." },
+  { v: "o-grab-b53fd0b5", p: "o-grab-poster-88681e92", t: "Too close to film", c: "End of the kitchen take: Gita has caught up to my shoes, so the only way to stop recording is to reach down past it." },
+  { v: "o-loom-ec6c5ffc", p: "o-loom-poster-1e24701a", t: "Retrieving the camera", c: "Gita parks politely by my feet while I fold myself in half to pick up the floor camera." },
+  { v: "o-close-7125d0e9", p: "o-close-poster-c6e4ba3f", t: "The world's most attentive suitcase", c: "Nine seconds of Gita following close on the carpet. Nothing happens; it just keeps being there." },
+];
+
+function Clip({ v, p, label, caption, sound = true }: { v: string; p: string; label: string; caption: React.ReactNode; sound?: boolean }) {
+  return (
+    <Figure className="gt-clip" caption={caption}>
+      <video className="cs-video" src={`${M}/${v}.mp4`} poster={`${M}/${p}.jpg`} controls playsInline preload="none" muted={!sound} aria-label={label} />
+    </Figure>
+  );
+}
+
+export default function GitaCaseStudy() {
+  return (
+    <main className="cs gt">
+      <CaseStudyStyles />
+      <style>{GT_CSS}</style>
+      <SiteNav current="Projects" />
+
+      {/* ── Hero ───────────────────────────────────────────────────────── */}
+      <header className="cs-hero gt-hero">
+        <div className="cs-hero__inner">
+          <Breadcrumbs items={[
+            { label: "Projects", href: "/projects" },
+            { label: "Human-Robot Interaction", href: "/experience/human-robot-interaction" },
+            { label: "Following or Chasing?" },
+          ]} />
+          <div className="gt-hero__grid">
+            <div>
+              <p className="cs-hero__eyebrow">Case study · Human-robot interaction · October 2026</p>
+              <h1>Following <em>or</em> Chasing?</h1>
+              <p className="cs-lede">
+                Gita only knows how to follow one person. I filmed it following me, then scored the same shot four ways
+                to find out how much of its “intent” comes from sound.
+              </p>
+              <dl className="cs-meta">
+                <div><dt>Role</dt><dd>Concept, script, performance, filming, edit and sound design</dd></div>
+                <div><dt>Platform</dt><dd>Gita, a two-wheeled following robot by Piaggio Fast Forward, in follow mode</dd></div>
+                <div><dt>Footage</dt><dd>7 phone takes, Oct 6 2026, 8:28–9:16 PM, Stanford Robotics Center</dd></div>
+              </dl>
+              <a className="cs-btn cs-btn--solid gt-jump" href="#try">Try the soundtrack switch ↓</a>
+            </div>
+            <figure className="gt-hero__still">
+              <img src={`${M}/hero-still-81daff9c.jpg`} alt="Gita, a round chartreuse robot on two wheels, rolling after the camera down a carpeted hallway at night" />
+              <figcaption>VID_20261006_202819 · 0:06</figcaption>
+            </figure>
+          </div>
+        </div>
+      </header>
+
+      <SectionNav items={SECTIONS} />
+
+      {/* ── 01 Try it ─────────────────────────────────────────────────── */}
+      <Section id="try" n={1} label="Try it" title="Same 17.5 seconds, four soundtracks" tone="cream">
+        <p className="cs-p">
+          I&apos;m walking back toward a camera on the floor. Gita drifts behind me, falls back, catches up and stops at my
+          feet. The picture, cuts and speed never change. Only the sound does. Switch while it plays; the clip keeps going
+          from the same moment.
+        </p>
+        <SoundtrackSwitcher picture={`${M}/cmp-picture-fc22d218.mp4`} poster={`${M}/cmp-poster-08ca3af1.jpg`} duration={17.5} tracks={TRACKS} />
+      </Section>
+
+      {/* ── 02 Context ────────────────────────────────────────────────── */}
+      <Section id="context" n={2} label="Context" title="A robot with one behavior">
+        <div className="gt-split">
+          <div>
+            <p className="cs-p">
+              Gita pairs with one person and follows them at walking pace. It has no face and no words, only movement,
+              lights and tones. For a course vignette I had to combine a platform&apos;s real capabilities with creative
+              expression, and Gita&apos;s single behavior looked, on camera, exactly like the opening of a horror film: a machine
+              that never speeds up, never gives up, and stops when you stop.
+            </p>
+            <p className="cs-p">
+              I wrote, performed and filmed it myself, holding the phone or leaving it on the floor, in the corridors, atrium
+              and small domestic suite of the Stanford Robotics Center, with Gita paired to me and following.
+            </p>
+          </div>
+          <ol className="gt-versions" aria-label="How the idea changed">
+            <li><small>Draft 1 · before filming</small><b>“Following Distance”</b><span>A quiet screenplay where Gita learns to keep time with a student&apos;s salsa basic. It imagined things Gita doesn&apos;t do on cue: keeping the beat, spinning, changing its light to amber.</span></li>
+            <li><small>Draft 2 · after filming</small><b>“Gita Is Chasing Me”</b><span>A horror-comedy rebuilt around what the robot actually did, including the moments it lost me. Its errors became the plot.</span></li>
+            <li className="is-now"><small>This page</small><b>Following or Chasing?</b><span>Instead of writing the robot&apos;s intent, test where it comes from: hold the picture still and change the sound.</span></li>
+          </ol>
+        </div>
+        <blockquote className="cs-quote">
+          <p>“The key shift was from writing a robot character and asking the robot to play it, to watching the robot and writing the character it was already playing.”</p>
+          <cite>From my project write-up</cite>
+        </blockquote>
+      </Section>
+
+      {/* ── 03 Footage → experiment ───────────────────────────────────── */}
+      <Section id="experiment" n={3} label="From footage to experiment" title="The footage was neutral. The sound wasn't." tone="ink">
+        <p className="cs-p">
+          Reviewing the takes, I noticed the original audio is almost empty: building hum, my footsteps, wheels. Yet in my head the same shots kept flipping between “it&apos;s walking with me” and
+          “it&apos;s coming for me.” My reading wasn&apos;t coming from the robot; it was coming from what I imagined hearing. So I picked one
+          shot where both readings are plausible and wrote the sound myself.
+        </p>
+        <div className="gt-table" role="table" aria-label="Sound design choices per soundtrack">
+          <div className="gt-table__row gt-table__head" role="row">
+            <span role="columnheader">Choice</span><span role="columnheader">Original</span><span role="columnheader">Companion</span><span role="columnheader">Comedy</span><span role="columnheader">Horror</span>
+          </div>
+          {SOUND_CHOICES.map((r) => (
+            <div key={r.k} className="gt-table__row" role="row">
+              <b role="rowheader">{r.k}</b><span role="cell">{r.o}</span><span role="cell">{r.c}</span><span role="cell">{r.f}</span><span role="cell">{r.h}</span>
+            </div>
+          ))}
+        </div>
+        <div className="gt-moment">
+          <figure>
+            <img src={`${M}/hero-still-tall-0be7897d.jpg`} alt="Close to the floor camera: my legs mid-stride and Gita right behind them" loading="lazy" decoding="async" />
+            <figcaption>0:11 in the locked clip</figcaption>
+          </figure>
+          <div>
+            <span className="cs-card__tag">One moment, three meanings</span>
+            <h3 className="cs-h3">0:16, Gita stops beside the camera</h3>
+            <ul className="cs-list">
+              <li><b>Companion:</b> a bell chord resolves the melody. It reads as arriving: we got here together.</li>
+              <li><b>Comedy:</b> the music stops a beat early, then “ta-da.” The stop becomes a punchline: it made it, barely.</li>
+              <li><b>Horror:</b> half a second of silence, then a low hit. The same stop now means it has reached you.</li>
+            </ul>
+            <p className="cs-p">Gita does nothing different. The cue decides whether the stop is an arrival, a joke or a threat.</p>
+          </div>
+        </div>
+      </Section>
+
+      {/* ── 04 Following in practice ──────────────────────────────────── */}
+      <Section id="practice" n={4} label="What following looked like" title="What following looked like in practice">
+        <p className="cs-p">
+          Underneath the soundtracks is a real robot doing one thing with varying success. These are the moments from the
+          seven takes that show it, with times into each source file.
+        </p>
+
+        <h3 className="cs-h3 gt-h3">Everyday following</h3>
+        <div className="gt-grid gt-grid--3">
+          <Clip v="e-pairing-a8e4bfc9" p="e-pairing-poster-90947aa1" label="I lift Gita, set it down and walk off; it turns and follows"
+            caption={<><b>Setting off</b> · 211559, 0:00–0:13. I lift Gita and set it down; it turns and falls in behind me.</>} />
+          <Clip v="e-start-3c1f027f" p="e-start-poster-19e18d24" label="Gita follows me down a long corridor away from the camera"
+            caption={<><b>Walking off together</b> · 210925, 0:00–0:09. Gita settles about a step behind me.</>} />
+          <Clip v="e-night-c6770c95" p="e-night-poster-11936fd6" label="Handheld view looking back at Gita following down a carpeted hallway"
+            caption={<><b>Keeping its distance, until I stop</b> · 202819, 0:00–0:15. Steady gap down the hall; it closes to arm&apos;s length when I slow at 0:12.</>} />
+        </div>
+
+        <h3 className="cs-h3 gt-h3">The kitchen: furniture between us</h3>
+        <p className="cs-p">
+          In the domestic suite I walked past a glass wall, cabinets, and the black legs of stools and a table, looking down
+          at Gita the whole time. I expected it to stall when a leg came between us. In this take it doesn&apos;t visibly stop: it
+          keeps turning with me and stays within about a body length. The stills below are the stretch where the legs are in
+          frame. If Gita ever paused here, occlusion would be one possible explanation, but this footage doesn&apos;t show a pause.
+        </p>
+        <div className="gt-kitchen">
+          <Clip v="e-kitchen-dc923050" p="e-kitchen-poster-5ddde504" label="Overhead view of Gita following me through a kitchen with cabinets and stool legs"
+            caption={<><b>Full take</b> · 203110, 0:00–0:34.</>} />
+          <Clip v="e-kitchen-slow-912b83a5" p="e-kitchen-slow-poster-02f07d54" label="Half-speed replay of Gita passing stool and table legs"
+            caption={<><b>Half-speed replay</b> · 203110, 0:14–0:24, the legs section.</>} />
+          <ol className="gt-strip" aria-label="Stills from 0:15 to 0:24">
+            {[["15-5-37d1311c", "0:15.5"], ["17-02f07d54", "0:17"], ["19-4c0f4089", "0:19"], ["21-5-1e11476e", "0:21.5"], ["23-5-32faa3cd", "0:23.5"]].map(([f, t]) => (
+              <li key={f}><img src={`${M}/e-kitchen-${f}.jpg`} alt={`Gita in the kitchen at ${t}`} loading="lazy" decoding="async" /><span>{t}</span></li>
+            ))}
+          </ol>
+        </div>
+
+        <h3 className="cs-h3 gt-h3">Circles, and the “infinite walk”</h3>
+        <div className="gt-grid gt-grid--2">
+          <Clip v="e-loop-05ca4bdb" p="e-loop-poster-0161a829" label="Gita's-eye view of the ceiling as it circles under a painted-sky panel twice"
+            caption={<><b>Two laps, from Gita&apos;s side</b> · 210645, 0:02–0:48, one take. With the phone on top of Gita, the painted-sky panel passes overhead at ~0:07 and again at ~0:36. The building turns; I appear at the edge of frame, leading.</>} />
+          <Clip v="e-roundtrip-6229df7f" p="e-roundtrip-poster-7a296f3c" label="Eight times speed: I walk away down a long corridor with Gita and come back"
+            caption={<><b>One round trip, uninterrupted</b> · 211347, 0:00–3:08 at 8× speed. We vanish down the corridor for almost three minutes and come back, Gita a few steps behind. A single take says “infinite” better than a montage could.</>} />
+        </div>
+
+        <h3 className="cs-h3 gt-h3">Where following broke down</h3>
+        <div className="gt-split gt-split--media">
+          <Clip v="e-alone-76160a21" p="e-alone-poster-4b6a565f" label="I walk back toward the floor camera alone; Gita does not appear"
+            caption={<><b>Coming back alone</b> · 210925, 0:40–0:59. Original sound.</>} />
+          <div>
+            <p className="cs-p">
+              In this take Gita follows me out of frame, and I come back alone. It never reappears before I pick up the
+              camera. The footage doesn&apos;t show what happened at the far end. It may have lost track of me, or I may have
+              walked back faster than it follows. What the camera does show is how little it tells you: an empty
+              corridor reads the same whether the robot is waiting, lost, or simply done.
+            </p>
+            <p className="cs-p">
+              I also wanted a clear running shot, where I sprint and Gita falls away. None of the seven takes has one; the
+              fastest I move is a brisk walk. In the locked clip you can see the softer version: Gita drops back a step and
+              then catches up.
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      {/* ── 05 Short film ─────────────────────────────────────────────── */}
+      <Section id="film" n={5} label="Short film" title="Following or Chasing? (1:58)" tone="ink">
+        <div className="gt-split gt-split--film">
+          <Figure className="gt-film">
+            <video className="cs-video" src={`${M}/film-2c9d5771.mp4`} poster={`${M}/film-poster-0be7897d.jpg`} controls playsInline preload="none"
+              aria-label="Short film: Following or Chasing?">
+              <track kind="captions" src={`${M}/film-captions.vtt`} srcLang="en" label="English (sound captions)" default />
+            </video>
+          </Figure>
+          <ol className="gt-beats" aria-label="The film's structure">
+            <li><small>0:00</small><b>The routine</b><span>Pairing Gita and setting off. Original sound.</span></li>
+            <li><small>0:14</small><b>A companion</b><span>The locked clip with the warm score.</span></li>
+            <li><small>0:32</small><b>A pursuit</b><span>The night corridor under a low drone, then the same locked clip again, now scored as horror. The repeat is the point.</span></li>
+            <li><small>1:05</small><b>The limits</b><span>Coming back alone; circling under the painted sky. The original sound returns.</span></li>
+            <li><small>1:41</small><b>An outtake</b><span>Peering into Gita&apos;s camera; folding over the floor camera. Then one line from my script.</span></li>
+          </ol>
+        </div>
+      </Section>
+
+      {/* ── 06 Outtakes ───────────────────────────────────────────────── */}
+      <Section id="outtakes" n={6} label="Outtakes" title="Outtakes worth keeping" tone="cream">
+        <div className="gt-grid gt-grid--4">
+          {OUTTAKES.map((o) => (
+            <Clip key={o.v} v={o.v} p={o.p} label={o.t} caption={<><b>{o.t}</b> · {o.c}</>} />
+          ))}
+        </div>
+      </Section>
+
+      {/* ── 07 Footage log ────────────────────────────────────────────── */}
+      <Section id="log" n={7} label="Footage log" title="Footage log">
+        <p className="cs-p">
+          Every take, reviewed frame by frame before choosing selects. Speech was auto-transcribed; almost nothing is said,
+          and uncertain words are marked.
+        </p>
+        <details className="gt-log" open>
+          <summary>9 logged moments from 7 source files</summary>
+          <div className="gt-log__scroll">
+            <table>
+              <thead><tr><th>Source · time</th><th>What I did</th><th>What Gita did</th><th>Heard</th><th>Why it belongs</th></tr></thead>
+              <tbody>
+                {LOG.map((l) => (
+                  <tr key={l.f + l.t}><td><code>{l.f}</code><br />{l.t}</td><td>{l.me}</td><td>{l.gita}</td><td>{l.heard}</td><td>{l.why}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </Section>
+
+      {/* ── 08 Reflection ─────────────────────────────────────────────── */}
+      <Section id="reflection" n={8} label="Reflection" title="How we read a robot's intent" tone="ink">
+        <ul className="cs-list" style={{ "--c": GITA } as CSSProperties}>
+          <li><b>Movement gives the facts; sound gives the motive.</b> Distance, pace and stopping are all Gita has to say. In the locked clip those facts never change, yet I read it as a partner, a clumsy pet or a pursuer depending only on the cue.</li>
+          <li><b>Silence is not neutral.</b> The original audio is nearly empty, and the horror version used that: one held half-second before the stop did more than any sting.</li>
+          <li><b>Breakdowns are the least legible part.</b> When following worked, it was easy to read. When it failed, the robot went quiet and out of frame. Coming back to an empty corridor, I couldn&apos;t tell whether Gita was lost, waiting or finished.</li>
+          <li><b>My readings are mine.</b> I haven&apos;t tested this with viewers yet. The poll above stays in your browser; a real study would ask people to name Gita&apos;s intent after each soundtrack.</li>
+        </ul>
+        <h3 className="cs-h3 gt-h3 gt-h3--light">Questions for future robot sound</h3>
+        <div className="cs-three">
+          {[
+            ["I see you", "How could a follower confirm it is tracking you without sounding like it's hunting you? A soft tick tied to your pace, like a companion's footsteps?", GITA],
+            ["I lost you", "When tracking drops, could the robot say so, out loud and in a way you'd notice from down the hall? Today the failure is silent.", "var(--bauhaus-red)"],
+            ["I'm waiting", "Waiting and being lost look identical. A distinct, calm idle sound could make “I'll stay here” different from “where did you go?”", "var(--bauhaus-blue)"],
+          ].map(([t, d, c]) => (
+            <div key={t} className="cs-card" style={{ "--c": c } as CSSProperties}><span className="cs-card__tag">{t}</span><p className="cs-p">{d}</p></div>
+          ))}
+        </div>
+        <blockquote className="cs-quote">
+          <p>“Gita doesn&apos;t know my name. It only knows how to follow.”</p>
+          <cite>Closing card from my script, “Gita Is Chasing Me”</cite>
+        </blockquote>
+      </Section>
+
+      {/* ── Credits ───────────────────────────────────────────────────── */}
+      <section className="cs-sec cs-sec--ink" aria-label="Credits">
+        <div className="cs-sec__inner">
+          <div className="cs-credits">
+            <div><h3>Made by</h3><p>Mathias Becerra: script, performance, camera, edit, sound</p></div>
+            <div><h3>Followed by</h3><p>Gita (Piaggio Fast Forward)</p></div>
+            <div><h3>Music &amp; sound</h3><p>Original score synthesized for this page in code; no third-party music or samples. Original audio from the takes.</p></div>
+          </div>
+          <div className="cs-next">
+            <Link href="/experience/human-robot-interaction" className="cs-btn" transitionTypes={["nav-back"]}>← Human-Robot Interaction</Link>
+            <Link href="/experience/human-robot-interaction/connection" className="cs-btn cs-btn--solid" transitionTypes={["nav-forward"]}>Next: Connection →</Link>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+const GT_CSS = `
+  .gt { --gita: ${GITA}; }
+  .gt-hero { background: #0E0F0A; }
+  .gt-hero h1 em { font-style: normal; color: var(--gita); }
+  .gt-hero__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+  @media (max-width: 900px) { .gt-hero__grid { grid-template-columns: 1fr; } }
+  .gt-hero__still { margin: 0; }
+  .gt-hero__still img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 2px solid var(--gita); }
+  .gt-hero__still figcaption { margin-top: 8px; font-family: var(--font-geist-mono), monospace; font-size: 11px; color: rgba(240,237,230,0.55); }
+  .gt-jump { margin-top: 20px; background: var(--gita) !important; border-color: var(--gita) !important; color: var(--ink) !important; }
+  .gt-h3 { margin-top: clamp(36px, 5vw, 56px); }
+  .gt-h3--light { color: var(--cream); }
+
+  .gt-split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(20px, 3.4vw, 48px); align-items: start; }
+  .gt-split--media { grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr); }
+  .gt-split--film { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); }
+  @media (max-width: 860px) { .gt-split, .gt-split--media, .gt-split--film { grid-template-columns: 1fr; } }
+
+  .gt-grid { display: grid; gap: clamp(12px, 1.6vw, 20px); margin-top: 16px; }
+  .gt-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gt-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gt-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 900px) { .gt-grid--3, .gt-grid--4 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .gt-grid--2, .gt-grid--3, .gt-grid--4 { grid-template-columns: 1fr; } }
+  .gt-clip .cs-video, .gt-film .cs-video { aspect-ratio: 9 / 16; object-fit: cover; background: #000; max-height: 80vh; }
+  .gt-grid--2 .gt-clip .cs-video { max-height: 70vh; }
+
+  .gt-versions { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .gt-versions li { display: grid; gap: 4px; padding: 14px 16px; border: 2px solid var(--ink); background: #FFFDF7; }
+  .gt-versions li.is-now { border-left: 8px solid var(--gita); }
+  .gt-versions small { font-family: var(--font-geist-mono), monospace; font-size: 11px; color: rgba(31,41,55,0.6); }
+  .gt-versions b { font-family: var(--font-body); font-size: 17px; }
+  .gt-versions span { font-family: var(--font-body); font-size: 14px; line-height: 1.55; color: rgba(31,41,55,0.8); }
+
+  .gt-table { display: grid; margin: clamp(22px, 3vw, 32px) 0; border-top: 2px solid var(--gita); overflow-x: auto; }
+  .gt-table__row { display: grid; grid-template-columns: 110px repeat(4, minmax(150px, 1fr)); gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(240,237,230,0.15); min-width: 720px; }
+  .gt-table__head { font-family: var(--font-body); font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(240,237,230,0.6); }
+  .gt-table__row b { font-family: var(--font-body); font-size: 14px; color: var(--gita); }
+  .gt-table__row span { font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: rgba(240,237,230,0.85); }
+
+  .gt-moment { display: grid; grid-template-columns: minmax(0, 0.45fr) minmax(0, 1.55fr); gap: clamp(18px, 3vw, 36px); align-items: start; margin-top: clamp(28px, 4vw, 44px); }
+  @media (max-width: 700px) { .gt-moment { grid-template-columns: 1fr; } }
+  .gt-moment figure { margin: 0; }
+  .gt-moment img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; border: 2px solid var(--gita); }
+  .gt-moment figcaption { margin-top: 6px; font-family: var(--font-geist-mono), monospace; font-size: 11px; opacity: 0.6; }
+  .gt-moment .cs-h3 { color: var(--cream); }
+
+  .gt-kitchen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.55fr); gap: clamp(12px, 1.6vw, 20px); margin-top: 16px; align-items: start; }
+  @media (max-width: 900px) { .gt-kitchen { grid-template-columns: 1fr 1fr; } .gt-strip { grid-column: 1 / -1; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; } }
+  .gt-strip { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .gt-strip li { position: relative; }
+  .gt-strip img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; border: 1px solid var(--ink); }
+  @media (min-width: 901px) { .gt-strip img { aspect-ratio: 16 / 10; } }
+  .gt-strip span { position: absolute; left: 4px; bottom: 4px; padding: 1px 5px; background: var(--ink); color: var(--gita); font-family: var(--font-geist-mono), monospace; font-size: 10px; }
+
+  .gt-beats { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; border-top: 2px solid var(--gita); }
+  .gt-beats li { display: grid; grid-template-columns: 56px 1fr; column-gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(240,237,230,0.15); }
+  .gt-beats small { grid-row: span 2; font-family: var(--font-geist-mono), monospace; font-size: 12px; color: var(--gita); padding-top: 2px; }
+  .gt-beats b { font-family: var(--font-body); font-size: 16px; color: var(--cream); }
+  .gt-beats span { font-family: var(--font-body); font-size: 14px; line-height: 1.55; color: rgba(240,237,230,0.8); }
+
+  .gt-log { border: 2px solid var(--ink); background: #FFFDF7; }
+  .gt-log summary { cursor: pointer; padding: 12px 16px; font-family: var(--font-body); font-size: 14px; font-weight: 800; }
+  .gt-log summary:focus-visible { outline: 3px solid var(--bauhaus-blue); outline-offset: 2px; }
+  .gt-log__scroll { overflow-x: auto; }
+  .gt-log table { width: 100%; min-width: 860px; border-collapse: collapse; font-family: var(--font-body); font-size: 13px; line-height: 1.5; }
+  .gt-log th { text-align: left; padding: 10px 12px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(31,41,55,0.6); border-top: 1px solid rgba(31,41,55,0.2); }
+  .gt-log td { vertical-align: top; padding: 10px 12px; border-top: 1px solid rgba(31,41,55,0.12); }
+  .gt-log code { font-family: var(--font-geist-mono), monospace; font-size: 11px; }
+`;

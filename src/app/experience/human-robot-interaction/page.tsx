@@ -5,7 +5,7 @@ import styles from "../filmmaking/film.module.css";
 
 export const metadata: Metadata = {
   title: "Human-Robot Interaction — Mathias Becerra",
-  description: "Case studies in human-robot interaction by Mathias Becerra: Connection and Reachy × Polyglot Science.",
+  description: "Case studies in human-robot interaction by Mathias Becerra: Connection, Reachy × Polyglot Science and Following or Chasing? (Gita).",
 };
 
 /* Same reel layout as /experience/filmmaking: one looping tile per case study,
@@ -28,6 +28,14 @@ const PROJECTS = [
     loop: "/case-studies/reachy-polyglot/hero-conversation-28a95774.mp4",
     poster: "/case-studies/reachy-polyglot/hero-conversation-poster-a90c1206.jpg",
   },
+  {
+    slug: "gita",
+    title: "Following or Chasing?",
+    meta: "2026 · Robot following · Sound design",
+    logline: "The same robot, the same shot, four soundtracks: companion, comedy or pursuit?",
+    loop: "/case-studies/gita/e-night-c6770c95.mp4",
+    poster: "/case-studies/gita/hero-still-81daff9c.jpg",
+  },
 ];
 
 export default function HumanRobotInteractionPage() {
@@ -43,7 +51,7 @@ export default function HumanRobotInteractionPage() {
           <h1 className={styles.reelTitle}>Human-Robot Interaction</h1>
           <p className={styles.reelIntro}>
             From motion-capture data to a robot in the room. Start with Connection, where we turned a dance into
-            movement data, then see Reachy talk, react and teach.
+            movement data, then see Reachy talk, react and teach, and Gita follow.
           </p>
         </div>
       </header>

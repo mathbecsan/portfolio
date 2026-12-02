@@ -13,12 +13,12 @@ import { PlaceholderArt } from "./FeaturedProjects";
  * Without `image` it shows a placeholder; without `href` the link is hidden. */
 
 const LATEST: { title: string; summary: string; field?: string; date?: string; image?: string; href?: string } = {
-  title: "Connection",
-  summary: "A motion-captured duet about two strangers finding a shared rhythm, turned into the short film The Circle and an explorable 3D world.",
+  title: "Following or Chasing?",
+  summary: "Gita, a robot that follows one person. Switch the soundtrack on the same clip and watch a companion turn into a pursuer.",
   field: "Human-Robot Interaction",
   date: "October 2026",
-  image: "/case-studies/connection/hero-dance-poster-56b7bd40.jpg",
-  href: "/experience/human-robot-interaction/connection",
+  image: "/case-studies/gita/hero-still-81daff9c.jpg",
+  href: "/experience/human-robot-interaction/gita",
 };
 
 // Shown in the hero stats. Update as projects are added.
