@@ -211,8 +211,8 @@ const REFLECTION: QAItem[] = [
     "What went poorly happened on two levels. For the final showcase, I wanted VR glasses to “simulate” Reachy's reactions from the heartbeat data; Victoria saw that as too complex for the time we had, so we split our paths. In the sessions themselves, Reachy kept failing: it didn't answer, went off track or ignored people, came across as a “mean robot,” couldn't make sense of music, and forgot what users had just talked about.",
   ] },
   { q: "How did this week's reading direct your focus or inform your experiments?", a: [
-    "The readings raised big questions about emotional AI, and about how taking risks with it can create real impact rather than being a gimmick. For me, emotional AI only feels real with embodiment, low latency and flexible dialogue.",
-    "A robot that replies instantly, matches your tone and moves with intention feels present; one that pauses and repeats scripted lines doesn't. So our focus moved from structured scripts, repeated dialogue and data visualization toward expression and responsiveness.",
+    "Zadie Smith’s “Fail Better” describes a writer whose perfect novel shrinks to a shadow, and failure as choosing the safe cliché over what is true. That was our November 17 session: our fifteen scripted personalities were clichés of emotion, and Reachy forgot, ignored people and felt like a “mean robot,” scoring 2–3 out of 7 on reacting to us rather than to a script. David Foster Wallace’s “This Is Water” named what was missing: attention to the person in front of you.",
+    "Annie Dillard’s “The Chase” gave me the courage to split: commitment is all or nothing, and you have to fling yourself at what you’re doing. Two half-committed visions would make a weaker piece than two full ones, so, as Smith urges in “Read Better,” I drew my own map: Victoria leads Beat in Sync, and I take Reachy into a VR dance game.",
   ] },
   { q: "How has this changed the trajectory of your project?", a: [
     "Since we split, Victoria will lead Beat in Sync and carry forward the heartbeat, the room and the emotional conversation with Reachy.",
