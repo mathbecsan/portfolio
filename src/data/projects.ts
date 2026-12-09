@@ -83,6 +83,18 @@ export const PROJECTS: Project[] = [
     image: "/case-studies/gita/thumb-poster-717d5834.jpg",
     video: "/case-studies/gita/thumb-6f169e11.mp4",
   },
+  {
+    slug: "beat-in-sync",
+    title: "Beat in Sync (Prototype)",
+    href: "/experience/human-robot-interaction/beat-in-sync",
+    categories: ["human-robot-interaction", "physical-computing-hardware"],
+    meta: "2026 · Biosignals · Reachy Mini · Weekly check-ins",
+    summary: "An art piece shaped by heartbeats while people talk and play music with Reachy. Built week by week: assembly, first reactions, other robots, a safe heart circuit.",
+    blurb: "With Victoria Virgen: people talk and play music with Reachy while a heart-rate circuit listens, and their pulse turns the room into moving light. Follow the build week by week, from assembling the robots to the circuit.",
+    accent: "#F472B6",
+    image: "/case-studies/beat-in-sync/thumb-poster-97ca0eb0.jpg",
+    video: "/case-studies/beat-in-sync/thumb-976401c1.mp4",
+  },
 ];
 
 /** Projects tagged with a field: the ones whose home field it is first, then the ones that also belong to it. */
