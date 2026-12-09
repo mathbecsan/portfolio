@@ -40,7 +40,9 @@ export default function HumanRobotInteractionPage() {
         {ROWS.map((p, i) => (
           <article key={p.slug} className={`${hri.row} ${i % 2 ? hri.flip : ""}`} style={{ "--accent": p.accent } as CSSProperties}>
             <Link href={p.href} className={hri.tile} tabIndex={-1} aria-hidden="true">
-              <LoopVideo src={p.video ?? ""} poster={p.image} alt="" />
+              {p.video
+                ? <LoopVideo src={p.video} poster={p.image} alt="" />
+                : <img className={styles.loop} src={p.image} alt="" loading="lazy" decoding="async" />}
               <span className={hri.chip}>View case study →</span>
             </Link>
             <div className={hri.text}>
