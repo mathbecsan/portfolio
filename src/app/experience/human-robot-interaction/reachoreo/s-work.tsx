@@ -1,10 +1,11 @@
 import { Figure, FullVideo, Section } from "@/components/CaseStudy";
 import { Count, Gallery, type Shot } from "./Interactive";
-import { Loop, Playlist, Scrolly, type PItem, type SStep } from "./Players";
+import { Loop, Scrolly, type PItem, type SStep } from "./Players";
 import { PlayPanel, type Level, type Mode } from "./Play";
 import { PlacesPanel, type HeadsetClip, type Place } from "./Places";
 import { CrewPanel, type Card3, type Companion } from "./Crew";
 import { VoicesPanel } from "./Voices";
+import { SessionsPanel, type PSession } from "./Sessions";
 import { BLU, Card, H, Q, RED, SKY, YEL, clip, css, m } from "./lib";
 
 /* 2. The Work — what Reachoreo is in its final form, how a visit unfolds, what the technology does, the
@@ -163,6 +164,13 @@ const PLAYTESTS: PItem[] = [
     body: <p>At the gallery a physical Reachy moved with players in real time, visible to everyone watching through the glass.</p> },
 ];
 
+const pick = (...ids: string[]) => ids.map((id) => PLAYTESTS.find((p) => p.id === id)!);
+const SESSIONS: PSession[] = [
+  { id: "first", name: "SRC Lab", note: "First sessions", color: YEL, items: pick("u1", "u2") },
+  { id: "suite", name: "Pre-showcase suite", note: "The day before the showcase", color: BLU, items: pick("s2a", "s2b", "s2c", "s2d", "s2e", "s2f", "s2g", "s2h") },
+  { id: "after", name: "Classmate session", note: "After the showcase", color: RED, items: pick("s3", "rr") },
+];
+
 const ARG = [
   ["Dance is a right, not a reward for able bodies", "Scoring reads only the arms, and seated mode is a full game, not an easy mode. Someone in a wheelchair and someone standing play the same levels for the same score. The design says your body is enough as it is."],
   ["Exercise can come to you", "Everything happens inside a headset in your own room: the studio, the coach, the music and the partners. For someone who can’t get to a gym or a class, or who, like me during my medical leave, can’t leave a dorm room, the dance floor comes home. I set the installation in a domestic suite, not a stage, for the same reason."],
@@ -223,10 +231,14 @@ export function Work() {
       />
 
       <div id="playtests" className="rc-anchor" />
-      <H shape="tri">The playtests, on video</H>
-      <p className="cs-p">Three sessions on a real Quest 3: first in the lab, then in the suite the day before the showcase, then with a classmate. Playtesters included Leopoldo, Kerjo and Yalcin, among others.</p>
-      <p className="rc-hint"><span aria-hidden="true">▲</span>Pick a clip from the list. Clips marked “sound” have a full version with audio.</p>
-      <Playlist items={PLAYTESTS} label="Playtest clips" />
+      <SessionsPanel
+        title="Playtests, before and after the showcase"
+        sub={<>3 Quest 3 sessions · {PLAYTESTS.length} clips</>}
+        art={m("i-playtest-art")}
+        artAlt="Illustration: a dancer in a VR headset reaches toward a small antenna-eared robot on a blue plinth, in front of a yellow sun and a red arc"
+        intro={<p>First in the lab, then in the suite the day before the showcase, then with a classmate after it. Playtesters included Leopoldo, Kerjo and Yalcin, among others.</p>}
+        sessions={SESSIONS}
+      />
 
       {/* 2.3 */}
       <Q n="2.3" q="What role did AI, robotics and technology play?" />
