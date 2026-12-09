@@ -194,4 +194,12 @@ export const RC_CSS2 = `
   .rc-tool dt { font: 800 14.5px/1.35 var(--font-body); }
   .rc-tool dd { margin: 2px 0 0; font: 400 14.5px/1.5 var(--font-body); opacity: .85; }
   @media (prefers-reduced-motion: reduce) { .rc-tool summary::after { transition: none; } }
+  /* Identity: dances beside "Where it comes from" */
+  .rc-dances { display: grid; gap: 12px; align-content: start; }
+  .rc-dances__k { margin: 0; font: 700 11px/1 var(--font-geist-mono), monospace; letter-spacing: 0.12em; text-transform: uppercase; color: var(--r); }
+  .rc-dances__k + .rc-grid { margin-bottom: 10px; }
+  .rc-dances .rc-grid { gap: 10px; }
+  .rc-dances figcaption { font-size: 12.5px; }
+  @media (max-width: 520px) { .rc-dances .rc-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
 `;
