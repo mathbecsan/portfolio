@@ -12,14 +12,14 @@ export default function FilmDialog({ label, src, poster, captions, chapters, cla
   return (
     <>
       <button type="button" className={className} onClick={() => dlg.current?.showModal()} aria-haspopup="dialog">{label}</button>
-      <dialog ref={dlg} className="fd" aria-label="Project film: Following or Chasing?" onClose={() => dlg.current?.querySelector("video")?.pause()}
+      <dialog ref={dlg} className="fd" aria-label="Project film: Gitandem" onClose={() => dlg.current?.querySelector("video")?.pause()}
         onClick={(e) => { if (e.target === dlg.current) close(); }}>
         <div className="fd__inner">
           <div className="fd__top">
             <p>Project film · 3:56 · edited in DaVinci Resolve</p>
             <button type="button" className="fd__close" onClick={close} aria-label="Close the film">✕</button>
           </div>
-          <FilmPlayer src={src} poster={poster} captions={captions} chapters={chapters} title="Following or Chasing? Project film, 3 minutes 56 seconds" />
+          <FilmPlayer src={src} poster={poster} captions={captions} chapters={chapters} title="Gitandem: project film, 3 minutes 56 seconds" />
         </div>
       </dialog>
       <style>{`

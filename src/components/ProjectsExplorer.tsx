@@ -13,8 +13,8 @@ import { PlaceholderArt } from "./FeaturedProjects";
  * Without `image` it shows a placeholder; without `href` the link is hidden. */
 
 const LATEST: { title: string; summary: string; field?: string; date?: string; image?: string; href?: string } = {
-  title: "Following or Chasing?",
-  summary: "Gita, a robot that follows one person. Switch the soundtrack on the same clip and watch a companion turn into a pursuer.",
+  title: "Gitandem",
+  summary: "When does Gita, a robot that follows one person, lose track of you? I filmed where it struggles and turned it into a game where you lead.",
   field: "Human-Robot Interaction",
   date: "October 2026",
   image: "/case-studies/gita/hero-still-81daff9c.jpg",
