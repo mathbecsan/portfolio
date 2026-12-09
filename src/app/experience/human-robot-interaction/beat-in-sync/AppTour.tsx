@@ -10,7 +10,10 @@ export type Spot = { x: number; y: number; t: string };
 export type Frame = { src: string; alt: string; label: string; spots?: Spot[] };
 export type TourTab = { id: string; tab: string; n?: number; title: string; d: string; frames: Frame[] };
 
-export default function AppTour({ tabs, url = "localhost:8080" }: { tabs: TourTab[]; url?: string }) {
+/** `prefix` keeps ids and #<prefix>-<page> links apart when two tours share a page; `ratio` is the screenshots' aspect. */
+export default function AppTour({ tabs, url = "localhost:8080", prefix = "tour", ratio, brand = "Reachoreo", note = "simulated robots" }: {
+  tabs: TourTab[]; url?: string; prefix?: string; ratio?: string; brand?: string; note?: string;
+}) {
   const [tab, setTabRaw] = useState(0);
   const [f, setF] = useState(0);
   const [spot, setSpot] = useState<number | null>(null);
@@ -34,17 +37,17 @@ export default function AppTour({ tabs, url = "localhost:8080" }: { tabs: TourTa
   useEffect(() => { openRef.current = (id: string) => { const j = tabs.findIndex((t) => t.id === id); if (j >= 0) setTab(j); }; });
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
-      const a = (e.target as HTMLElement).closest?.("a[href^='#tour-']") as HTMLAnchorElement | null;
+      const a = (e.target as HTMLElement).closest?.(`a[href^='#${prefix}-']`) as HTMLAnchorElement | null;
       if (!a) return;
       e.preventDefault();
-      openRef.current(a.getAttribute("href")!.slice(6));
+      openRef.current(a.getAttribute("href")!.slice(prefix.length + 2));
       let reduce = false;
       try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch {}
       root.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, []);
+  }, [prefix]);
 
   const onTabKey = (e: React.KeyboardEvent, i: number) => {
     const n = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
@@ -52,7 +55,7 @@ export default function AppTour({ tabs, url = "localhost:8080" }: { tabs: TourTa
     e.preventDefault();
     const j = (i + n + tabs.length) % tabs.length;
     setTab(j);
-    document.getElementById(`tour-tab-${tabs[j].id}`)?.focus();
+    document.getElementById(`${prefix}-tab-${tabs[j].id}`)?.focus();
   };
 
   return (
@@ -68,18 +71,18 @@ export default function AppTour({ tabs, url = "localhost:8080" }: { tabs: TourTa
         <div className="at-chrome" aria-hidden="true">
           <span className="at-lights"><i /><i /><i /></span>
           <span className="at-url">{url}{cur.id === "home" ? "/" : `/${cur.id}`}</span>
-          <span className="at-live">simulated robots</span>
+          <span className="at-live">{note}</span>
         </div>
         <div className="at-nav" role="tablist" aria-label="Reachoreo app pages">
-          <span className="at-brand" aria-hidden="true"><i />Reachoreo</span>
+          <span className="at-brand" aria-hidden="true"><i />{brand}</span>
           {tabs.map((t, i) => (
-            <button key={t.id} id={`tour-tab-${t.id}`} type="button" role="tab" aria-selected={tab === i} aria-controls="tour-screen"
+            <button key={t.id} id={`${prefix}-tab-${t.id}`} type="button" role="tab" aria-selected={tab === i} aria-controls={`${prefix}-screen`}
               tabIndex={tab === i ? 0 : -1} onClick={() => setTab(i)} onKeyDown={(e) => onTabKey(e, i)}>
               {t.n !== undefined && <span className="at-n">{t.n}</span>}{t.tab}
             </button>
           ))}
         </div>
-        <div id="tour-screen" role="tabpanel" aria-label={cur.title} className="at-screen">
+        <div id={`${prefix}-screen`} role="tabpanel" aria-label={cur.title} className="at-screen" style={ratio ? { aspectRatio: ratio } : undefined}>
           <img key={frame.src} src={frame.src} alt={frame.alt} decoding="async" />
           {frame.spots?.map((s, i) => (
             <button key={i} type="button" className={`at-spot ${spot === i ? "is-on" : ""}`} style={{ left: `${s.x}%`, top: `${s.y}%` } as CSSProperties}
