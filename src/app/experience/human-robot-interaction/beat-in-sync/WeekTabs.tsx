@@ -18,14 +18,17 @@ export type Week = {
   content?: ReactNode;
   /** what's planned, shown while a check-in is still coming */
   planned?: string[];
-  /** number of sections, shown on the card */
-  sections?: number;
+  /** in-page sections of this check-in, for the jump links in the "now viewing" bar */
+  links?: { id: string; label: string }[];
+  /** marks the newest check-in */
+  isNew?: boolean;
 };
 
 export default function WeekTabs({ weeks }: { weeks: Week[] }) {
   const [open, setOpen] = useState(weeks[0].id);
   const root = useRef<HTMLDivElement>(null);
   const posted = weeks.filter((w) => w.content).length;
+  const pickRef = useRef<(id: string, scroll?: boolean) => void>(() => {});
 
   useEffect(() => {
     const fromHash = () => {
@@ -34,7 +37,17 @@ export default function WeekTabs({ weeks }: { weeks: Week[] }) {
     };
     fromHash();
     window.addEventListener("hashchange", fromHash);
-    return () => window.removeEventListener("hashchange", fromHash);
+    /* links anywhere on the page to #week-N open that check-in and bring it into view */
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest?.("a[href^='#week-']") as HTMLAnchorElement | null;
+      if (!a) return;
+      const id = a.getAttribute("href")!.slice(1);
+      if (!weeks.some((w) => w.id === id)) return;
+      e.preventDefault();
+      pickRef.current(id, true);
+    };
+    document.addEventListener("click", onClick);
+    return () => { window.removeEventListener("hashchange", fromHash); document.removeEventListener("click", onClick); };
   }, [weeks]);
 
   const pick = (id: string, scroll = false) => {
@@ -46,6 +59,8 @@ export default function WeekTabs({ weeks }: { weeks: Week[] }) {
       root.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     }
   };
+
+  useEffect(() => { pickRef.current = pick; });
 
   const onKey = (e: React.KeyboardEvent, i: number) => {
     const n = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
@@ -82,16 +97,16 @@ export default function WeekTabs({ weeks }: { weeks: Week[] }) {
               return (
                 <button key={w.id} id={`tab-${w.id}`} type="button" role="tab" aria-selected={on} aria-controls={`panel-${w.id}`}
                   tabIndex={on ? 0 : -1} onClick={() => pick(w.id)} onKeyDown={(e) => onKey(e, i)}
-                  className={`bs-card ${on ? "is-on" : ""} ${live ? "is-live" : "is-soon"}`}>
+                  className={`bs-card ${on ? "is-on" : ""} ${live ? "is-live" : "is-soon"} ${w.isNew ? "is-new" : ""}`}>
                   <span className="bs-card__dot" aria-hidden="true">{live ? String(i + 1) : "…"}</span>
                   <span className="bs-card__top">
                     <span className="bs-card__label">{w.label}</span>
-                    <span className="bs-card__pill">{live ? "Posted" : "Coming soon"}</span>
+                    <span className="bs-card__pill">{w.isNew ? "New" : live ? "Posted" : "Coming soon"}</span>
                   </span>
                   <b className="bs-card__title">{w.title}</b>
                   <span className="bs-card__teaser">{w.teaser}</span>
                   <span className="bs-card__foot">
-                    <span>{live ? `${w.sections ?? ""} sections` : "See what's planned"}</span>
+                    <span>{live ? `${w.links?.length ?? 0} sections` : "See what's planned"}</span>
                     <span className="bs-card__go">{on ? "Viewing" : "Open"} <i aria-hidden="true">{on ? "↓" : "→"}</i></span>
                   </span>
                 </button>
@@ -108,8 +123,13 @@ export default function WeekTabs({ weeks }: { weeks: Week[] }) {
           <div key={w.id} id={`panel-${w.id}`} role="tabpanel" aria-labelledby={`tab-${w.id}`} hidden={open !== w.id} className="bs-panel">
             <div className="bs-panel__bar">
               <div className="bs-panel__bar-inner">
-                <span>Now viewing</span>
+                <span className="bs-panel__now">Now viewing</span>
                 <b>{w.label} · {w.title}</b>
+                {w.links && w.content && (
+                  <nav className="bs-panel__links" aria-label={`Sections in ${w.label}`}>
+                    {w.links.map((l, n) => <a key={l.id} href={`#${l.id}`}><span>{String(n + 1).padStart(2, "0")}</span>{l.label}</a>)}
+                  </nav>
+                )}
                 <span className="bs-panel__count">{i + 1} / {weeks.length}</span>
               </div>
             </div>
