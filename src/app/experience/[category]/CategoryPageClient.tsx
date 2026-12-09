@@ -3,6 +3,7 @@ import { use } from "react";
 import Link from "next/link";
 import ComingSoon from "@/components/ComingSoon";
 import SiteNav, { PageHero } from "@/components/SiteNav";
+import { otherFields, projectsIn } from "@/data/projects";
 
 // ── Category metadata ─────────────────────────────────────────────────────
 const CATEGORIES: Record<string, { title: string; description: string; accent: string; thumb: string }> = {
@@ -25,37 +26,9 @@ const CATEGORIES: Record<string, { title: string; description: string; accent: s
   "community-education": { title: "Community-Centered Education Prototypes", description: "Learning tools co-designed with families, students, and educators.", accent: "#E63329", thumb: "/experience-screen4/community-education-ced63005.webp" },
 };
 
-// ── Published projects per field ─────────────────────────────────────────
-// Add a project here to replace the field's "Coming soon" placeholder with a card.
-type ProjectCard = { title: string; summary: string; meta: string; href: string; image: string; video?: string };
-const PROJECTS: Record<string, ProjectCard[]> = {
-  "human-robot-interaction": [
-    {
-      title: "Reachy × Polyglot Science",
-      summary: "Conversations, experiments and reactions from our first Reachy Mini user sessions, on the way to co-teaching science workshops in rural schools in Junín, Peru.",
-      meta: "Case study · Dec 2026 · Embodied AI, multilingual STEM, user research",
-      href: "/experience/human-robot-interaction/reachy-polyglot-science",
-      image: "/case-studies/reachy-polyglot/hero-conversation-poster-a90c1206.jpg",
-      video: "/case-studies/reachy-polyglot/hero-conversation-28a95774.mp4",
-    },
-    {
-      title: "Connection",
-      summary: "A motion-captured duet, followed from dance to data, TinyPilot, a Claude-made particle film and Blender via MCP.",
-      meta: "Case study · 2026 · Motion capture, film, Blender",
-      href: "/experience/human-robot-interaction/connection",
-      image: "/case-studies/connection/thumb-poster-ff467b0c.jpg",
-      video: "/case-studies/connection/thumb-ef99e32c.mp4",
-    },
-    {
-      title: "Gitandem",
-      summary: "When does Gita, a robot that follows one person, lose you? Six clips, the rules they became, and a pixel-art game where you lead.",
-      meta: "Case study · Oct 2026 · Robot following, film, game design",
-      href: "/experience/human-robot-interaction/gita",
-      image: "/case-studies/gita/thumb-poster-717d5834.jpg",
-      video: "/case-studies/gita/thumb-6f169e11.mp4",
-    },
-  ],
-};
+// ── Published projects ───────────────────────────────────────────────
+// Projects live in src/data/projects.ts. A project appears on every field it lists in `categories`;
+// a field with none shows the "Coming soon" placeholder.
 
 export default function CategoryPage({ params }: { params: Promise<{ category: string }> }) {
   const { category } = use(params);
@@ -70,6 +43,7 @@ export default function CategoryPage({ params }: { params: Promise<{ category: s
   const title = cat?.title ?? category.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase());
   const description = cat?.description ?? "Projects and case studies in this category.";
   const accent = cat?.accent ?? "#E63329";
+  const projects = projectsIn(category);
 
   return (
     <main style={{ background: "#FFF3DE", minHeight: "100vh" }}>
@@ -99,35 +73,51 @@ export default function CategoryPage({ params }: { params: Promise<{ category: s
             To add a project, copy the card below and fill in your details.
             ────────────────────────────────────────────────────────────────── */}
 
-        {PROJECTS[category]?.length ? (
+        {projects.length ? (
           <div className="field-projects">
             <style>{`
               .field-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: clamp(20px, 3vw, 36px); }
-              .fp-card { display: block; color: var(--charcoal); text-decoration: none; border: 2px solid var(--ink); background: #FFFDF7; box-shadow: 8px 8px 0 var(--ink); transition: transform 0.2s, box-shadow 0.2s; }
-              .fp-card:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--bauhaus-red); }
-              .fp-card:focus-visible { outline: 3px solid var(--bauhaus-blue); outline-offset: 4px; }
+              .fp-card { position: relative; display: flex; flex-direction: column; color: var(--charcoal); border: 2px solid var(--ink); background: #FFFDF7; box-shadow: 8px 8px 0 var(--ink); transition: transform 0.2s, box-shadow 0.2s; }
+              .fp-card:hover, .fp-card:focus-within { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--fp-accent, var(--bauhaus-red)); }
+              .fp-card:active { transform: translate(1px, 1px); box-shadow: 4px 4px 0 var(--fp-accent, var(--bauhaus-red)); }
               .fp-card__media { aspect-ratio: 16 / 9; background: #000; overflow: hidden; border-bottom: 2px solid var(--ink); }
               .fp-card__media img, .fp-card__media video { width: 100%; height: 100%; object-fit: cover; display: block; }
-              .fp-card__body { padding: clamp(18px, 2.2vw, 26px); }
+              .fp-card__body { padding: clamp(18px, 2.2vw, 26px); display: flex; flex-direction: column; flex: 1; }
               .fp-card__meta { font-family: var(--font-geist-mono), monospace; font-size: 12px; color: rgba(31,41,55,0.6); margin: 0 0 8px; }
               .fp-card h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 3.4vw, 46px); line-height: 1; text-transform: uppercase; margin: 0 0 10px; }
+              .fp-card h3 a { color: inherit; text-decoration: none; }
+              .fp-card h3 a::after { content: ""; position: absolute; inset: 0; z-index: 0; }
+              .fp-card h3 a:focus-visible { outline: none; }
+              .fp-card:has(h3 a:focus-visible) { outline: 3px solid var(--bauhaus-blue); outline-offset: 4px; }
               .fp-card p { font-family: var(--font-body); font-size: 16px; line-height: 1.6; margin: 0 0 14px; }
-              .fp-card__cta { font-family: var(--font-body); font-size: 12px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--bauhaus-red); }
+              .fp-card__cta { margin-top: auto; font-family: var(--font-body); font-size: 12px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--bauhaus-red); }
+              .fp-card__also { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 16px; font-family: var(--font-body); font-size: 12px; }
+              .fp-card__also > span { letter-spacing: 0.08em; text-transform: uppercase; color: rgba(31,41,55,0.6); }
+              .fp-card__also a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 10px; border: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 700; background: #FFFDF7; transition: background 0.15s; }
+              .fp-card__also a:hover { background: var(--fp-accent, var(--bauhaus-yellow)); }
+              .fp-card__also a:focus-visible { outline: 3px solid var(--bauhaus-blue); outline-offset: 2px; }
+              @media (prefers-reduced-motion: reduce) { .fp-card { transition: none; } }
             `}</style>
-            {PROJECTS[category].map((p) => (
-              <Link key={p.href} href={p.href} className="fp-card" transitionTypes={["nav-forward"]}>
+            {projects.map((p) => (
+              <article key={p.href} className="fp-card" style={{ "--fp-accent": p.accent } as React.CSSProperties}>
                 <div className="fp-card__media">
                   {p.video
                     ? <video src={p.video} poster={p.image} muted loop playsInline autoPlay preload="metadata" aria-hidden="true" />
                     : <img src={p.image} alt="" loading="lazy" decoding="async" />}
                 </div>
                 <div className="fp-card__body">
-                  <p className="fp-card__meta">{p.meta}</p>
-                  <h3>{p.title}</h3>
+                  <p className="fp-card__meta">Case study · {p.meta}</p>
+                  <h3><Link href={p.href} transitionTypes={["nav-forward"]}>{p.title}</Link></h3>
                   <p>{p.summary}</p>
-                  <span className="fp-card__cta">Read the case study →</span>
+                  {otherFields(p, category).length > 0 && (
+                    <p className="fp-card__also">
+                      <span>Also in</span>
+                      {otherFields(p, category).map((f) => <Link key={f.slug} href={f.href}>{f.name}</Link>)}
+                    </p>
+                  )}
+                  <span className="fp-card__cta" aria-hidden="true">Read the case study →</span>
                 </div>
-              </Link>
+              </article>
             ))}
           </div>
         ) : (
