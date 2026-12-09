@@ -95,6 +95,18 @@ export const PROJECTS: Project[] = [
     image: "/case-studies/beat-in-sync/thumb-poster-97ca0eb0.jpg",
     video: "/case-studies/beat-in-sync/thumb-976401c1.mp4",
   },
+  {
+    slug: "reachoreo",
+    title: "Reachoreo (Final Project)",
+    href: "/experience/human-robot-interaction/reachoreo",
+    categories: ["human-robot-interaction", "immersive-technologies", "game-development"],
+    meta: "2026 · VR dance game · Reachy Mini · Meta Quest 3",
+    summary: "A VR dance game for Meta Quest 3: follow a dance coach with Reachy Mini robots dancing beside you, in real places at Stanford.",
+    blurb: "A VR dance game for Meta Quest 3. You follow a dance coach while Reachy Mini robots dance beside you, in virtual and real life, in places around Stanford. Full case study coming soon.",
+    accent: "#38BDF8",
+    // placeholder until the case study's own media is ready: a still from the game
+    image: "/case-studies/reachoreo/thumb-placeholder-7ee13e6b.jpg",
+  },
 ];
 
 /** Projects tagged with a field: the ones whose home field it is first, then the ones that also belong to it. */
