@@ -47,6 +47,10 @@ html, body {
   font-family: var(--font-geist-sans), 'Helvetica Neue', Helvetica, Arial, sans-serif;
   overflow-x: hidden;
 }
+/* clip (not hidden) so body isn't a scroll container and position: sticky works */
+@supports (overflow-x: clip) {
+  html, body { overflow-x: clip; }
+}
 
 /* ── Scroll Reveal ──────────────────────────────────────────── */
 .sr-hidden {
