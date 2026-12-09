@@ -5,6 +5,10 @@ import SiteNav, { Breadcrumbs } from "@/components/SiteNav";
 import { CaseStudyStyles, Figure, LoopVideo, Section, SectionNav } from "@/components/CaseStudy";
 import MomentReel, { type Moment } from "./MomentReel";
 import SurveyExplorer, { type SurveySection } from "./SurveyExplorer";
+import { REACHY_CSS } from "./ReachyBot";
+import GreetingBot, { type Greeting } from "./GreetingBot";
+import SwitchClip, { type SwitchLine } from "./SwitchClip";
+import GestureDemo, { type BodyTag } from "./GestureDemo";
 
 /* Reachy × Polyglot Science — case study.
  * Sources: Dec 1 2026 user sessions (Downloads/Videos of user interactin), transcribed locally
@@ -30,6 +34,26 @@ const SECTIONS = [
   { id: "survey", label: "Survey" },
   { id: "learnings", label: "What we saw" },
   { id: "junin", label: "Next: Junín" },
+];
+
+/* The languages Polyglot Science teaches in, as greetings. Quechua and Aymara are the goal for Reachy, not something it speaks yet. */
+const GREETINGS: Greeting[] = [
+  { hi: "Allillanchu?", lang: "Quechua", gloss: "how are you?" },
+  { hi: "Kamisaki?", lang: "Aymara", gloss: "how are you?" },
+  { hi: "¡Hola!", lang: "Español" },
+  { hi: "Hello!", lang: "English" },
+  { hi: "Bonjour !", lang: "Français" },
+  { hi: "Hallo!", lang: "Deutsch" },
+  { hi: "Olá!", lang: "Português" },
+];
+
+/* The opening clip's transcript (same clip as the first conversation moment), with the language of each line. */
+const SWITCH: SwitchLine[] = [
+  { t: 0, who: "P", lang: "ES", text: "…¿qué opinas acerca del sistema bancario en Perú?", en: "…what do you think about the banking system in Peru?" },
+  { t: 1, who: "R", lang: "EN", text: "I'll stick to English for now." },
+  { t: 5, who: "R", lang: "EN", text: "Since I'm a robot, I don't have opinions. But I'd be happy to look up recent trends for you." },
+  { t: 12.5, who: "P", lang: "EN + ES", text: "Richie, let's speak Spanish. Hablemos español." },
+  { t: 16.8, who: "R", lang: "ES", text: "¡Claro que sí!", en: "Of course!" },
 ];
 
 /* ── Conversation moments (times are seconds into each web clip) ───────── */
@@ -344,13 +368,18 @@ const SURVEY: SurveySection[] = [
   },
 ];
 
-const BODY = [
-  { tag: "[nods]", d: "Short agreeing nods while the person is still talking, so they know Reachy is listening.", c: "var(--bauhaus-blue)" },
-  { tag: "[laughs]", d: "The voice laughs and the head bounces with it. Used for jokes about “my own circuits”.", c: "var(--bauhaus-yellow)" },
-  { tag: "[happy]", d: "Antennas lift and wiggle. This is the gesture behind “¡Claro que sí!”.", c: "var(--bauhaus-red)" },
-  { tag: "thinking", d: "A small head bob while a web search runs. Participants read it as Reachy thinking.", c: "var(--charcoal)" },
-  { tag: "heartbeat", d: "In Heartsong, antennas twitch with the visitor's pulse; the BPM sets how lively Reachy sways.", c: "var(--bauhaus-red)" },
-  { tag: "sleep", d: "“Ve a dormir, Reachy.” It says goodnight, droops and waits for the next person.", c: "var(--bauhaus-blue)" },
+const BODY: BodyTag[] = [
+  { tag: "[nods]", gesture: "nods", d: "Short agreeing nods while the person is still talking, so they know Reachy is listening.", c: "var(--bauhaus-blue)" },
+  { tag: "[laughs]", gesture: "laughs", d: "The voice laughs and the head bounces with it. Used for jokes about “my own circuits”.", c: "var(--bauhaus-yellow)",
+    say: "Though I'm biased for anything that helps me understand my own circuits.", who: "Reachy · course roadmap, Dec 1" },
+  { tag: "[happy]", gesture: "happy", d: "Antennas lift and wiggle. This is the gesture behind “¡Claro que sí!”.", c: "var(--bauhaus-red)",
+    say: "¡Claro que sí!", who: "Reachy · after “Hablemos español”, Dec 1" },
+  { tag: "thinking", gesture: "thinking", d: "A small head bob while a web search runs. Participants read it as Reachy thinking.", c: "#9CA3AF",
+    say: "I'll find the best introductory robotics courses at Stanford for you.", who: "Reachy · before a web search, Dec 1" },
+  { tag: "heartbeat", gesture: "heartbeat", d: "In Heartsong, antennas twitch with the visitor's pulse; the BPM sets how lively Reachy sways. Drag the pulse to try it.", c: "#F472B6",
+    say: "Wow, your heart just sped up to 74 beats a minute as you described that.", who: "Reachy · midpoint review" },
+  { tag: "sleep", gesture: "sleep", d: "“Ve a dormir, Reachy.” It says goodnight, droops and waits for the next person.", c: "var(--bauhaus-blue)",
+    say: "Ve a dormir, Reachy.", who: "What we say to end a session" },
 ];
 
 const LEARNINGS = [
@@ -381,40 +410,53 @@ export default function ReachyPolyglotCaseStudy() {
   return (
     <main className="cs rp">
       <CaseStudyStyles />
-      <style>{RP_CSS}</style>
+      <style>{RP_CSS + REACHY_CSS}</style>
       <SiteNav current="Projects" />
 
       {/* ── Hero ───────────────────────────────────────────────────────── */}
-      <header className="cs-hero">
+      <header className="cs-hero rp-hero">
         <div className="cs-hero__inner">
           <Breadcrumbs items={[
             { label: "Projects", href: "/projects" },
             { label: "Human-Robot Interaction", href: "/experience/human-robot-interaction" },
             { label: "Reachy × Polyglot Science" },
           ]} />
-          <p className="cs-hero__eyebrow">Case study · Polyglot Science · 2026</p>
-          <h1>Reachy <em>×</em> Polyglot Science</h1>
-          <p className="cs-lede">
-            A small robot that answers in your language. These are the conversations, experiments and reactions from our first
-            Reachy Mini user sessions, the questions we asked afterwards, and the plan to bring Reachy to rural schools in
-            Junín, Peru, this December.
-          </p>
-          <dl className="cs-meta">
-            <div><dt>Role</dt><dd>Co-founder of Polyglot Science; robot programming, study design, facilitation &amp; curriculum</dd></div>
-            <div><dt>Partners</dt><dd>Invivo Lab (workshop funding) · Stanford · CS334 collaborator Victoria Virgen (Heartsong)</dd></div>
-            <div><dt>Timeline</dt><dd>Fall 2026 → Junín workshops, late December 2026</dd></div>
-            <div><dt>Tools</dt><dd>Reachy Mini SDK, ElevenLabs Agents, heart-rate sensor, Whisper, Google Forms</dd></div>
-          </dl>
-          <div className="cs-hero__media">
-            <LoopVideo src={`${M}/hero-conversation-28a95774.mp4`} poster={`${M}/hero-conversation-poster-a90c1206.jpg`}
-              label="A participant sitting on the floor talks with Reachy Mini on a low table" />
+          <div className="rp-hero__top">
+            <div className="rp-hero__copy">
+              <p className="cs-hero__eyebrow">Case study · Polyglot Science · 2026</p>
+              <h1>Reachy <em>×</em> Polyglot Science</h1>
+              <p className="rp-hero__lede">
+                Reachy Mini is a desktop robot that answers in your language and acts out its replies with its head and
+                antennas. We tested it with people at Stanford on December 1. In late December it comes with me to rural
+                schools in <b>Junín, Peru</b>.
+              </p>
+              <div className="rp-hero__ctas">
+                <a className="cs-btn cs-btn--solid" href="#conversations">Hear the conversations ↓</a>
+                <a className="cs-btn" href="#junin">The Junín plan ↓</a>
+              </div>
+            </div>
+            <div className="rp-hero__bot">
+              <GreetingBot greetings={GREETINGS} />
+              <p className="rp-hero__note">Scroll, or pick a language. These are the languages Polyglot Science teaches in; Reachy speaks the last five today, and Quechua and Aymara are the goal.</p>
+            </div>
           </div>
+          <figure className="rp-hero__clip">
+            <figcaption className="rp-hero__cue"><b>Watch it switch</b><span>A participant asks in Spanish. Reachy answers in English until he asks: “Hablemos español.”</span></figcaption>
+            <SwitchClip src={`${M}/m-language-switch-f5246b1d.mp4`} poster={`${M}/m-language-switch-poster-4cd7208a.jpg`} lines={SWITCH}
+              label="A participant asks Reachy a question in Spanish; Reachy answers in English, then switches to Spanish when asked" />
+          </figure>
           <div className="cs-stats rp-stats">
             <div className="cs-stat" style={{ "--c": "var(--bauhaus-red)" } as CSSProperties}><b>14</b><span>playable moments on this page: 9 conversations and 5 explorations</span></div>
             <div className="cs-stat" style={{ "--c": "var(--bauhaus-yellow)" } as CSSProperties}><b>3</b><span>languages heard in one conversation: Spanish, English, Portuguese</span></div>
             <div className="cs-stat" style={{ "--c": "var(--bauhaus-blue)" } as CSSProperties}><b>30</b><span>languages Reachy can speak with our setup</span></div>
             <div className="cs-stat" style={{ "--c": "var(--cream)" } as CSSProperties}><b>Dec</b><span>Reachy travels to rural schools in Junín, Peru</span></div>
           </div>
+          <dl className="cs-meta">
+            <div><dt>Role</dt><dd>Co-founder of Polyglot Science; robot programming, study design, facilitation &amp; curriculum</dd></div>
+            <div><dt>Partners</dt><dd>Invivo Lab (workshop funding) · Stanford · CS334 collaborator Victoria Virgen (Heartsong)</dd></div>
+            <div><dt>Timeline</dt><dd>Fall 2026 → Junín workshops, late December 2026</dd></div>
+            <div><dt>Tools</dt><dd>Reachy Mini SDK, ElevenLabs Agents, heart-rate sensor, Whisper, Google Forms</dd></div>
+          </dl>
         </div>
       </header>
 
@@ -515,6 +557,8 @@ export default function ReachyPolyglotCaseStudy() {
           Text on a screen can&apos;t lean in. Reachy&apos;s gestures were what participants talked about most afterwards:
           <em> “When he&apos;s searching for information… he&apos;s shaking his head a little bit. It was fun to watch.”</em>
         </p>
+        <GestureDemo tags={BODY} />
+        <h3 className="cs-h3 rp-h3 rp-h3--ink">In the sessions</h3>
         <div className="cs-three rp-body-media">
           <Figure className="cs-landscape" caption="Explaining 3D-printed concrete; the participant gestures back.">
             <LoopVideo src={`${M}/gesture-explain-7680ba19.mp4`} poster={`${M}/gesture-explain-poster-4a4eefb6.jpg`} label="A participant gestures while Reachy explains" />
@@ -526,11 +570,6 @@ export default function ReachyPolyglotCaseStudy() {
             <LoopVideo src={`${M}/hero-conversation-28a95774.mp4`} poster={`${M}/m-sources-poster-4f1c0cc3.jpg`} label="A participant sitting on the floor thinks while Reachy answers" />
           </Figure>
         </div>
-        <ul className="rp-body" aria-label="Reachy's gesture vocabulary">
-          {BODY.map((b) => (
-            <li key={b.tag} style={{ "--c": b.c } as CSSProperties}><code>{b.tag}</code><span>{b.d}</span></li>
-          ))}
-        </ul>
       </Section>
 
       {/* ── 06 Explorations ───────────────────────────────────────────── */}
@@ -674,6 +713,33 @@ export default function ReachyPolyglotCaseStudy() {
 }
 
 const RP_CSS = `
+  /* hero */
+  .rp-hero__top { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.8fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+  @media (max-width: 860px) { .rp-hero__top { grid-template-columns: 1fr; } .rp-hero__bot { max-width: 360px; justify-self: center; width: 100%; } }
+  .rp-hero h1 { margin: 0; font-size: clamp(52px, 7.4vw, 116px); line-height: 0.9; }
+  .rp-hero h1 em { font-style: normal; color: var(--bauhaus-yellow); }
+  .rp-hero__lede { margin: clamp(18px, 2.4vw, 28px) 0 0; max-width: 40ch; font-family: var(--font-body); font-size: clamp(18px, 1.75vw, 22px); line-height: 1.5; color: rgba(240,237,230,0.9); }
+  .rp-hero__lede b { color: var(--bauhaus-yellow); }
+  .rp-hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(20px, 2.6vw, 30px); }
+  .rp-hero__note { margin: 14px 0 0; text-align: center; font-family: var(--font-body); font-size: 13px; line-height: 1.5; color: rgba(240,237,230,0.6); }
+  .rp-hero__clip { margin: clamp(32px, 4.6vw, 60px) 0 0; }
+  .rp-hero__clip { display: grid; grid-template-columns: minmax(0, calc(68vh * 16 / 9)) minmax(200px, 1fr); gap: clamp(20px, 3vw, 40px); align-items: end; }
+  .rp-hero__clip > .sc { grid-row: 1; grid-column: 1; }
+  .rp-hero__cue { grid-row: 1; grid-column: 2; padding-bottom: 60px; max-width: 30ch; display: grid; gap: 10px; font-family: var(--font-body); color: rgba(240,237,230,0.8); font-size: 15px; }
+  @media (max-width: 1000px) { .rp-hero__clip { grid-template-columns: 1fr; } .rp-hero__cue { grid-column: 1; padding-bottom: 0; max-width: none; } .rp-hero__clip > .sc { grid-row: 2; } }
+  .rp-hero__cue span { font-size: clamp(16px, 1.5vw, 19px); line-height: 1.5; }
+  .rp-hero__cue b { font: 800 12px var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--bauhaus-yellow); }
+  .rp-hero .rp-stats { margin-top: clamp(32px, 4.4vw, 56px); }
+
+  /* feedback, shared */
+  .rp a:focus-visible, .rp button:focus-visible, .rp summary:focus-visible { outline: 3px solid var(--bauhaus-blue); outline-offset: 3px; }
+  .rp-hero a:focus-visible, .cs-sec--ink a:focus-visible, .cs-sec--ink button:focus-visible { outline-color: var(--bauhaus-yellow); }
+  .rp .cs-btn { transition: transform 0.14s, box-shadow 0.14s, background 0.15s, color 0.15s; }
+  .rp .cs-btn:hover, .rp .cs-btn:focus-visible { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--bauhaus-red); }
+  .rp .cs-btn:active { transform: translate(1px, 1px); box-shadow: none; }
+  .rp-h3--ink { color: var(--cream); }
+  @media (prefers-reduced-motion: reduce) { .rp .cs-btn { transition: none; } }
+
   .rp-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   @media (max-width: 860px) { .rp-stats { grid-template-columns: 1fr 1fr; row-gap: 22px; } .rp-stats .cs-stat:nth-child(3) { padding-left: 0; border-left: 0; } }
   .rp-split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
@@ -692,11 +758,6 @@ const RP_CSS = `
   @media (max-width: 900px) { .rp-road { grid-template-columns: 1fr 1fr; row-gap: 26px; } }
 
   .rp-body-media { margin: clamp(22px, 3vw, 32px) 0; }
-  .rp-body { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  @media (max-width: 900px) { .rp-body { grid-template-columns: 1fr; } }
-  .rp-body li { display: grid; gap: 6px; padding: 16px 18px; border: 1px solid rgba(240,237,230,0.2); border-top: 4px solid var(--c); }
-  .rp-body code { font-family: var(--font-geist-mono), monospace; font-size: 14px; color: var(--bauhaus-yellow); }
-  .rp-body span { font-family: var(--font-body); font-size: 15px; line-height: 1.55; color: rgba(240,237,230,0.82); }
 
   .rp-qs { list-style: none; padding: 0; margin: clamp(22px, 3vw, 32px) 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
   @media (max-width: 1000px) { .rp-qs { grid-template-columns: 1fr 1fr; } }
