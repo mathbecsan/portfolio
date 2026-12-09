@@ -166,9 +166,9 @@ const PLAYTESTS: PItem[] = [
 
 const pick = (...ids: string[]) => ids.map((id) => PLAYTESTS.find((p) => p.id === id)!);
 const SESSIONS: PSession[] = [
-  { id: "first", name: "SRC Lab", note: "First sessions", color: YEL, items: pick("u1", "u2") },
-  { id: "suite", name: "Pre-showcase suite", note: "The day before the showcase", color: BLU, items: pick("s2a", "s2b", "s2c", "s2d", "s2e", "s2f", "s2g", "s2h") },
-  { id: "after", name: "Classmate session", note: "After the showcase", color: RED, items: pick("s3", "rr") },
+  { id: "first", name: "First user session", note: "First sessions", color: YEL, items: pick("u1", "u2") },
+  { id: "suite", name: "Second user session", note: "The day before the showcase", color: BLU, items: pick("s2a", "s2b", "s2c", "s2d", "s2e", "s2f", "s2g", "s2h") },
+  { id: "after", name: "Third user session", note: "After the showcase", color: RED, items: pick("s3", "rr") },
 ];
 
 const ARG = [
