@@ -60,8 +60,8 @@ const QA: { q: string; a: string[] }[] = [
   {
     q: "What did you create this week? What did you experiment with?",
     a: [
-      "Most of my week went into building robots, quite literally. I assembled two Reachy Minis, and each one took almost eight hours: a base, six legs that steer the head, a head packed with electronics, a camera, a speaker and microphones. Along the way I also ended up fixing two robots for every group in the class, which taught me more about how Reachy works inside than any tutorial could.",
-      "Once the robots were alive, Victoria and I started our own Reachy app from scratch for language interaction. We took Reachy's built-in conversation app as our starting point, because it already listens and answers well, and we are now pushing it to feel more expressive, more reactive and more interactive, so that Reachy responds to the way we speak and not just to the words.",
+      "Most of my week went into assembling two Reachy Minis, and each one took almost eight hours: a base, six holders that steer the head, a head packed with electronics, a camera, a speaker and microphones. Along the way I also ended up fixing other Reachys for other groups in the class, which taught me more about how Reachy works inside than any tutorial could.",
+      "Once the robots were alive, I started to play with the Reachy app to explore how I could modify it from scratch for our final project presentation, especially for the language interaction. We took Reachy's built-in conversation app as our starting point, because it already listens and answers well, and we are now pushing it to feel more expressive, more reactive and more interactive, so that Reachy responds to the way we speak and not just to the words.",
       "We also wanted to know whether Reachy should share the stage with anyone else. We tried Stretch, a mobile robot with a long, telescoping arm; we flew the drones in the dance studio; and I went to the GSE Makery to 3D-print small robot models that could accompany our final performance.",
     ],
   },
