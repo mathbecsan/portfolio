@@ -74,8 +74,8 @@ const REFLECTION: QAItem[] = [
   {
     q: "How did this week's reading direct your focus or inform your experiments?",
     a: [
-      "The reading pushed me to think about how robots can create deeper connections with us as humans, and not only follow commands. It made the role of human-robot interaction in storytelling and human connection feel central to our piece rather than a side detail.",
-      "It also introduced me to socially assistive robots, and to the idea that they can take part in human performances. That shaped how I looked at every robot we tried this week: I kept asking whether it could help tell a story with people, instead of just being impressive on its own.",
+      "Kelly Pendergrast’s “Performing Automation” showed me that a robot’s “life” is often human work in disguise: her Wilbur the Coyote is a puppet steered from behind a one-way mirror, and the audience projects the rest. I felt that after almost eight hours assembling each Reachy, and it changed how I tested Stretch, the drones and my 3D-printed companions: not “is it impressive?” but “can it tell a story with people?”",
+      "Susan Sontag’s “On Style” argues that art is an experience, not a statement, so Reachy’s emotion can’t live only in its words; it has to live in how it turns, tilts and lifts its antennas, the moves in our twelve reaction clips. Koestler’s bisociation, creativity as joining two fields that rarely meet, named our own challenge: Victoria’s electronics and my language and music, still finding their sync.",
     ],
   },
   {
