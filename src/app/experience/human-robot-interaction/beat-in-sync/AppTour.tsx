@@ -28,6 +28,24 @@ export default function AppTour({ tabs, url = "localhost:8080" }: { tabs: TourTa
   /* preload the frames of the open tab so scrubbing is instant */
   useEffect(() => { cur.frames.forEach((fr) => { const i = new Image(); i.src = fr.src; }); }, [cur]);
 
+  /* links anywhere on the page to #tour-<page id> open that page of the tour and bring the tour into view */
+  const root = useRef<HTMLDivElement>(null);
+  const openRef = useRef<(id: string) => void>(() => {});
+  useEffect(() => { openRef.current = (id: string) => { const j = tabs.findIndex((t) => t.id === id); if (j >= 0) setTab(j); }; });
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest?.("a[href^='#tour-']") as HTMLAnchorElement | null;
+      if (!a) return;
+      e.preventDefault();
+      openRef.current(a.getAttribute("href")!.slice(6));
+      let reduce = false;
+      try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch {}
+      root.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
   const onTabKey = (e: React.KeyboardEvent, i: number) => {
     const n = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     if (!n) return;
@@ -38,6 +56,13 @@ export default function AppTour({ tabs, url = "localhost:8080" }: { tabs: TourTa
   };
 
   return (
+    <div className="at-wrap" ref={root}>
+    <nav className="at-jump" aria-label="Pages of the app">
+      <span>{tabs.length} pages to explore</span>
+      {tabs.map((t, i) => (
+        <button key={t.id} type="button" aria-pressed={tab === i} onClick={() => setTab(i)}>{t.tab}</button>
+      ))}
+    </nav>
     <div className="at">
       <div className="at-win">
         <div className="at-chrome" aria-hidden="true">
@@ -98,6 +123,7 @@ export default function AppTour({ tabs, url = "localhost:8080" }: { tabs: TourTa
           <button type="button" disabled={tab === tabs.length - 1} onClick={() => setTab(tab + 1)}>{tab < tabs.length - 1 ? tabs[tab + 1].tab : "End"} →</button>
         </div>
       </div>
+    </div>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { LoopVideo } from "@/components/CaseStudy";
 import AppTour, { type TourTab } from "./AppTour";
+import PhotoGrid, { type Photo } from "./PhotoGrid";
 import Annotated, { type Note } from "./Annotated";
 import { PulseRule, Reveal, ScrollRail } from "./Motion";
 import { Head, QA, type QAItem } from "./parts";
@@ -61,7 +62,13 @@ const TOUR: TourTab[] = [
   {
     id: "create", tab: "Make a dance", n: 1, title: "Make a dance from any song",
     d: "Drop in a song: the page finds its beats and parts, then builds a dance from moves the robots already know, with the big hits on the song's accents. It can also learn moves from a dance video.",
-    frames: [{ src: f("app-create-7c82ede4.jpg"), label: "Make a dance", alt: "Make a dance page with a song loaded: Biper y sus Amigos, Tori El Robot", spots: [{ x: 40, y: 12, t: "The song: Biper y sus Amigos, Tori El Robot." }, { x: 30, y: 40, t: "The beat, found from the audio, with tempo controls." }] }],
+    frames: [
+      { src: f("app-create-7c82ede4.jpg"), label: "Song and beat", alt: "Make a dance page with a song loaded: Biper y sus Amigos, Tori El Robot", spots: [{ x: 40, y: 12, t: "The song: Biper y sus Amigos, Tori El Robot." }, { x: 30, y: 40, t: "The beat, found from the audio, with tempo controls." }] },
+      { src: f("app-create-teach-39c29aa8.jpg"), label: "Learn and teach", alt: "Make a dance page: learn moves from a dance video, then teach both Reachys", spots: [
+        { x: 30, y: 30, t: "Drop in a dance video: the page finds where it sits in the song and turns the dancer's body into moves." },
+        { x: 12, y: 79, t: "Save & teach both robots: they switch to the new dance when no run is playing." },
+      ] },
+    ],
   },
   {
     id: "perform", tab: "Rehearse & record", n: 2, title: "Dance with both Reachys",
@@ -93,18 +100,78 @@ const TOUR: TourTab[] = [
   },
   {
     id: "rehearse", tab: "3D / VR", title: "Rehearse in 3D, then in a headset",
-    d: "The same dance in a 3D kitchen: a coach in the middle, both Reachy Minis on the counter, a lane of upcoming moves. On a Quest, the page opens in VR or AR.",
+    d: "The same dance in a 3D kitchen: a coach dances your part in the middle, both Reachy Minis move on the counter, and a lane shows the moves coming up. Walk around it, practise one phrase at half speed, turn your camera on to be scored, and on a Quest step inside it in VR or AR.",
     frames: [
-      { src: f("app-3d-1-f9352657.jpg"), label: "Get ready", alt: "3D rehearsal: a glowing coach figure between two Reachy Minis on a kitchen counter" },
-      { src: f("app-3d-2-820fe90c.jpg"), label: "Phrase 4", alt: "3D rehearsal during the dance" },
-      { src: f("app-3d-cam-7476cb1f.jpg"), label: "Camera on", alt: "3D rehearsal with the camera on: your ghost overlaid on the coach", spots: [
-        { x: 4, y: 6, t: "The count, 1 to 8." },
-        { x: 49, y: 45, t: "The coach dances the choreography; your camera adds your ghost." },
-        { x: 31, y: 33, t: "Both Reachy Minis, driven in the robot's own units." },
-        { x: 72, y: 94, t: "Camera on: every move is scored." },
+      { src: f("app-vr-t4-b52c727c.jpg"), label: "2. A flicker", alt: "3D rehearsal at the start of Encendido: the coach frozen with its hood up between two sleeping Reachy Minis", spots: [
+        { x: 3, y: 7, t: "The count, 1 to 8, big enough to read from across the room." },
+        { x: 94, y: 5, t: "The phrase you are in, and which part of the story." },
+        { x: 14, y: 71, t: "What to do now, in plain words: \u201cFrozen. Head glitch on count 6.\u201d" },
+        { x: 14, y: 80, t: "The moves lane: the next poses slide toward NOW, like a rhythm game." },
+        { x: 95, y: 87, t: "On a Quest: AR puts the coach and robots in your real room." },
+        { x: 3, y: 92, t: "VR: the whole virtual kitchen, for a cleared space." },
+      ] },
+      { src: f("app-vr-t22-f81bdee5.jpg"), label: "6. Reboot", alt: "3D rehearsal: the coach reboots one limb at a time while the Reachys wake up", spots: [
+        { x: 33, y: 34, t: "Reachy 1 and Reachy 2, moved in the robot's own units, the same commands the real ones get." },
+        { x: 45, y: 71, t: "Boot ticks: head 1, right arm out 3, forearm 4..." },
+      ] },
+      { src: f("app-vr-t38-59fd5099.jpg"), label: "10. Chicken peck", alt: "3D rehearsal: the coach does the funky chicken under the lit kitchen lamp" },
+      { src: f("app-vr-t52-767894cb.jpg"), label: "14. Running man turn", alt: "3D rehearsal: the coach does a running man while turning" },
+      { src: f("app-vr-t68-9ac61090.jpg"), label: "18. Everybody", alt: "3D rehearsal near the end: the coach and both Reachys at full power" },
+      { src: f("app-vr-orbit-side-4a4265ed.jpg"), label: "Walk around it", alt: "3D rehearsal seen from the side: the coach, the counter and both Reachy Minis", spots: [
+        { x: 50, y: 40, t: "Drag to walk around the kitchen, scroll to zoom. Reset view brings back the audience's seat." },
+        { x: 8, y: 92, t: "Reset view." },
+      ] },
+      { src: f("app-vr-orbit-top-39bba48f.jpg"), label: "From above", alt: "3D rehearsal seen from above the counter" },
+      { src: f("app-vr-close-0d9e5b5b.jpg"), label: "Up close", alt: "3D rehearsal zoomed in on the coach and both Reachy Minis" },
+      { src: f("app-vr-nomirror-aea5d5ed.jpg"), label: "Mirror off", alt: "3D rehearsal with mirroring turned off", spots: [
+        { x: 56, y: 87, t: "Mirror: on, the coach moves like your reflection; off, like a dancer facing the same way as you." },
+        { x: 62, y: 87, t: "Moves lane on or off." },
+      ] },
+      { src: f("app-vr-practice-ac27acc7.jpg"), label: "Practise a phrase", alt: "3D rehearsal set to practise phrases 10 to 12 on loop at 50% speed", spots: [
+        { x: 30, y: 87, t: "Practise any range of phrases, here 10. Chicken peck to 12. Spin." },
+        { x: 46, y: 87, t: "Loop it." },
+        { x: 51, y: 87, t: "Slow it to 75% or 50%. The music keeps its pitch." },
+        { x: 9, y: 87, t: "Again: counts you in and starts the range over." },
+      ] },
+      { src: f("app-vr-camera-2-b05f30f4.jpg"), label: "Camera on: your ghost", alt: "3D rehearsal with the webcam on: my tracked body as a see-through ghost over the coach", spots: [
+        { x: 71, y: 87, t: "Camera on: your webcam scores every move." },
+        { x: 50, y: 42, t: "Your ghost: your tracked body, see-through over the coach, so you see where you're off." },
+        { x: 79, y: 87, t: "Calibrate: stand where you'll dance, arms relaxed." },
+      ] },
+      { src: f("app-vr-scored-d65d250e.jpg"), label: "Scored live", alt: "3D rehearsal with the camera on: a GOOD rating under the coach and the star score in the corner", spots: [
+        { x: 92, y: 12, t: "Stars and points for the run, out of five." },
+        { x: 50, y: 70, t: "A rating on every move: PERFECT, SUPER, GOOD, or a miss." },
+      ] },
+      { src: f("app-vr-taptest-6bfa4644.jpg"), label: "Tap to sync", alt: "The tap-to-the-beat dialog lining up the page with what you hear", spots: [
+        { x: 50, y: 45, t: "Tap along to 16 clicks: the page measures your speakers' delay and lines the dance up with what you hear." },
+      ] },
+      { src: f("app-vr-compare-09e49e10.jpg"), label: "3D beside 2D", alt: "3D rehearsal with the 2D Encendido preview beside it, the same frame", spots: [
+        { x: 75, y: 45, t: "The 2D preview, the reference every robot move is tested against, beside the 3D kitchen at the same moment." },
       ] },
     ],
   },
+];
+
+const VR_FEATURES = [
+  { t: "Practise a range", d: "Any phrases, on loop, at 100, 75 or 50% speed." },
+  { t: "Mirror", d: "The coach moves like your reflection, or not." },
+  { t: "Moves lane", d: "Upcoming poses slide toward NOW." },
+  { t: "Camera + ghost", d: "Your webcam scores each move and shows your body over the coach." },
+  { t: "Calibrate", d: "Stand where you'll dance; it learns your size." },
+  { t: "Tap to sync", d: "Lines the dance up with your speakers' delay." },
+  { t: "Walk around", d: "Orbit and zoom the kitchen; reset to the audience seat." },
+  { t: "AR or VR", d: "On a Quest: the robots in your room, or the whole kitchen." },
+];
+
+const VR_PHOTOS: Photo[] = [
+  { src: f("app-vr-t22-f81bdee5.jpg"), alt: "3D mode: the coach reboots one limb at a time", caption: "6. Reboot", wide: true },
+  { src: f("app-vr-orbit-side-4a4265ed.jpg"), alt: "3D mode from the side of the counter", caption: "From the side" },
+  { src: f("app-vr-orbit-top-39bba48f.jpg"), alt: "3D mode from above", caption: "From above" },
+  { src: f("app-vr-close-0d9e5b5b.jpg"), alt: "3D mode zoomed in on the coach and both Reachy Minis", caption: "Up close" },
+  { src: f("app-vr-t52-767894cb.jpg"), alt: "3D mode: running man turn", caption: "14. Running man turn" },
+  { src: f("app-vr-scored-d65d250e.jpg"), alt: "3D mode with my camera on: my ghost over the coach, a GOOD rating and the star score", caption: "Camera on: scored live", wide: true },
+  { src: f("app-vr-compare-09e49e10.jpg"), alt: "3D mode beside the 2D preview", caption: "3D beside 2D" },
+  { src: f("app-vr-t68-9ac61090.jpg"), alt: "3D mode: everybody at full power", caption: "18. Everybody" },
 ];
 
 const MODES = [
@@ -285,12 +352,6 @@ export const WEEK_2 = (
           <Reveal delay={120}><Clip src={`${M}/c2-headcams-2c89140a.mp4`} poster={`${M}/c2-headcams-poster-3f40bf26.jpg`} label="Both Reachys' head cameras side by side, looking around the room as they dance"
             caption={<><b>What the robots see.</b> Both head cameras, side by side, while they dance.</>} /></Reveal>
         </div>
-        <h3 className="bs-h3">Play the piece yourself</h3>
-        <p className="bs-p">This is Encendido&apos;s animated preview, the reference every robot move is tested against. It runs live here: pause it, mirror it, or loop a phrase.</p>
-        <div className="bs-live">
-          <div className="bs-live__bar" aria-hidden="true"><i /><i /><i /><span>encendido-preview.html · live</span></div>
-          <iframe src={`${M}/encendido-preview.html`} title="Encendido animated preview: two Reachy Minis and a dancer, interactive" loading="lazy" sandbox="allow-scripts" />
-        </div>
       </div>
     </section>
 
@@ -325,19 +386,44 @@ export const WEEK_2 = (
       <div className="bs-sec__inner">
         <PulseRule beats={7} color="var(--mint)" label="07 · step 4 of 4" />
         <Head k="Step 4 · Bring in VR" t="A robot you can step inside">
-          Two directions at once: rehearsing the dance in a headset, and a person in another room embodying Reachy
-          live. The second is the riskiest idea of the week.
+          Two directions at once: rehearsing the dance in 3D and in a headset, and a person in another room embodying
+          Reachy live. The second is the riskiest idea of the week.
         </Head>
+        <h3 className="bs-h3 bs-h3--first">Reachoreo&apos;s 3D / VR mode</h3>
+        <p className="bs-p">
+          The web app has a 3D rehearsal room built with WebXR. A coach dances your part in a kitchen, both Reachy Minis
+          move on the counter with the same commands the real robots get, and on a Quest the page opens in VR or AR.
+          These clips are the app itself, running in the browser.
+        </p>
+        <Reveal>
+          <Clip src={`${M}/c2-vr3d-play-98ad6596.mp4`} poster={`${M}/c2-vr3d-play-poster-d658127a.jpg`} label="Reachoreo's 3D mode playing the end of Encendido: the coach and both Reachy Minis dancing in the kitchen"
+            caption={<><b>Full power.</b> The last phrases of Encendido in the 3D kitchen, with the moves lane underneath.</>} />
+        </Reveal>
+        <div className="bs-trio bs-gap">
+          <Reveal><Clip src={`${M}/c2-vr3d-orbit-b49a0c58.mp4`} poster={`${M}/c2-vr3d-orbit-poster-8f971ef0.jpg`} label="Orbiting the 3D kitchen while the dance plays"
+            caption={<><b>Walk around it.</b> Drag to orbit while it plays.</>} /></Reveal>
+          <Reveal delay={100}><Clip src={`${M}/c2-vr3d-ghost-0c84b780.mp4`} poster={`${M}/c2-vr3d-ghost-poster-f42d0752.jpg`} label="Camera on: my tracked ghost over the coach, scored live with stars and ratings"
+            caption={<><b>Camera on.</b> My ghost over the coach, scored live: stars, points, GOOD.</>} /></Reveal>
+          <Reveal delay={200}><Clip src={`${M}/c2-vr3d-compare-a382f43e.mp4`} poster={`${M}/c2-vr3d-compare-poster-53da9a3f.jpg`} label="The 3D kitchen beside the 2D Encendido preview, playing the same moment"
+            caption={<><b>3D beside 2D.</b> Checked against the reference preview, frame by frame.</>} /></Reveal>
+        </div>
+        <ul className="bs-feat">
+          {VR_FEATURES.map((x, i) => (
+            <Reveal as="li" key={x.t} delay={i * 60}><b>{x.t}</b><span>{x.d}</span></Reveal>
+          ))}
+        </ul>
+        <div className="bs-gap"><PhotoGrid photos={VR_PHOTOS} landscape /></div>
+        <p className="bs-cta">
+          <a className="bs-btn bs-btn--solid" href="#tour-rehearse">Explore every control in the app tour ↑</a>
+        </p>
+
+        <h3 className="bs-h3">In a headset: a Unity prototype and live teleoperation</h3>
         <div className="bs-vr">
           <Reveal className="bs-vr__main">
-            <Clip src={`${M}/c2-vr-freestyle-e816ac1c.mp4`} poster={`${M}/c2-vr-freestyle-poster-671361a2.jpg`} sound label="The Reachoreo VR game: freestyle with two virtual Reachys"
-              caption={<><b>In the headset.</b> The VR version of Reachoreo: freestyle with two Reachys, judged on movement, variety, size and beat.</>} />
+            <Clip src={`${M}/c2-vr-freestyle-e816ac1c.mp4`} poster={`${M}/c2-vr-freestyle-poster-671361a2.jpg`} sound label="A Unity VR prototype: freestyle with two virtual Reachys"
+              caption={<><b>A Unity prototype.</b> Freestyle with two Reachys in a headset, judged on movement, variety, size and beat.</>} />
           </Reveal>
           <Reveal className="bs-vr__side" delay={120}>
-            <figure className="bs-shot">
-              <img src={`${M}/app-3d-cam-7476cb1f.jpg`} alt="Reachoreo's 3D rehearsal mode: the coach between two Reachy Minis, with my camera ghost" loading="lazy" decoding="async" />
-              <figcaption><b>WebXR.</b> The web app&apos;s 3D mode opens in VR or AR on a Quest.</figcaption>
-            </figure>
             <a className="bs-inspo" href={HRI_REPO} target="_blank" rel="noreferrer">
               <small>Inspiration · teleoperation</small>
               <b>Reachy Mini + Meta Quest</b>
