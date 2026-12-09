@@ -60,8 +60,8 @@ export default function ReachoreoCaseStudy() {
             <div>
               <div className="rc-logo" aria-hidden="true"><i /><i /><i /></div>
               <p className="rc-k">Final project · CS334 Robots and Arts · Stanford, Fall 2026</p>
-              <h1 className="rc-h1">Reach<em>oreo</em></h1>
-              <p className="rc-hero__say">Dance with robots, <span>standing or seated.</span></p>
+              <h1 className="rc-h1">Reach<em>oreo</em>:<span className="rc-h1__sub">The Art of Gamified “Choreobotics”</span></h1>
+              <p className="rc-hero__say">Improving dexterity for people with mobility disabilities and encouraging physical activity in older adults through gamified VR teleoperation of Reachy Mini.</p>
               <p className="rc-hero__lede">
                 A VR dance game for Meta Quest 3. A coach dances in front of you, a <b>Reachy Mini</b> on each side, in real
                 places at Stanford, and a real Reachy on the table follows your lead. It scores only your arms, so people

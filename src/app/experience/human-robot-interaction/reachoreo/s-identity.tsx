@@ -1,34 +1,11 @@
-import Link from "next/link";
 import { Section } from "@/components/CaseStudy";
-import { Count } from "./Interactive";
-import { BLU, FigImg, H, Q, RED, SKY, YEL, css, m } from "./lib";
+import { FigImg, H, css, m } from "./lib";
 
-/* 1. Project Identity — title, team and roles, abstract, and where the project comes from. */
-
-const TEAM = [
-  { c: RED, who: "Mathias Becerra Sanchez", role: "Sole designer and developer of Reachoreo: game design, code, choreography, user research, set design, installation and hosting. Co-creator of Beat in Sync (user experience research, robots, interaction)." },
-  { c: YEL, who: "Victoria Virgen", role: "Co-creator of Beat in Sync, the project Reachoreo grew out of: electronics, heart-rate circuit, pulse visuals, room plan and ring wearable." },
-  { c: BLU, who: "Yalcin Tur", role: "Mentor: replacement parts, constant help, and the dance-robotics survey that seeded the dance direction." },
-  { c: SKY, who: "Stephanie Zao", role: "Motion-capture partner in the Human Motion Lab: the partner-dance demos behind the coach." },
-  { c: RED, who: "Zen Yaskawa", role: "Helped me secure the Quest headset the game was built on, and playtested it." },
-];
+/* 1. Project Identity — the title lives in the hero; this section opens with the abstract, then where the project comes from. */
 
 export function Identity() {
   return (
-    <Section id="identity" n={1} label="Project identity" title="A dance game for the body I came back with" tone="cream">
-      <Count label="Project identity" tone="light" />
-
-      <Q n="1.1" q="Project title" />
-      <p className="rc-title">Reachoreo: The Art of Gamified “Choreobotics”</p>
-      <p className="cs-p rc-lead">Improving dexterity for people with mobility disabilities and encouraging physical activity in older adults through gamified VR teleoperation of Reachy Mini.</p>
-
-      <Q n="1.2" q="Team members and roles" />
-      <ul className="rc-team">
-        {TEAM.map((t) => <li key={t.who} style={css({ "--c": t.c })}><b>{t.who}</b><span>{t.role}</span></li>)}
-      </ul>
-      <p className="rc-note">Reachoreo began inside <Link href="/experience/human-robot-interaction/beat-in-sync">Beat in Sync</Link>, a two-person project. After check-in 3 we split so each of us could commit fully: Victoria continued Beat in Sync, and I built Reachoreo alone (see 3.2 and 6).</p>
-
-      <Q n="1.3" q="Abstract" />
+    <Section id="identity" n={1} label="Project identity" title="Abstract" tone="cream">
       <div className="rc-abstract">
         <p>Reachoreo is a virtual reality dance game in which people dance with Reachy Mini, a small and expressive robot. Wearing a Meta Quest headset, players follow a virtual dance coach through eight levels, from merengue and samba to hip-hop and swing. They earn points for matching the coach’s arm movements on the beat, building combos and “Fever” streaks along the way. In “Follow me” mode, a real Reachy Mini on the table copies the player’s head and arm movements in real time, so the player becomes the robot’s choreographer. Players can also freestyle, or dance with other companion robots that each move only within their real physical limits. The game can be played standing or seated, and it scores the arms rather than the legs. That means people who use wheelchairs or have limited lower-body mobility can play the whole game. Inspired by Dr. Catie Cuan’s work in choreorobotics, the project treats dance as a shared language between people and machines. For people with mobility disabilities and for older adults, exercise is often repetitive, hard to get to, or not designed for their bodies. A playful game with a robot partner that responds to players’ movements in virtual reality could make physical activity feel more like play, and give players a reason to keep moving, stay in shape and recover.</p>
       </div>

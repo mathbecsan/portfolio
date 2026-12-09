@@ -24,8 +24,8 @@ export const RC_CSS2 = `
   .rc-cards + .rc-card, .rc-grid + .rc-card { margin-top: 24px; }
 
   /* opening screen */
-  .rc-hero__say { margin: 0 0 14px; font-family: var(--font-display); font-size: clamp(30px, 3.6vw, 52px); line-height: 0.95; text-transform: uppercase; }
-  .rc-hero__say span { color: var(--sky); }
+  .rc-h1__sub { display: block; margin-top: 0.12em; font-size: clamp(30px, 0.34em, 58px); line-height: 0.95; color: var(--sky); }
+  .rc-hero__say { margin: 0 0 16px; max-width: 640px; font: 600 clamp(17px, 1.5vw, 21px)/1.45 var(--font-body); }
   .rc-start { list-style: none; padding: 0; margin: clamp(28px, 4vw, 44px) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
   @media (max-width: 960px) { .rc-start { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 480px) { .rc-start { grid-template-columns: minmax(0, 1fr); } }
