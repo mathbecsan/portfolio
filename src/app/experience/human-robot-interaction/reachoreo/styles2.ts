@@ -260,4 +260,20 @@ export const RC_CSS2 = `
   @media (max-width: 800px) { .rc-modal__in { grid-template-columns: minmax(0, 1fr); } .rc-modal__copy { padding: 20px; } }
   @media (prefers-reduced-motion: reduce) { .rc-modal[open] { animation: none; } .rc-levels__img, .rc-levels__img img, .rc-demo { transition: none; } .rc-levels button:hover .rc-levels__img { transform: none; } .rc-levels button:hover .rc-levels__img img { transform: none; } }
 
+  /* Modes: gameplay unfolds inside the cell */
+  .rc-demo__ico { font-size: 0.8em; }
+  .rc-demo[aria-expanded="true"] { background: var(--ink); border-color: var(--ink); }
+  .rc-unfold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--ease); }
+  .rc-unfold[data-open="true"] { grid-template-rows: 1fr; }
+  .rc-unfold__in { min-height: 0; overflow: hidden; }
+  .rc-unfold[data-open="true"] .rc-unfold__in { padding-top: 20px; animation: rc-fade .4s var(--ease); }
+  @keyframes rc-fade { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  .rc-unfold__media { border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--c); }
+  .rc-unfold__media .cs-video, .rc-unfold__media video { display: block; width: 100%; aspect-ratio: 16/9; }
+  .rc-unfold__k { display: inline-block; margin: 20px 0 0 !important; padding: 5px 9px; background: var(--c); color: #fff; font: 800 11px/1 var(--font-body) !important; letter-spacing: 0.16em; text-transform: uppercase; }
+  .rc-modes .rc-unfold__k { margin-left: 0 !important; }
+  .rc-unfold h5 { margin: 10px 0 8px; font: 800 clamp(18px, 1.6vw, 22px)/1.3 var(--font-body); }
+  .rc-modes .rc-unfold__body p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.55; }
+  @media (prefers-reduced-motion: reduce) { .rc-unfold { transition: none; } .rc-unfold[data-open="true"] .rc-unfold__in { animation: none; } }
+
 `;

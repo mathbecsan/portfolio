@@ -23,14 +23,14 @@ const MODES: Mode[] = [
 ];
 
 const LEVELS: Level[] = [
-  { style: "Merengue", song: "Notanico Merengue", by: "Kevin MacLeod", color: RED, clip: clip("g03-merengue"), thumb: m("g03-merengue-thumb") },
-  { style: "Samba + capoeira", song: "Lagoa", by: "Kevin MacLeod", color: "#16A34A", clip: clip("g04-lagoa"), thumb: m("g04-lagoa-thumb") },
-  { style: "Salsa", song: "La Vida Es Un Carnaval", by: "Celia Cruz", color: "#D97706", clip: clip("g05-salsa"), thumb: m("g05-salsa-thumb"), licensed: true },
-  { style: "Hip-hop", song: "Vicious", by: "Kevin MacLeod", color: "#0F766E", clip: clip("g06-vicious"), thumb: m("g06-vicious-thumb") },
-  { style: "Disco", song: "Disco con Tutti", by: "Kevin MacLeod", color: "#7C3AED", clip: clip("g07-disco"), thumb: m("g07-disco-thumb") },
-  { style: "Swing", song: "Zazie", by: "Kevin MacLeod", color: BLU, clip: clip("g08-zazie"), thumb: m("g08-zazie-thumb") },
-  { style: "Electronic ballet", song: "Will Power", by: "ATLUS", color: "#4F46E5", clip: clip("g09-ballet"), thumb: m("g09-ballet-thumb"), licensed: true },
-  { style: "Pop-rock", song: "One Way or Another", by: "Blondie", color: "#DB2777", clip: clip("g10-poprock"), thumb: m("g10-poprock-thumb"), licensed: true },
+  { style: "Merengue", song: "Notanico Merengue", by: "Kevin MacLeod", color: RED, sound: clip("g03-merengue-sound"), thumb: m("g03-merengue-thumb") },
+  { style: "Samba + capoeira", song: "Lagoa", by: "Kevin MacLeod", color: "#16A34A", sound: clip("g04-lagoa-sound"), thumb: m("g04-lagoa-thumb") },
+  { style: "Salsa", song: "La Vida Es Un Carnaval", by: "Celia Cruz", color: "#D97706", sound: clip("g05-salsa-sound"), thumb: m("g05-salsa-thumb"), licensed: true },
+  { style: "Hip-hop", song: "Vicious", by: "Kevin MacLeod", color: "#0F766E", sound: clip("g06-vicious-sound"), thumb: m("g06-vicious-thumb") },
+  { style: "Disco", song: "Disco con Tutti", by: "Kevin MacLeod", color: "#7C3AED", sound: clip("g07-disco-sound"), thumb: m("g07-disco-thumb") },
+  { style: "Swing", song: "Zazie", by: "Kevin MacLeod", color: BLU, sound: clip("g08-zazie-sound"), thumb: m("g08-zazie-thumb") },
+  { style: "Electronic ballet", song: "Will Power", by: "ATLUS", color: "#4F46E5", sound: clip("g09-ballet-sound"), thumb: m("g09-ballet-thumb"), licensed: true },
+  { style: "Pop-rock", song: "One Way or Another", by: "Blondie", color: "#DB2777", sound: clip("g10-poprock-sound"), thumb: m("g10-poprock-thumb"), licensed: true },
 ];
 
 const PLACES: TabItem[] = [
@@ -175,7 +175,7 @@ export function Work() {
         </Figure>
       </div>
 
-      <PlayPanel modes={MODES} levels={LEVELS} levelsIntro={<p>The levels open with the Latin dances of my family in Peru. Five use free music by Kevin MacLeod. The salsa, electronic ballet and pop-rock levels use licensed songs, so their clips here play without sound.</p>} />
+      <PlayPanel modes={MODES} levels={LEVELS} levelsIntro={<p>The levels open with the Latin dances of my family in Peru. Five use free music by Kevin MacLeod; the salsa, electronic ballet and pop-rock levels use licensed songs. Pick a level to watch it played, with its music.</p>} />
 
       <H shape="tri">Four places at Stanford</H>
       <ClipTabs items={PLACES} label="Places" />
