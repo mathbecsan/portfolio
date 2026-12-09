@@ -107,6 +107,17 @@ export const PROJECTS: Project[] = [
     // placeholder until the case study's own media is ready: a still from the game
     image: "/case-studies/reachoreo/thumb-placeholder-7ee13e6b.jpg",
   },
+  {
+    slug: "aruco-markers",
+    title: "Bit by Bit (Mini Game)",
+    href: "/experience/human-robot-interaction/aruco-markers",
+    categories: ["human-robot-interaction", "game-development", "community-education"],
+    meta: "2026 · ArUco markers · Puzzle game for kids",
+    summary: "A 12-level puzzle game that teaches children to design ArUco markers, inspired by real markers around the Stanford Robotics Center.",
+    blurb: "After office hours with Yalcin, I photographed the markers robots read all around the Stanford Robotics Center, then made a 12-level puzzle game where children learn to design their own: its parts, its data, how a robot reads it and where to put it.",
+    accent: "#6B73FF",
+    image: "/case-studies/aruco-markers/thumb-8dfb90da.jpg",
+  },
 ];
 
 /** Projects tagged with a field: the ones whose home field it is first, then the ones that also belong to it. */
