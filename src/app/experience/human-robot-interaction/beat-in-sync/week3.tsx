@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import AppTour, { type TourTab } from "./AppTour";
 import Annotated, { type Note } from "./Annotated";
+import PhotoGrid, { type Photo } from "./PhotoGrid";
 import { Clip } from "./week2";
 import { PulseRule, Reveal } from "./Motion";
 import { Head, QA, type QAItem } from "./parts";
@@ -62,6 +63,11 @@ const TOUR: TourTab[] = [
         { x: 50, y: 25, t: "Fifteen in all: bored teenager, noir detective, tía chismosa, hypochondriac, very flirty, jealous, smug genius..." },
       ] },
       { src: f("er-new-movement-3a0e07ea.jpg"), label: "Movement", alt: "New session, step 3: size of movements from subtle to dramatic, speed, and following the face" },
+      { src: f("er-new-voice-b16a3494.jpg"), label: "Voice & tone", alt: "New session, step 4: how Reachy sounds, a warm, playful or bold tone, and how much it talks", spots: [
+        { x: 62, y: 47, t: "One voice for every personality: what changes is the wording and the pace." },
+        { x: 62, y: 72, t: "Tone: warm, playful or bold." },
+        { x: 62, y: 90, t: "How much Reachy talks: brief, balanced or chatty." },
+      ] },
       { src: f("er-new-length-060c529d.jpg"), label: "Length", alt: "New session, step 5: quick, standard or long, and waking up with a heartbeat" },
       { src: f("er-new-activities-a4b2deea.jpg"), label: "Activities", alt: "New session, step 6: music and dance, sing a song, tell a story, guessing game, copy my moves, heartbeat challenge" },
       { src: f("er-new-ready-8ec4cddd.jpg"), label: "Ready", alt: "New session, step 7: the line-up of personalities, participant ID, language and a summary", spots: [
@@ -75,6 +81,16 @@ const TOUR: TourTab[] = [
     id: "live", tab: "Live session", title: "Run the conversation as it happens",
     d: "During the session the facilitator sees the stage of the visit, which personality Reachy is in, the person's heart rate and the whole conversation. One press moves to the next personality or keeps the current one talking.",
     frames: [
+      { src: f("er-live-asleep-50cccd2a.jpg"), label: "Asleep", alt: "Live session, stage 1: Reachy asleep, waiting for a fingertip on a pulse sensor", spots: [
+        { x: 7, y: 12, t: "Stage 1, asleep: the session starts here." },
+        { x: 18, y: 41, t: "Reachy sleeps until a fingertip touches a pulse sensor." },
+        { x: 10, y: 66, t: "No heartbeat yet." },
+      ] },
+      { src: f("er-live-stirring-7305cd5e.jpg"), label: "Stirring", alt: "Live session: Reachy stirring as it reads the heartbeat, saying someone's there" },
+      { src: f("er-live-awake-1dfaff7c.jpg"), label: "Awake", alt: "Live session: a heartbeat of 49 BPM wakes Reachy up and it introduces itself", spots: [
+        { x: 17, y: 66, t: "The heartbeat arrives, and Reachy wakes up." },
+        { x: 72, y: 47, t: "“Someone's heart woke me up. Hi! I'm Reachy.”" },
+      ] },
       { src: f("er-live-base-868ce14e.jpg"), label: "Introductions", alt: "Live session in Introductions: Base Reachy, a heart rate of 67 BPM, and the conversation so far", spots: [
         { x: 47, y: 11, t: "The five stages: asleep, wake-up, introductions, conversation and personality, goodbye." },
         { x: 7, y: 23, t: "The personality Reachy is in right now." },
@@ -89,6 +105,24 @@ const TOUR: TourTab[] = [
       { src: f("er-live-smug-c936dc1a.jpg"), label: "Smug genius", alt: "Live session: Reachy glitches into Smug genius" },
     ],
   },
+];
+
+const APP_PHOTOS: Photo[] = [
+  { src: f("er-new-personalities-eef5c65c.jpg"), alt: "Picking Reachy's personalities from a grid of fifteen", caption: "Pick the personalities" },
+  { src: f("er-new-experience-e5e4e55d.jpg"), alt: "Choosing the experience: Beating in Sync, Gentle or Off-Brand Reachy", caption: "Choose the experience" },
+  { src: f("er-new-movement-3a0e07ea.jpg"), alt: "Setting the size and speed of Reachy's movements", caption: "How Reachy moves" },
+  { src: f("er-new-voice-b16a3494.jpg"), alt: "Setting Reachy's tone and how much it talks", caption: "How Reachy sounds" },
+  { src: f("er-new-activities-a4b2deea.jpg"), alt: "Choosing activities: music and dance, a song, a story, a guessing game, copy my moves, a heartbeat challenge", caption: "What you'll do together" },
+  { src: f("er-new-ready-8ec4cddd.jpg"), alt: "Ready to start: the personality line-up, participant ID and summary", caption: "Ready to start" },
+  { src: f("er-live-asleep-50cccd2a.jpg"), alt: "Live session: Reachy asleep, waiting for a heartbeat", caption: "Asleep, waiting for a heartbeat" },
+  { src: f("er-live-awake-1dfaff7c.jpg"), alt: "Live session: Reachy wakes up and introduces itself", caption: "A heartbeat wakes Reachy up" },
+  { src: f("er-live-base-868ce14e.jpg"), alt: "Live session: introductions with Base Reachy at 67 BPM", caption: "Introductions" },
+  { src: f("er-live-flirty-15311647.jpg"), alt: "Live session: Very flirty, the heart rate at 114 BPM", caption: "Very flirty, 114 BPM" },
+  { src: f("er-live-smug-c936dc1a.jpg"), alt: "Live session: Smug genius", caption: "Smug genius" },
+  { src: f("er-setup-pulse-8a7ac2b4.jpg"), alt: "Setup: checking both pulse sensors", caption: "Setup: pulse sensors" },
+  { src: f("er-setup-motion-5272e1b9.jpg"), alt: "Setup: Reachy's range of motion checklist", caption: "Setup: range of motion" },
+  { src: f("er-setup-follow-433fedfd.jpg"), alt: "Setup: Reachy's camera following the person", caption: "Setup: see & follow" },
+  { src: f("er-setup-summary-25d18c5c.jpg"), alt: "Setup summary: almost ready", caption: "Setup: almost ready" },
 ];
 
 const LANGS: { g: string; c: string; l: [string, number][] }[] = [
@@ -256,15 +290,9 @@ export const WEEK_3 = (
         <h3 className="bs-h3">Try the app: click through it</h3>
         <p className="bs-p">Frames from a full walkthrough on 18 November, with the real robot and sensors. Switch pages with the tabs, scrub through each sequence, and tap the numbers.</p>
         <AppTour tabs={TOUR} prefix="ertour" url="localhost:7860" ratio="2 / 1" brand="Beating in Sync" note="real Reachy" />
-        <Reveal>
-          <figure className="bs-shot bs-gap">
-            <a href={ER_REPO} target="_blank" rel="noreferrer"><img src={f("c3-repo-09601f0a.jpg")} alt="The Emotional-Reachy repository on GitHub: folders for music, docs, presets, profiles, scenarios, the app, tests and trials" loading="lazy" decoding="async" /></a>
-            <figcaption>
-              <b>Everything in one repo.</b>{" "}The app, Reachy&apos;s personalities and presets, the room scenarios and our trial notes.
-              Built on Pollen Robotics&apos; conversation app, with the live voice from an ElevenLabs agent.
-            </figcaption>
-          </figure>
-        </Reveal>
+        <h3 className="bs-h3">More of the interface</h3>
+        <p className="bs-p">Tap any screen to see it full size, then use the arrows to flip through.</p>
+        <div className="bs-appgrid"><PhotoGrid photos={APP_PHOTOS} landscape /></div>
       </div>
     </section>
 

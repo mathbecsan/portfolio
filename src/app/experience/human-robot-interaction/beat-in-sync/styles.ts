@@ -461,6 +461,7 @@ export const BS_CSS = `
   .bs-shift--light > div { border-color: var(--line-l); }
   .bs-shift--light > div.is-now { border-color: #BE185D; background: rgba(190,24,93,0.06); }
   .bs-shift--light > span { color: #BE185D; }
+  .bs-appgrid .bs-photos--land button { aspect-ratio: 2 / 1; }
   .bs-chips--dark li { border-color: var(--pulse); color: var(--pulse); }
   .bs-recruit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: start; }
   @media (max-width: 860px) { .bs-recruit { grid-template-columns: 1fr; } }
