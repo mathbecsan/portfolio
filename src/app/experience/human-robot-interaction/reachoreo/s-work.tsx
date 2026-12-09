@@ -4,7 +4,8 @@ import { Loop, Playlist, Scrolly, type PItem, type SStep } from "./Players";
 import { PlayPanel, type Level, type Mode } from "./Play";
 import { PlacesPanel, type HeadsetClip, type Place } from "./Places";
 import { CrewPanel, type Card3, type Companion } from "./Crew";
-import { BLU, Card, H, Q, RED, SKY, Voice, YEL, clip, css, m } from "./lib";
+import { VoicesPanel } from "./Voices";
+import { BLU, Card, H, Q, RED, SKY, YEL, clip, css, m } from "./lib";
 
 /* 2. The Work — what Reachoreo is in its final form, how a visit unfolds, what the technology does, the
  * documentation, and the argument. The page's representative section: tabs, a scroll-synced story, a playlist. */
@@ -205,25 +206,20 @@ export function Work() {
       <p className="rc-hint"><span aria-hidden="true">▲</span>Six steps of a visit. On a wide screen the picture follows as you scroll.</p>
       <Scrolly steps={VISIT} label="A visit, from the glass wall to the results screen" />
 
-      <H shape="sq">Voices from the gallery</H>
-      <div className="rc-voices">
-        <Voice c={YEL} who="Michelle Baldonado">Looking around the room, she saw all her friends there dancing to the rhythm of the song. That was the moment I saw the piece working socially, not just as a single-player game. The headset is private, but the dancing is shared.</Voice>
-        <Voice c={RED} who="Jussi Ängeslevä, designer, artist and educator; visiting scholar at the SRC">The hardest question of the night: why choose Reachy as the embodied dance partner if it barely has a body? It has only a head, two antennas and a base that turns about 180 degrees. My answer: Reachy’s limits are the choreographic constraint, not a flaw. The coach and the player’s avatar carry the full-body dance; Reachy translates rhythm into head tilts, torso turns and antenna timing. A partner with a small body also has something in common with many of my intended players, who dance with only part of their body.</Voice>
-      </div>
-
-      <H>Playtest feedback</H>
-      <div className="rc-voices">
-        <Voice c={SKY} who="Zen Yaskawa">Fun and physically demanding. Some moments felt intimidating, because the avatar performed moves that seemed impossible to copy.</Voice>
-        <Voice c={YEL} who="Max">Improve the user interface so players can navigate the game and manage their session more easily.</Voice>
-        <Voice c={RED} who="Dr. Catie Cuan">She enjoyed trying the game and described it as a fun experience.</Voice>
-        <Voice c={SKY} who="A participant who completed the full session">She described the three-minute game as a full workout, played through to the end and earned a soda for finishing.</Voice>
-        <Voice c={YEL} who="A children’s session, held entirely in Spanish">The children were reluctant: “No quiero bailar” (“I don’t want to dance”).</Voice>
-        <Voice c={RED} who="A father and his teenage daughter (anonymous)">The daughter said the game created family bonds. She loved watching her dad move to Latin rhythms and choreographies with the VR robots.</Voice>
-      </div>
-      <div className="rc-argue" style={{ background: BLU }}>
-        <small>What surprised me most</small>
-        <p>I observed that older adults and grandparents were the most eager to play. They tried their best to follow every move. Dr. Cuan’s mother asked me in Spanish to try it and came back three times. The group my title named was the one that stayed longest.</p>
-      </div>
+      <VoicesPanel
+        gallery={[
+          { who: "Michelle Baldonado", say: "Noticed her friends dancing along outside the headset.", c: YEL, icon: "capsule" },
+          { who: "Jussi Ängeslevä", role: "Designer, artist, educator · Visiting scholar at the SRC", say: "Asked why Reachy was the dance partner when it has so little range of motion.", c: RED, icon: "triangle" },
+        ]}
+        reflection="Reachy’s limits shape the choreography: head tilts, body turns and antenna timing."
+        playtests={[
+          { who: "Zen Yaskawa", say: "Found it fun and demanding, but some moves felt hard to copy.", c: BLU, icon: "block" },
+          { who: "Max", say: "Asked for simpler menus and session controls.", c: YEL, icon: "target" },
+          { who: "Dr. Catie Cuan", say: "Enjoyed trying the game.", c: RED, icon: "cart" },
+        ]}
+        notes="One player called it a workout. A teen loved watching her dad dance to Latin rhythms. Some children were reluctant to dance."
+        surprise="Older adults and grandparents were the most eager to play. They tried their best to follow every move."
+      />
 
       <div id="playtests" className="rc-anchor" />
       <H shape="tri">The playtests, on video</H>
