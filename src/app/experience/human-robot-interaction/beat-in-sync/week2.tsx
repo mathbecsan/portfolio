@@ -152,26 +152,66 @@ const TOUR: TourTab[] = [
   },
 ];
 
-const VR_FEATURES = [
-  { t: "Practise a range", d: "Any phrases, on loop, at 100, 75 or 50% speed." },
-  { t: "Mirror", d: "The coach moves like your reflection, or not." },
-  { t: "Moves lane", d: "Upcoming poses slide toward NOW." },
-  { t: "Camera + ghost", d: "Your webcam scores each move and shows your body over the coach." },
-  { t: "Calibrate", d: "Stand where you'll dance; it learns your size." },
-  { t: "Tap to sync", d: "Lines the dance up with your speakers' delay." },
-  { t: "Walk around", d: "Orbit and zoom the kitchen; reset to the audience seat." },
-  { t: "AR or VR", d: "On a Quest: the robots in your room, or the whole kitchen." },
-];
-
-const VR_PHOTOS: Photo[] = [
-  { src: f("app-vr-t22-f81bdee5.jpg"), alt: "3D mode: the coach reboots one limb at a time", caption: "6. Reboot", wide: true },
-  { src: f("app-vr-orbit-side-4a4265ed.jpg"), alt: "3D mode from the side of the counter", caption: "From the side" },
-  { src: f("app-vr-orbit-top-39bba48f.jpg"), alt: "3D mode from above", caption: "From above" },
-  { src: f("app-vr-close-0d9e5b5b.jpg"), alt: "3D mode zoomed in on the coach and both Reachy Minis", caption: "Up close" },
-  { src: f("app-vr-t52-767894cb.jpg"), alt: "3D mode: running man turn", caption: "14. Running man turn" },
-  { src: f("app-vr-scored-d65d250e.jpg"), alt: "3D mode with my camera on: my ghost over the coach, a GOOD rating and the star score", caption: "Camera on: scored live", wide: true },
-  { src: f("app-vr-compare-09e49e10.jpg"), alt: "3D mode beside the 2D preview", caption: "3D beside 2D" },
-  { src: f("app-vr-t68-9ac61090.jpg"), alt: "3D mode: everybody at full power", caption: "18. Everybody" },
+/* The 3D / VR mode, told in the order you'd use it: watch the dance, look around, practise, get scored, check it. */
+type Stage = { n: string; t: string; d: string; points: string[]; clip?: { src: string; poster: string; label: string; cap: string }; stills: Photo[] };
+const VR_STAGES: Stage[] = [
+  {
+    n: "4.1", t: "Watch the dance in 3D",
+    d: "A coach dances your part in a kitchen while both Reachy Minis move on the counter, with the same commands the real robots get. A moves lane underneath shows what's coming.",
+    points: ["Moves lane: upcoming poses slide toward NOW", "The count and the phrase, always on screen"],
+    clip: { src: f("c2-vr3d-play-98ad6596.mp4"), poster: f("c2-vr3d-play-poster-d658127a.jpg"), label: "Reachoreo's 3D mode playing the end of Encendido: the coach and both Reachy Minis dancing in the kitchen", cap: "The last phrases of Encendido, at full power." },
+    stills: [
+      { src: f("app-vr-t4-b52c727c.jpg"), alt: "3D mode at the start of Encendido: the coach frozen with its hood up between two sleeping Reachy Minis", caption: "2. A flicker" },
+      { src: f("app-vr-t22-f81bdee5.jpg"), alt: "3D mode: the coach reboots one limb at a time while the Reachys wake up", caption: "6. Reboot" },
+      { src: f("app-vr-t38-59fd5099.jpg"), alt: "3D mode: the coach does the funky chicken under the kitchen lamp", caption: "10. Chicken peck" },
+      { src: f("app-vr-t52-767894cb.jpg"), alt: "3D mode: the coach does a running man while turning", caption: "14. Running man turn" },
+      { src: f("app-vr-t68-9ac61090.jpg"), alt: "3D mode near the end: the coach and both Reachys at full power", caption: "18. Everybody" },
+    ],
+  },
+  {
+    n: "4.2", t: "Walk around it",
+    d: "Drag to orbit the kitchen and scroll to zoom, while the dance keeps playing. Reset view brings back the audience's seat.",
+    points: ["Orbit and zoom", "Reset to the audience seat"],
+    clip: { src: f("c2-vr3d-orbit-b49a0c58.mp4"), poster: f("c2-vr3d-orbit-poster-8f971ef0.jpg"), label: "Orbiting the 3D kitchen while the dance plays", cap: "Orbiting while it plays." },
+    stills: [
+      { src: f("app-vr-orbit-side-4a4265ed.jpg"), alt: "3D mode from the side of the counter", caption: "From the side" },
+      { src: f("app-vr-orbit-top-39bba48f.jpg"), alt: "3D mode from above the counter", caption: "From above" },
+      { src: f("app-vr-close-0d9e5b5b.jpg"), alt: "3D mode zoomed in on the coach and both Reachy Minis", caption: "Up close" },
+    ],
+  },
+  {
+    n: "4.3", t: "Practise a phrase",
+    d: "Pick any range of phrases, loop it and slow it down; the music keeps its pitch. Turn the mirror on or off, and tap along once so the dance lines up with your speakers.",
+    points: ["Any range, on loop, at 100, 75 or 50%", "Mirror on or off", "Tap to sync with your speakers' delay"],
+    stills: [
+      { src: f("app-vr-practice-ac27acc7.jpg"), alt: "3D mode set to practise phrases 10 to 12 on loop at 50% speed", caption: "Phrases 10–12, looped, 50%" },
+      { src: f("app-vr-nomirror-aea5d5ed.jpg"), alt: "3D mode with mirroring turned off", caption: "Mirror off" },
+      { src: f("app-vr-taptest-6bfa4644.jpg"), alt: "The tap-to-the-beat dialog lining up the page with what you hear", caption: "Tap to sync" },
+    ],
+  },
+  {
+    n: "4.4", t: "Get scored by your camera",
+    d: "Turn the webcam on and calibrate: your tracked body appears as a see-through ghost over the coach, and every move is rated as you dance.",
+    points: ["Calibrate to your size", "Your ghost over the coach", "PERFECT, SUPER, GOOD or a miss, plus stars"],
+    clip: { src: f("c2-vr3d-ghost-0c84b780.mp4"), poster: f("c2-vr3d-ghost-poster-f42d0752.jpg"), label: "Camera on: my tracked ghost over the coach, scored live with stars and ratings", cap: "My ghost over the coach, scored live." },
+    stills: [
+      { src: f("app-vr-camera-2-b05f30f4.jpg"), alt: "3D mode with the webcam on: my tracked body as a see-through ghost over the coach", caption: "Camera on: your ghost" },
+      { src: f("app-vr-scored-d65d250e.jpg"), alt: "3D mode with the camera on: a GOOD rating and the star score", caption: "Scored live" },
+    ],
+  },
+  {
+    n: "4.5", t: "Check it against the 2D",
+    d: "Every robot move is tested against the 2D preview. Side by side, both play the same frame, so any drift shows up right away.",
+    points: ["3D and 2D at the same moment"],
+    clip: { src: f("c2-vr3d-compare-a382f43e.mp4"), poster: f("c2-vr3d-compare-poster-53da9a3f.jpg"), label: "The 3D kitchen beside the 2D Encendido preview, playing the same moment", cap: "3D beside 2D, frame by frame." },
+    stills: [],
+  },
+  {
+    n: "4.6", t: "Step inside, on a Quest",
+    d: "On a Meta Quest the same page opens in AR, with the coach and robots in your real room, or in VR, inside the whole kitchen.",
+    points: ["AR: the robots in your room", "VR: the whole kitchen, for a cleared space"],
+    stills: [],
+  },
 ];
 
 const MODES = [
@@ -395,35 +435,38 @@ export const WEEK_2 = (
           Two directions at once: rehearsing the dance in 3D and in a headset, and a person in another room embodying
           Reachy live. The second is the riskiest idea of the week.
         </Head>
-        <h3 className="bs-h3 bs-h3--first">Reachoreo&apos;s 3D / VR mode</h3>
+        <h3 className="bs-h3 bs-h3--first">Reachoreo&apos;s 3D / VR mode, step by step</h3>
         <p className="bs-p">
-          The web app has a 3D rehearsal room built with WebXR. A coach dances your part in a kitchen, both Reachy Minis
-          move on the counter with the same commands the real robots get, and on a Quest the page opens in VR or AR.
-          These clips are the app itself, running in the browser.
+          The web app has a 3D rehearsal room built with WebXR. Here it is in the order you&apos;d use it, from watching
+          the dance to dancing it in a headset. Everything below is the app itself, running in the browser. Tap a
+          picture to see it full size.
         </p>
-        <Reveal>
-          <Clip src={`${M}/c2-vr3d-play-98ad6596.mp4`} poster={`${M}/c2-vr3d-play-poster-d658127a.jpg`} label="Reachoreo's 3D mode playing the end of Encendido: the coach and both Reachy Minis dancing in the kitchen"
-            caption={<><b>Full power.</b> The last phrases of Encendido in the 3D kitchen, with the moves lane underneath.</>} />
-        </Reveal>
-        <div className="bs-trio bs-gap">
-          <Reveal><Clip src={`${M}/c2-vr3d-orbit-b49a0c58.mp4`} poster={`${M}/c2-vr3d-orbit-poster-8f971ef0.jpg`} label="Orbiting the 3D kitchen while the dance plays"
-            caption={<><b>Walk around it.</b> Drag to orbit while it plays.</>} /></Reveal>
-          <Reveal delay={100}><Clip src={`${M}/c2-vr3d-ghost-0c84b780.mp4`} poster={`${M}/c2-vr3d-ghost-poster-f42d0752.jpg`} label="Camera on: my tracked ghost over the coach, scored live with stars and ratings"
-            caption={<><b>Camera on.</b> My ghost over the coach, scored live: stars, points, GOOD.</>} /></Reveal>
-          <Reveal delay={200}><Clip src={`${M}/c2-vr3d-compare-a382f43e.mp4`} poster={`${M}/c2-vr3d-compare-poster-53da9a3f.jpg`} label="The 3D kitchen beside the 2D Encendido preview, playing the same moment"
-            caption={<><b>3D beside 2D.</b> Checked against the reference preview, frame by frame.</>} /></Reveal>
-        </div>
-        <ul className="bs-feat">
-          {VR_FEATURES.map((x, i) => (
-            <Reveal as="li" key={x.t} delay={i * 60}><b>{x.t}</b><span>{x.d}</span></Reveal>
+        <ol className="bs-stages">
+          {VR_STAGES.map((st) => (
+            <li key={st.n} className="bs-stage">
+              <Reveal className="bs-stage__text">
+                <span className="bs-stage__n">{st.n}</span>
+                <h4>{st.t}</h4>
+                <p>{st.d}</p>
+                <ul>{st.points.map((x) => <li key={x}>{x}</li>)}</ul>
+              </Reveal>
+              <Reveal className="bs-stage__media" delay={100}>
+                {st.clip && <Clip src={st.clip.src} poster={st.clip.poster} label={st.clip.label} caption={st.clip.cap} />}
+                {st.stills.length > 0 && (
+                  <div className={`bs-stage__stills is-${st.stills.length}`}><PhotoGrid photos={st.stills} landscape /></div>
+                )}
+                {!st.clip && st.stills.length === 0 && (
+                  <a className="bs-stage__cta" href="#tour-rehearse">See the AR and VR buttons in the app tour ↑</a>
+                )}
+              </Reveal>
+            </li>
           ))}
-        </ul>
-        <div className="bs-gap"><PhotoGrid photos={VR_PHOTOS} landscape /></div>
+        </ol>
         <p className="bs-cta">
           <a className="bs-btn bs-btn--solid" href="#tour-rehearse">Explore every control in the app tour ↑</a>
         </p>
 
-        <h3 className="bs-h3">In a headset: a Unity prototype and live teleoperation</h3>
+        <h3 className="bs-h3">Beyond the browser: a Unity prototype and live teleoperation</h3>
         <div className="bs-vr">
           <Reveal className="bs-vr__main">
             <Clip src={`${M}/c2-vr-freestyle-e816ac1c.mp4`} poster={`${M}/c2-vr-freestyle-poster-671361a2.jpg`} sound label="A Unity VR prototype: freestyle with two virtual Reachys"
