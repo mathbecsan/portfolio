@@ -1,9 +1,10 @@
 import { Figure, FullVideo, Section } from "@/components/CaseStudy";
-import { ClipTabs, Count, Gallery, type Shot, type TabItem } from "./Interactive";
+import { Count, Gallery, type Shot } from "./Interactive";
 import { Loop, Playlist, Scrolly, type PItem, type SStep } from "./Players";
 import { PlayPanel, type Level, type Mode } from "./Play";
 import { PlacesPanel, type HeadsetClip, type Place } from "./Places";
-import { BLU, Card, FigLoop, H, Q, RED, SKY, Voice, YEL, clip, css, m } from "./lib";
+import { CrewPanel, type Card3, type Companion } from "./Crew";
+import { BLU, Card, H, Q, RED, SKY, Voice, YEL, clip, css, m } from "./lib";
 
 /* 2. The Work — what Reachoreo is in its final form, how a visit unfolds, what the technology does, the
  * documentation, and the argument. The page's representative section: tabs, a scroll-synced story, a playlist. */
@@ -50,17 +51,27 @@ const HEADSET: HeadsetClip[] = [
   { title: "VR menus and settings", note: "Big buttons and a pointer. In settings you choose your place, the robots, standing or seated, the coach view, a count-in and audio.", color: RED, clip: clip("g01-menu"), alt: "Navigating the main menu and settings with a pointer ray" },
 ];
 
-const CREW: TabItem[] = [
-  { id: "all", tab: "The whole crew", color: RED, title: "Four companions join the Reachys", clip: clip("g18-crew"), alt: "Headset view in the SRC studio: Mirokai, Stretch 3, Sprout and gitamini dance with the coach and the Reachys",
-    body: <p>Mirokai, Stretch 3, Sprout and gitamini can join the dance. Each moves only within its real joints and speeds. A hidden coach plays slightly ahead so the companions land on the beat with the Reachys.</p> },
-  { id: "mirokai", tab: "Mirokai", color: "#7C3AED", title: "Mirokai", clip: clip("g19-mirokai"), alt: "Mirokai, a round-bodied robot on a ball base, dancing to swing next to the player",
+const CREW: Companion[] = [
+  { id: "all", name: "All five", title: "Five companions join the dance", play: "Play crew preview", sound: true, clip: clip("g18-crew-full"),
+    alt: "Headset view in the SRC studio: the two Reachy Minis, Mirokai, Stretch 3, Sprout and gitamini dance hip-hop with the coach, with sound",
+    body: <p>The pair of Reachy Minis, Mirokai, Stretch 3, Sprout and gitamini. Each robot moves within its real joint and speed limits. A hidden coach runs slightly ahead so the companions land on the beat with the Reachys.</p> },
+  { id: "reachys", name: "Reachy Minis", title: "The pair of Reachy Minis", play: "Play the Reachys", clip: clip("g13-follow"),
+    alt: "Both virtual Reachy Minis turn and tilt as the player moves their head and hands",
+    body: <p>Pollen Robotics’ small robot, one on a plinth on each side of the coach. They dance on every beat, react with expressions, and in Follow me they copy your head and hands.</p> },
+  { id: "mirokai", name: "Mirokai", title: "Mirokai", play: "Play Mirokai", clip: clip("g19-mirokai"), alt: "Mirokai, a round-bodied robot on a ball base, dancing to swing next to the player",
     body: <p>Enchanted Tools’ robot that rolls on a ball, built from simple shapes and matched to photos.</p> },
-  { id: "stretch", tab: "Stretch 3", color: YEL, title: "Stretch 3", clip: clip("g20-stretch"), alt: "Stretch 3, a tall mobile robot with a telescoping arm, dancing to disco at Hoover Tower",
+  { id: "stretch", name: "Stretch 3", title: "Stretch 3", play: "Play Stretch 3", clip: clip("g20-stretch"), alt: "Stretch 3, a tall mobile robot with a telescoping arm, dancing to disco at Hoover Tower",
     body: <p>From Hello Robot’s official URDF, with speeds from its stretch_body parameters. Its lift rises over a whole phrase instead of bouncing on every beat, because its real motors can’t do more.</p> },
-  { id: "sprout", tab: "Sprout", color: "#16A34A", title: "Sprout", clip: clip("g21-sprout"), alt: "Sprout, a friendly humanoid robot, dancing to samba at Memorial Church",
+  { id: "sprout", name: "Sprout", title: "Sprout", play: "Play Sprout", clip: clip("g21-sprout"), alt: "Sprout, a friendly humanoid robot, dancing to samba at Memorial Church",
     body: <p>Fauna Robotics’ robot, made with TRELLIS, an image-to-3D tool, from Fauna’s published front and side views, then cut into 15 jointed links.</p> },
-  { id: "gitamini", tab: "gitamini", color: BLU, title: "gitamini", clip: clip("g22-gitamini"), alt: "gitamini, a small two-wheeled cargo robot, rocking to merengue at the McMurtry Building",
+  { id: "gitamini", name: "gitamini", title: "gitamini", play: "Play gitamini", clip: clip("g22-gitamini"), alt: "gitamini, a small two-wheeled cargo robot, rocking to merengue at the McMurtry Building",
     body: <p>From my own photo scan with the KIRI Engine app. It rocks and spins on its two wheels.</p> },
+];
+
+const MOODS: Card3[] = [
+  { title: "Moods", cap: "85 expressions and sounds from Pollen Robotics’ emotions library, never sad or grumpy at the player.", clip: clip("g14-moods"), alt: "Reachy cycling through happy, surprised and dancing expressions" },
+  { title: "Pause and resume", cap: "Pause, adjust volume, and resume with a 3–2–1 count.", clip: clip("g15-pause"), alt: "The pause menu and the 3-2-1 resume countdown" },
+  { title: "Results", cap: "See your score, best combo, every rating and how in sync you were.", clip: clip("g16-results"), alt: "The results summary screen" },
 ];
 
 const sh = (k: string, caption: string, group: string): Shot => ({ src: m(k), caption, group, alt: caption });
@@ -185,23 +196,7 @@ export function Work() {
 
       <PlacesPanel places={PLACES} clips={HEADSET} />
 
-      <H>Companion robots, honest bodies</H>
-      <ClipTabs items={CREW} label="Companion robots" />
-
-      <H shape="sq">Moods, pause and results</H>
-      <div className="rc-grid">
-        <FigLoop k="g14-moods" alt="Reachy cycling through happy, surprised and dancing expressions" cap="The Reachys react with 85 expressions and sounds from Pollen Robotics’ emotions library, never sad or grumpy at the player." />
-        <FigLoop k="g15-pause" alt="The pause menu and the 3-2-1 resume countdown" cap="Pause, volume, and a 3-2-1 count before the music comes back." />
-        <FigLoop k="g16-results" alt="The results summary screen" cap="Results: points, best combo, every rating and how in sync you were." />
-      </div>
-      <div className="rc-grid" style={css({ "--cols": 2, marginTop: 16 })}>
-        <Figure caption="The whole crew with sound (hip-hop, “Vicious” by Kevin MacLeod).">
-          <FullVideo src={m("g18-crew-full")} poster={m("g18-crew-full-poster")} label="Headset view of the whole crew dancing hip-hop, with sound" />
-        </Figure>
-        <Figure caption="One level, three camera angles: headset view, the player between the Reachys, and wide.">
-          <FullVideo src={m("x-zazie-angles")} poster={m("x-zazie-angles-poster")} label="The swing level shown from three camera angles" />
-        </Figure>
-      </div>
+      <CrewPanel companions={CREW} cards={MOODS} />
 
       <Card c={SKY} n="Before the game" t="The companion web app">It plays a song, drives two real Reachy Minis on the beat, and scores a dancer through a laptop camera. This duet with real robots proved the idea worked. It also showed that the experience needed a space of its own, and that space became VR. (More in 3.2.)</Card>
 

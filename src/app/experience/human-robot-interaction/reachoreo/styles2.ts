@@ -322,4 +322,38 @@ export const RC_CSS2 = `
   }
   @media (prefers-reduced-motion: reduce) { .rc-pp__tabs button, .rc-pp__img img, .rc-hs__play { transition: none; animation: none; } .rc-pp__tabs button:hover, .rc-pp__tabs button[aria-selected="true"] { transform: none; } }
 
+  /* Companions + moods panel */
+  .rc-crew { margin-top: clamp(36px, 5vw, 64px); padding: clamp(22px, 3.4vw, 44px); background: #FBF1E4; color: var(--ink); border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--y); }
+  .rc-crew__h { display: flex; align-items: center; gap: 16px; margin: 0 0 22px; padding-bottom: 14px; border-bottom: 3px solid var(--ink); font-family: var(--font-display); font-weight: 400; font-size: clamp(32px, 4vw, 58px); line-height: 0.95; text-transform: uppercase; }
+  .rc-crew__h i { flex: none; width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--r); }
+  .rc-crew__h--sq { margin-top: clamp(30px, 4vw, 48px); border-bottom: 0; padding-bottom: 0; }
+  .rc-crew__h--sq i { border-radius: 0; background: var(--y); }
+  .rc-crew__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: clamp(18px, 2.6vw, 36px); align-items: start; padding-bottom: clamp(24px, 3vw, 36px); border-bottom: 3px solid var(--ink); }
+  .rc-crew__stage, .rc-moods__media { position: relative; background: #222; }
+  .rc-crew__stage { border: 4px solid var(--ink); }
+  .rc-crew__stage video, .rc-moods__media video { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; cursor: pointer; }
+  .rc-pv { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 12px; min-height: 44px; min-width: 44px; justify-content: center; padding: 8px 16px; border: 2px solid #fff; background: var(--b); color: #fff; cursor: pointer; font: 400 clamp(17px, 1.5vw, 22px)/1 var(--font-display); letter-spacing: 0.05em; text-transform: uppercase; transition: background .15s, transform .1s; }
+  .rc-pv i { font-style: normal; font-size: 0.85em; }
+  .rc-pv:hover { background: var(--ink); }
+  .rc-pv:active { transform: translate(2px, 2px); }
+  .rc-pv:focus-visible { outline: 3px solid var(--y); outline-offset: 3px; }
+  .rc-moods__media .rc-pv { right: 10px; bottom: 10px; padding: 0; width: 46px; height: 46px; }
+  .rc-crew__copy h4 { margin: 0 0 12px; font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 3.2vw, 48px); line-height: 0.95; }
+  .rc-crew__body p { margin: 0; font: 400 clamp(15px, 1.3vw, 18px)/1.5 var(--font-body); }
+  .rc-crew__names { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+  .rc-crew__names li { border-bottom: 2px solid var(--ink); }
+  .rc-crew__names li:nth-child(odd) button { border-right: 2px solid var(--ink); }
+  .rc-crew__names button { display: block; width: 100%; min-height: 64px; padding: 12px 14px; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; font-family: var(--font-display); font-size: clamp(24px, 2.6vw, 40px); line-height: 1; text-transform: uppercase; transition: background .15s, color .15s; }
+  .rc-crew__names li:nth-child(even) button { padding-left: 24px; }
+  .rc-crew__names button:hover { background: rgba(17,17,17,0.06); }
+  .rc-crew__names button[aria-pressed="true"] { background: var(--ink); color: var(--y); }
+  .rc-crew__names button:focus-visible { outline: 3px solid var(--b); outline-offset: -3px; }
+  .rc-moods { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); padding-bottom: clamp(20px, 2.6vw, 30px); border-bottom: 3px solid var(--ink); }
+  .rc-moods__box { border: 2px solid var(--ink); background: #fff; }
+  .rc-crew + .rc-card { margin-top: clamp(32px, 4vw, 52px) !important; }
+  .rc-moods__box h4 { margin: 0; padding: 10px 14px; border-bottom: 2px solid var(--ink); font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 2.4vw, 36px); line-height: 1; }
+  .rc-moods p { margin: 12px 0 0; font: 400 15px/1.45 var(--font-body); }
+  @media (max-width: 900px) { .rc-crew__grid { grid-template-columns: minmax(0, 1fr); } .rc-moods { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .rc-pv, .rc-crew__names button { transition: none; } }
+
 `;
