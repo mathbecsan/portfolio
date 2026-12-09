@@ -49,8 +49,8 @@ function Card({ v }: { v: VoiceItem }) {
   );
 }
 
-export function VoicesPanel({ gallery, reflection, playtests, notes, surprise }: {
-  gallery: VoiceItem[]; reflection: ReactNode; playtests: VoiceItem[]; notes: ReactNode; surprise: ReactNode;
+export function VoicesPanel({ gallery, reflection, playtests, notes, surprise, funFact }: {
+  gallery: VoiceItem[]; reflection: ReactNode; playtests: VoiceItem[]; notes: ReactNode; surprise: ReactNode; funFact?: ReactNode;
 }) {
   return (
     <div className="rc-vx">
@@ -70,6 +70,7 @@ export function VoicesPanel({ gallery, reflection, playtests, notes, surprise }:
         <p className="rc-vx__bar"><b>Other playtest notes</b><span>{notes}</span></p>
       </div>
       <p className="rc-vx__bar rc-vx__bar--b"><b>What surprised me most</b><span>{surprise}</span></p>
+      {funFact && <p className="rc-vx__bar rc-vx__bar--fun"><b>Fun fact</b><span>{funFact}</span></p>}
     </div>
   );
 }

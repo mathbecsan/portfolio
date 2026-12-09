@@ -208,17 +208,18 @@ export function Work() {
 
       <VoicesPanel
         gallery={[
-          { who: "Michelle Baldonado", say: "Noticed her friends dancing along outside the headset.", c: YEL, icon: "capsule" },
+          { who: "Michelle Baldonado", role: "Research Engineer, Stanford Robotics Center", say: "Noticed her friends dancing along outside the headset.", c: YEL, icon: "capsule" },
           { who: "Jussi Ängeslevä", role: "Designer, artist, educator · Visiting scholar at the SRC", say: "Asked why Reachy was the dance partner when it has so little range of motion.", c: RED, icon: "triangle" },
         ]}
         reflection="Reachy’s limits shape the choreography: head tilts, body turns and antenna timing."
         playtests={[
-          { who: "Zen Yaskawa", say: "Found it fun and demanding, but some moves felt hard to copy.", c: BLU, icon: "block" },
-          { who: "Max", say: "Asked for simpler menus and session controls.", c: YEL, icon: "target" },
-          { who: "Dr. Catie Cuan", say: "Enjoyed trying the game.", c: RED, icon: "cart" },
+          { who: "Zen Yaskawa", role: "SRC Lab Manager, Stanford Robotics Center", say: "Found it fun and demanding, but some moves felt hard to copy.", c: BLU, icon: "block" },
+          { who: "Max", role: "Domestic Suites Lab Manager", say: "Asked for simpler menus and session controls.", c: YEL, icon: "target" },
+          { who: "Dr. Catie Cuan", role: "CS334 main instructor", say: "Enjoyed trying the game.", c: RED, icon: "cart" },
         ]}
         notes="One player called it a workout. A teen loved watching her dad dance to Latin rhythms. Some children were reluctant to dance."
         surprise="Older adults and grandparents were the most eager to play. They tried their best to follow every move."
+        funFact="Dr. Cuan’s mother usually came back three times to play, and asked me in Spanish to set up more Latin music and dance moves in the game. I told her I felt a lot of pressure to make it enjoyable for her, since she is my professor’s mother."
       />
 
       <div id="playtests" className="rc-anchor" />

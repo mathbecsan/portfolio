@@ -384,6 +384,7 @@ export const RC_CSS2 = `
   .rc-vx__bar--b { margin-top: 18px; padding: clamp(18px, 2.4vw, 28px) clamp(18px, 2.6vw, 34px); border: 2px solid var(--ink); background: var(--b); color: #fff; }
   .rc-vx__bar--b b { border-color: rgba(255,255,255,0.7); font-size: clamp(24px, 2.6vw, 40px); }
   .rc-vx__bar--b span { font-weight: 700; font-size: clamp(16px, 1.6vw, 24px); line-height: 1.3; }
+  .rc-vx__bar--fun { margin-top: 12px; border: 2px solid var(--ink); border-left: 10px solid var(--r); }
   @media (max-width: 960px) { .rc-vx__row--3 { grid-template-columns: minmax(0, 1fr); } .rc-vx__row--3 .rc-vx__card + .rc-vx__card { box-shadow: inset 0 2px 0 var(--ink); } }
   @media (max-width: 760px) {
     .rc-vx__row--2 { grid-template-columns: minmax(0, 1fr); } .rc-vx__row--2 .rc-vx__card + .rc-vx__card { box-shadow: inset 0 2px 0 var(--ink); }
