@@ -214,7 +214,7 @@ const REFLECTION: QAItem[] = [
   ] },
 ];
 
-function Clip({ src, poster, label, caption, sound = false, tall = false }: { src: string; poster: string; label: string; caption: React.ReactNode; sound?: boolean; tall?: boolean }) {
+export function Clip({ src, poster, label, caption, sound = false, tall = false }: { src: string; poster: string; label: string; caption: React.ReactNode; sound?: boolean; tall?: boolean }) {
   return (
     <figure className={`bs-clip ${tall ? "is-tall" : ""}`}>
       <div className="bs-clip__media">

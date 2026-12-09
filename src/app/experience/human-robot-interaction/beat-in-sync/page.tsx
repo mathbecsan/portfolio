@@ -6,12 +6,12 @@ import WeekTabs, { type Week } from "./WeekTabs";
 import { PulseHero, PulseRule, Reveal } from "./Motion";
 import { WEEK_1, SECTIONS_1 } from "./week1";
 import { WEEK_2, SECTIONS_2 } from "./week2";
+import { WEEK_3, SECTIONS_3 } from "./week3";
 import { BS_CSS } from "./styles";
 
 /* Beat in Sync (Prototype) — CS334 final project with Victoria Virgen, one tab per weekly check-in.
- * Check-in content lives in week1.tsx and week2.tsx; styles in styles.ts; motion (the pulse motif, scroll reveals,
- * the assembly meter, the step rail) in Motion.tsx. To post check-in 3: write week3.tsx like week2.tsx and pass
- * it as that week's `content` below. Web media lives in /public/case-studies/beat-in-sync. */
+ * Check-in content lives in week1.tsx, week2.tsx and week3.tsx; styles in styles.ts; motion (the pulse motif, scroll reveals,
+ * the assembly meter, the step rail) in Motion.tsx. Web media lives in /public/case-studies/beat-in-sync. */
 
 export const metadata: Metadata = {
   title: "Beat in Sync (Prototype) — Mathias Becerra",
@@ -26,17 +26,12 @@ const WEEKS: Week[] = [
     teaser: "Building the Reachys, their first reactions, other robots and a safe heart circuit.",
   },
   {
-    id: "week-2", label: "Check-in 2", title: "Reachoreo", content: WEEK_2, links: SECTIONS_2, isNew: true,
+    id: "week-2", label: "Check-in 2", title: "Reachoreo", content: WEEK_2, links: SECTIONS_2,
     teaser: "Two pulses, a room sketch, and a web app where Reachy dances with you, then VR.",
   },
   {
-    id: "week-3", label: "Check-in 3", title: "The performance",
-    teaser: "Conversation with Reachy, then a room that moves with your heartbeat.",
-    planned: [
-      "Part one: participants sit with Reachy and talk, play music or dance with it.",
-      "Part two: their heartbeat from that conversation fills the room with light on walls and fabric.",
-      "What we learned from the people who took part.",
-    ],
+    id: "week-3", label: "Check-in 3", title: "Emotional Reachy", content: WEEK_3, links: SECTIONS_3, isNew: true,
+    teaser: "Designing the room, recruiting people and languages, and our first user tests with Reachy.",
   },
 ];
 
@@ -118,8 +113,9 @@ export default function BeatInSyncCaseStudy() {
           <PulseRule beats={1} color="var(--pulse)" />
           <div className="cs-credits">
             <div><h3>Project</h3><p>Beat in Sync, CS334 Robots and Arts, Stanford, Fall 2026</p></div>
-            <div><h3>With</h3><p>Victoria Virgen (electronics)<br />Yalcin Tur (mentor)<br />Ben and our mid-point guests</p></div>
+            <div><h3>With</h3><p>Victoria Virgen (electronics, room design)<br />Yalcin Tur (mentor)<br />Ben and our mid-point guests<br />Santiago and Dylan, our first testers</p></div>
             <div><h3>Code and inspiration</h3><p><a href="https://github.com/mathbecsan/Reachoreo" target="_blank" rel="noreferrer">Reachoreo on GitHub ↗</a><br />
+              <a href="https://github.com/mathbecsan/Emotional-Reachy" target="_blank" rel="noreferrer">Emotional Reachy on GitHub ↗</a><br />
               VR teleop: <a href="https://github.com/HRI-EU/reachy-vr-quest" target="_blank" rel="noreferrer">Honda Research Institute, Chao Wang ↗</a></p></div>
           </div>
           <div className="cs-next">
