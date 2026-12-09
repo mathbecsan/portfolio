@@ -44,7 +44,7 @@ const PROJECTS: Record<string, ProjectCard[]> = {
       meta: "Case study · 2026 · Motion capture, film, Blender",
       href: "/experience/human-robot-interaction/connection",
       image: "/case-studies/connection/thumb-poster-ff467b0c.jpg",
-      video: "/case-studies/connection/thumb-96eb3667.mp4",
+      video: "/case-studies/connection/thumb-ef99e32c.mp4",
     },
     {
       title: "Gitandem",
@@ -52,7 +52,7 @@ const PROJECTS: Record<string, ProjectCard[]> = {
       meta: "Case study · Oct 2026 · Robot following, film, game design",
       href: "/experience/human-robot-interaction/gita",
       image: "/case-studies/gita/thumb-poster-717d5834.jpg",
-      video: "/case-studies/gita/thumb-27362657.mp4",
+      video: "/case-studies/gita/thumb-6f169e11.mp4",
     },
   ],
 };
