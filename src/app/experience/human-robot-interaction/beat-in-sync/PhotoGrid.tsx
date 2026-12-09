@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 
 export type Photo = { src: string; alt: string; caption: string; wide?: boolean };
 
-export default function PhotoGrid({ photos }: { photos: Photo[] }) {
+export default function PhotoGrid({ photos, landscape = false }: { photos: Photo[]; landscape?: boolean }) {
   const [i, setI] = useState<number | null>(null);
   const dlg = useRef<HTMLDialogElement>(null);
 
@@ -21,7 +21,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
 
   return (
     <>
-      <ul className="bs-photos">
+      <ul className={`bs-photos ${landscape ? "bs-photos--land" : ""}`}>
         {photos.map((p, n) => (
           <li key={p.src} className={p.wide ? "is-wide" : ""}>
             <button type="button" onClick={() => setI(n)} aria-label={`Open photo ${n + 1}: ${p.caption}`}>
