@@ -43,7 +43,7 @@ export function Appendix() {
 
       <Q n="9.1" q="Final presentation slides" />
       <Deck slides={SLIDES} />
-      <p className="rc-note">Slides showing third-party game footage, licensed song titles or people who haven’t agreed to appear online are left out of this web version.</p>
+      <p className="rc-note">Slides showing third-party game footage or people who haven’t agreed to appear online are left out of this web version.</p>
 
       <Q n="9.2" q="Code repositories" />
       <ul className="rc-links">

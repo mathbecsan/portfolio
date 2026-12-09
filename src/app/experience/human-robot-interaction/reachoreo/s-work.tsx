@@ -1,32 +1,36 @@
 import { Figure, FullVideo, Section } from "@/components/CaseStudy";
 import { ClipTabs, Count, Gallery, type Shot, type TabItem } from "./Interactive";
 import { Loop, Playlist, Scrolly, type PItem, type SStep } from "./Players";
+import { PlayPanel, type Level, type Mode } from "./Play";
 import { BLU, Card, FigLoop, H, Q, RED, SKY, Voice, YEL, clip, css, m } from "./lib";
 
 /* 2. The Work — what Reachoreo is in its final form, how a visit unfolds, what the technology does, the
  * documentation, and the argument. The page's representative section: tabs, a scroll-synced story, a playlist. */
 
-const MODES: TabItem[] = [
-  { id: "coach", tab: "Dance with the coach", color: RED, tag: "Mode 1 · scored", title: "Follow the coach, beat by beat",
+const MODES: Mode[] = [
+  { id: "coach", name: "Dance with the coach", line: "Follow the coach’s choreography.", color: RED, tag: "Mode 1 · scored", title: "Follow the coach, beat by beat",
     clip: clip("g03-merengue"), alt: "Merengue level: the coach dances in front of the player's blue avatar while ratings pop up on each beat",
     body: <><p>Eight levels in eight styles: merengue, samba with capoeira steps, salsa, hip-hop, disco, swing, electronic ballet and pop-rock. Every beat compares your arms with the coach’s and rates you <b>Excellent, Great, Nice, OK or Miss</b>.</p><p>Good streaks build combos and <b>“Fever”</b>, and a results screen comes at the end.</p></> },
-  { id: "freestyle", tab: "Freestyle with Reachy", color: BLU, tag: "Mode 2 · scored", title: "Improvise, and dance with the robot",
+  { id: "freestyle", name: "Freestyle with Reachy", line: "Improvise with a Reachy Mini.", color: BLU, tag: "Mode 2 · scored", title: "Improvise, and dance with the robot",
     clip: clip("g11-freestyle"), alt: "Freestyle: the player improvises on the original track Encendido while two Reachys dance alongside",
     body: <><p>You improvise, and the game scores how much you move, how varied and how big your movements are, how well you keep the beat, and how much you dance <i>with</i> Reachy.</p><p>The Reachy score rewards players for dancing with the robot, not just near it.</p></> },
-  { id: "follow", tab: "Follow me", color: "#7C3AED", tag: "Mode 3 · teleoperation", title: "You become the choreographer",
+  { id: "follow", name: "Follow me", line: "Reachy mirrors your movements in real time.", color: YEL, tag: "Mode 3 · teleoperation", title: "You become the choreographer",
     clip: clip("g13-follow"), alt: "Follow me: both virtual Reachys turn and tilt as the player moves their head and hands",
     body: <><p>The Reachys copy your head, body and hands in real time. Your shoulder line turns Reachy’s body, your head moves its head, your hand tilt moves its antennas, and crouching lowers its head.</p><p>At the gallery the same movement streamed to a physical Reachy Mini in the room.</p></> },
-  { id: "free", tab: "Free dance", color: YEL, tag: "Mode 4 · no score", title: "Just music and robots",
+  { id: "free", name: "Free dance", line: "Dance to your own moves.", color: RED, tag: "Mode 4 · no score", title: "Just music and robots",
     clip: clip("g12-free"), alt: "Free dance: the player dances without a score while the Reachys move to the music",
     body: <p>No ratings and no results screen: a mode for warming up, for looking around, or for anyone who just wants to move.</p> },
 ];
 
-const LEVELS = [
-  { s: "Merengue", t: "Notanico Merengue", k: "g03-merengue", c: RED },
-  { s: "Samba + capoeira", t: "Lagoa", k: "g04-lagoa", c: "#16A34A" },
-  { s: "Hip-hop", t: "Vicious", k: "g06-vicious", c: "#0F766E" },
-  { s: "Disco", t: "Disco con Tutti", k: "g07-disco", c: "#7C3AED" },
-  { s: "Swing", t: "Zazie", k: "g08-zazie", c: BLU },
+const LEVELS: Level[] = [
+  { style: "Merengue", song: "Notanico Merengue", by: "Kevin MacLeod", color: RED, clip: clip("g03-merengue"), thumb: m("g03-merengue-thumb") },
+  { style: "Samba + capoeira", song: "Lagoa", by: "Kevin MacLeod", color: "#16A34A", clip: clip("g04-lagoa"), thumb: m("g04-lagoa-thumb") },
+  { style: "Salsa", song: "La Vida Es Un Carnaval", by: "Celia Cruz", color: "#D97706", clip: clip("g05-salsa"), thumb: m("g05-salsa-thumb"), licensed: true },
+  { style: "Hip-hop", song: "Vicious", by: "Kevin MacLeod", color: "#0F766E", clip: clip("g06-vicious"), thumb: m("g06-vicious-thumb") },
+  { style: "Disco", song: "Disco con Tutti", by: "Kevin MacLeod", color: "#7C3AED", clip: clip("g07-disco"), thumb: m("g07-disco-thumb") },
+  { style: "Swing", song: "Zazie", by: "Kevin MacLeod", color: BLU, clip: clip("g08-zazie"), thumb: m("g08-zazie-thumb") },
+  { style: "Electronic ballet", song: "Will Power", by: "ATLUS", color: "#4F46E5", clip: clip("g09-ballet"), thumb: m("g09-ballet-thumb"), licensed: true },
+  { style: "Pop-rock", song: "One Way or Another", by: "Blondie", color: "#DB2777", clip: clip("g10-poprock"), thumb: m("g10-poprock-thumb"), licensed: true },
 ];
 
 const PLACES: TabItem[] = [
@@ -171,18 +175,7 @@ export function Work() {
         </Figure>
       </div>
 
-      <H>Four ways to play</H>
-      <ClipTabs items={MODES} label="Ways to play" hint="Pick a mode to see it played" />
-
-      <H shape="sq">Eight levels, eight styles</H>
-      <p className="cs-p">The levels open with the Latin dances of my family in Peru. The five below use free music by Kevin MacLeod; the salsa, electronic ballet and pop-rock levels use licensed songs, so they’re played in person but not shown here.</p>
-      <div className="rc-grid" style={css({ "--cols": 5 })}>
-        {LEVELS.map((l) => (
-          <Figure key={l.k} caption={<><b style={{ color: l.c }}>{l.s}</b> · {l.t}</>}>
-            <Loop src={m(l.k)} poster={m(`${l.k}-poster`)} label={`${l.s} level: the player dances with the coach and two Reachys`} />
-          </Figure>
-        ))}
-      </div>
+      <PlayPanel modes={MODES} levels={LEVELS} levelsIntro={<p>The levels open with the Latin dances of my family in Peru. Five use free music by Kevin MacLeod. The salsa, electronic ballet and pop-rock levels use licensed songs, so their clips here play without sound.</p>} />
 
       <H shape="tri">Four places at Stanford</H>
       <ClipTabs items={PLACES} label="Places" />

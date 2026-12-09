@@ -19,8 +19,8 @@ import { Appendix } from "./s-appendix";
 /* Reachoreo — final project for CS334 Robots and Arts (Stanford, Fall 2026). A VR dance game for Meta Quest 3 and
  * the installation built around it. The page follows the nine sections of the course's final-report spec, in
  * order, with each spec question as a subtitle (1.1, 1.2 …). Sections 2–4 carry most of the media.
- * Media: /public/case-studies/reachoreo (names in media.ts). Levels that use licensed songs, third-party images
- * and footage of visitors who weren't asked to be filmed are left out on purpose. Process media from the
+ * Media: /public/case-studies/reachoreo (names in media.ts). The three licensed-song levels appear as silent clips;
+ * footage of visitors who weren't asked to be filmed is left out on purpose. Process media from the
  * Beat in Sync and Connection pages is reused from their folders. */
 
 export const metadata: Metadata = {
