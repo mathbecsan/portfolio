@@ -467,6 +467,22 @@ export const BS_CSS = `
   .bs-talks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 28px); }
   .bs-talks > .is-wide { grid-column: 1 / -1; }
   @media (max-width: 760px) { .bs-talks { grid-template-columns: 1fr; } }
+  .bs-stages { list-style: none; padding: 0; margin: clamp(24px, 3vw, 36px) 0 0; display: grid; gap: 0; counter-reset: none; }
+  .bs-stage { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); gap: clamp(18px, 3vw, 40px); padding: clamp(24px, 3vw, 36px) 0; border-top: 1px solid var(--line-d); }
+  .bs-stage:first-child { border-top: 0; padding-top: 0; }
+  @media (max-width: 860px) { .bs-stage { grid-template-columns: 1fr; } }
+  .bs-stage__n { display: inline-grid; place-items: center; min-width: 46px; height: 30px; padding: 0 10px; border-radius: 999px; border: 1.5px solid var(--mint); color: var(--mint); font: 700 13px var(--font-geist-mono), monospace; }
+  .bs-stage__text h4 { margin: 12px 0 8px; font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 2.6vw, 34px); line-height: 1; text-transform: uppercase; }
+  .bs-stage__text p { margin: 0 0 10px; font: 15.5px/1.6 var(--font-body); color: rgba(240,237,230,0.8); }
+  .bs-stage__text ul { margin: 0; padding-left: 18px; list-style: disc; font: 14px/1.6 var(--font-body); color: rgba(240,237,230,0.72); }
+  .bs-stage__media { display: grid; gap: 14px; align-content: start; }
+  .bs-stage__stills .bs-photos--land { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bs-stage__stills.is-2 .bs-photos--land { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bs-stage__stills.is-5 .bs-photos--land { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  @media (max-width: 760px) { .bs-stage__stills .bs-photos--land, .bs-stage__stills.is-5 .bs-photos--land { grid-template-columns: 1fr 1fr; } }
+  .bs-stage__stills .bs-photos--land span { font-size: 12px; }
+  .bs-stage__cta { display: inline-block; padding: 14px 18px; border-radius: 14px; border: 1.5px dashed var(--mint); color: var(--mint); font: 700 14px var(--font-body); }
+  .bs-stage__cta:hover { background: rgba(94,234,212,0.08); }
   .bs-chips--dark li { border-color: var(--pulse); color: var(--pulse); }
   .bs-recruit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: start; }
   @media (max-width: 860px) { .bs-recruit { grid-template-columns: 1fr; } }
