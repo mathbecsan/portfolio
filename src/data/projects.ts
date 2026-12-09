@@ -101,11 +101,11 @@ export const PROJECTS: Project[] = [
     href: "/experience/human-robot-interaction/reachoreo",
     categories: ["human-robot-interaction", "immersive-technologies", "game-development"],
     meta: "2026 · VR dance game · Reachy Mini · Meta Quest 3",
-    summary: "A VR dance game for Meta Quest 3: follow a dance coach with Reachy Mini robots dancing beside you, in real places at Stanford.",
-    blurb: "A VR dance game for Meta Quest 3. You follow a dance coach while Reachy Mini robots dance beside you, in virtual and real life, in places around Stanford. Full case study coming soon.",
+    summary: "A VR dance game for Meta Quest 3: dance with Reachy Mini robots in real places at Stanford, and lead a real one with your body. Arms-only scoring makes seated play the full game.",
+    blurb: "A VR dance game and an installation: follow a coach through eight dance styles with Reachy Minis and four companion robots beside you, or lead a real Reachy with your own body. Built for people with mobility disabilities and older adults, and played standing or seated.",
     accent: "#38BDF8",
-    // placeholder until the case study's own media is ready: a still from the game
-    image: "/case-studies/reachoreo/thumb-placeholder-7ee13e6b.jpg",
+    image: "/case-studies/reachoreo/g18-crew-poster-9e77bee3.jpg",
+    video: "/case-studies/reachoreo/g18-crew-2de8b80e.mp4",
   },
   {
     slug: "aruco-markers",
