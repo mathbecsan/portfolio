@@ -9,7 +9,7 @@ import { otherFields, projectsIn } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Human-Robot Interaction — Mathias Becerra",
-  description: "Case studies in human-robot interaction by Mathias Becerra: Connection, Reachy × Polyglot Science and Gitandem.",
+  description: "Case studies in human-robot interaction by Mathias Becerra: Connection, Reachy × Polyglot Science, Gitandem and Beat in Sync.",
 };
 
 /* One row per case study: a 16:9 looping tile and a short paragraph, alternating sides. Every tile is the same width,
@@ -31,7 +31,7 @@ export default function HumanRobotInteractionPage() {
           <h1 className={styles.reelTitle}>Human-Robot Interaction</h1>
           <p className={styles.reelIntro}>
             From motion-capture data to a robot in the room. Start with Connection, where we turned a dance into
-            movement data, then see Reachy talk, react and teach, and Gita follow, or not.
+            movement data, then see Reachy talk, react and teach, Gita follow, or not, and a heartbeat turn a room into light in Beat in Sync.
           </p>
         </div>
       </header>
