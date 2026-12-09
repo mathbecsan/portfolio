@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
-import { LoopVideo } from "@/components/CaseStudy";
+import { Loop } from "./Players";
 
 /* Interactive pieces of the Reachoreo case study. Every control is a real button (keyboard and touch work the
  * same way), every moving thing respects prefers-reduced-motion, and nothing essential sits behind hover. */
@@ -77,7 +77,7 @@ export function ClipTabs({ items, label, hint }: { items: TabItem[]; label: stri
       </div>
       <div className="rc-tabs__panel" role="tabpanel" id={`${uid}-p`} aria-labelledby={`${uid}-t${i}`}>
         <div className="rc-tabs__media" key={it.id}>
-          {it.clip ? <LoopVideo src={it.clip.src} poster={it.clip.poster} label={it.alt} />
+          {it.clip ? <Loop src={it.clip.src} poster={it.clip.poster} label={it.alt} />
             : it.img ? <img src={it.img.src} alt={it.img.alt} loading="lazy" decoding="async" /> : null}
         </div>
         <div className="rc-tabs__copy">
@@ -115,7 +115,7 @@ export function Journey({ steps }: { steps: Step[] }) {
       </ol>
       <div className="rc-journey__stage">
         <figure className="rc-journey__media" key={s.k}>
-          {s.clip ? <LoopVideo src={s.clip.src} poster={s.clip.poster} label={s.alt ?? s.caption} />
+          {s.clip ? <Loop src={s.clip.src} poster={s.clip.poster} label={s.alt ?? s.caption} />
             : s.img ? <img src={s.img.src} alt={s.img.alt} loading="lazy" decoding="async" /> : null}
           <figcaption>{s.caption}</figcaption>
         </figure>
@@ -200,7 +200,7 @@ export function MoveLibrary({ moves }: { moves: Move[] }) {
       <ul className="rc-moves__grid">
         {shown.map((m) => (
           <li key={m.name}>
-            <LoopVideo src={m.clip.src} poster={m.clip.poster} label={`The coach dancing: ${m.name}`} />
+            <Loop src={m.clip.src} poster={m.clip.poster} label={`The coach dancing: ${m.name}`} />
             <span>{m.name}</span>
           </li>
         ))}
