@@ -181,6 +181,8 @@ export const BS_CSS = `
   .bs-clip { margin: 0; }
   .bs-clip__media { position: relative; border-radius: 16px; overflow: hidden; background: #000; border: 1px solid var(--line-d); }
   .bs-clip__media .cs-video { aspect-ratio: 16 / 9; object-fit: cover; }
+  .bs-clip.is-natural .bs-clip__media .cs-video { aspect-ratio: auto; object-fit: contain; display: block; width: 100%; }
+  .bs-clip video::cue { font: 600 16px/1.4 var(--font-body), sans-serif; background: rgba(11,10,18,0.78); color: #fff; }
   .bs-clip__tag { position: absolute; left: 10px; top: 10px; padding: 3px 9px; border-radius: 999px; background: rgba(11,10,18,0.7); color: var(--cream); font: 500 10px var(--font-geist-mono), monospace; pointer-events: none; }
   .bs-clip figcaption, .bs-shot figcaption, .bs-tile figcaption, .bs-slide figcaption { margin-top: 10px; font: 14px/1.55 var(--font-body); color: rgba(240,237,230,0.72); }
   .bs-sec--paper .bs-slide figcaption, .bs-sec--cream .bs-slide figcaption { color: rgba(31,41,55,0.7); }
@@ -462,6 +464,9 @@ export const BS_CSS = `
   .bs-shift--light > div.is-now { border-color: #BE185D; background: rgba(190,24,93,0.06); }
   .bs-shift--light > span { color: #BE185D; }
   .bs-appgrid .bs-photos--land button { aspect-ratio: 2 / 1; }
+  .bs-talks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 28px); }
+  .bs-talks > .is-wide { grid-column: 1 / -1; }
+  @media (max-width: 760px) { .bs-talks { grid-template-columns: 1fr; } }
   .bs-chips--dark li { border-color: var(--pulse); color: var(--pulse); }
   .bs-recruit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: start; }
   @media (max-width: 860px) { .bs-recruit { grid-template-columns: 1fr; } }

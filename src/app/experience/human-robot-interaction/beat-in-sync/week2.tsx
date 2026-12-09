@@ -214,14 +214,20 @@ const REFLECTION: QAItem[] = [
   ] },
 ];
 
-export function Clip({ src, poster, label, caption, sound = false, tall = false }: { src: string; poster: string; label: string; caption: React.ReactNode; sound?: boolean; tall?: boolean }) {
+/** A video clip. `sound` clips play with their audio and controls; `captions` adds English subtitles (WebVTT), shown
+ *  by default. Clips without `sound` are silent recordings (screen and browser captures) and loop. */
+export function Clip({ src, poster, label, caption, sound = false, tall = false, natural = false, captions }: {
+  src: string; poster: string; label: string; caption: React.ReactNode; sound?: boolean; tall?: boolean; natural?: boolean; captions?: string;
+}) {
   return (
-    <figure className={`bs-clip ${tall ? "is-tall" : ""}`}>
+    <figure className={`bs-clip ${tall ? "is-tall" : ""} ${natural ? "is-natural" : ""}`}>
       <div className="bs-clip__media">
         {sound
-          ? <video className="cs-video" src={src} poster={poster} controls preload="none" playsInline aria-label={label} />
+          ? <video className="cs-video" src={src} poster={poster} controls preload="none" playsInline aria-label={label}>
+              {captions && <track kind="captions" src={captions} srcLang="en" label="English" default />}
+            </video>
           : <LoopVideo src={src} poster={poster} label={label} />}
-        <span className="bs-clip__tag">{sound ? "▶ with sound" : "loop · muted"}</span>
+        <span className="bs-clip__tag">{sound ? (captions ? "▶ sound · subtitles" : "▶ with sound") : "loop · no sound recorded"}</span>
       </div>
       <figcaption>{caption}</figcaption>
     </figure>
@@ -349,7 +355,7 @@ export const WEEK_2 = (
         <div className="cs-two bs-gap">
           <Reveal><Clip src={`${M}/c2-encendido-room-8309abda.mp4`} poster={`${M}/c2-encendido-room-poster-75e09092.jpg`} label="The room camera: me dancing between two Reachy Minis in the lab"
             caption={<><b>The room camera.</b> Dancing between the two Reachys in the lab.</>} /></Reveal>
-          <Reveal delay={120}><Clip src={`${M}/c2-headcams-2c89140a.mp4`} poster={`${M}/c2-headcams-poster-3f40bf26.jpg`} label="Both Reachys' head cameras side by side, looking around the room as they dance"
+          <Reveal delay={120}><Clip sound src={`${M}/c2-headcams-d97e88d5.mp4`} poster={`${M}/c2-headcams-poster-3f40bf26.jpg`} label="Both Reachys' head cameras side by side, looking around the room as they dance"
             caption={<><b>What the robots see.</b> Both head cameras, side by side, while they dance.</>} /></Reveal>
         </div>
       </div>
@@ -369,9 +375,9 @@ export const WEEK_2 = (
           ))}
         </ol>
         <div className="cs-two bs-gap">
-          <Reveal><Clip src={`${M}/c2-biper-run-b715dab0.mp4`} poster={`${M}/c2-biper-run-poster-f86da099.jpg`} label="Split-screen recording of the Biper y sus Amigos dance with both robots"
-            caption={<><b>The full run.</b> A new choreography, generated from the song and taught to both robots. (Muted: the song is copyrighted.)</>} /></Reveal>
-          <Reveal delay={120}><Clip src={`${M}/c2-biper-room-3b776ef5.mp4`} poster={`${M}/c2-biper-room-poster-da227036.jpg`} label="Room camera: me dancing Biper y sus Amigos between the two robots"
+          <Reveal><Clip sound src={`${M}/c2-biper-run-16845fe4.mp4`} poster={`${M}/c2-biper-run-poster-f86da099.jpg`} label="Split-screen recording of the Biper y sus Amigos dance with both robots"
+            caption={<><b>The full run.</b> A new choreography, generated from the song and taught to both robots.</>} /></Reveal>
+          <Reveal delay={120}><Clip sound src={`${M}/c2-biper-room-423e4e8a.mp4`} poster={`${M}/c2-biper-room-poster-da227036.jpg`} label="Room camera: me dancing Biper y sus Amigos between the two robots"
             caption={<><b>From the room.</b> Where it felt mechanical: the song&apos;s rhythm lives in the hips and feet.</>} /></Reveal>
         </div>
         <blockquote className="bs-quote">

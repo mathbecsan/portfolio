@@ -135,6 +135,18 @@ const LANGS: { g: string; c: string; l: [string, number][] }[] = [
   { g: "Indigenous Americas", c: "var(--violet)", l: [["Towa", 1], ["Choctaw", 1], ["Navajo", 1], ["Mixtec", 1], ["Nahuatl", 0], ["Guarani", 1], ["Quechua (Chanka)", 2], ["Aymara", 0]] },
 ];
 
+const TALKS = [
+  { k: "superpowers", t: "Superpowers", d: "Reachy wants to never need a nap, freezes mid-answer, and calls it “a tiny moment of digital shyness.”", v: ["c3-talk-superpowers-e2bf3c4a.mp4", "c3-talk-superpowers-poster-9efc0dae.jpg", "c3-talk-superpowers-591a591e.vtt"] },
+  { k: "portal", t: "Friendlier than GLaDOS", d: "Could Reachy live in the game Portal? Only with fewer deadly traps.", v: ["c3-talk-portal-1fe36952.mp4", "c3-talk-portal-poster-3d7dad3f.jpg", "c3-talk-portal-018afa2a.vtt"] },
+  { k: "angry", t: "“My kindness is hard-coded”", d: "They ask Reachy to get angry. It tries a “digital grumble”, then refuses to be mean, even for a performance.", v: ["c3-talk-angry-fe4bc2c1.mp4", "c3-talk-angry-poster-96ccf39a.jpg", "c3-talk-angry-301320f9.vtt"] },
+  { k: "charger", t: "The lost charger", d: "Acting grumpy about a missing charging cable: “deeply offended that my charger has vanished.”", v: ["c3-talk-charger-65d8d16b.mp4", "c3-talk-charger-poster-b3f92ad8.jpg", "c3-talk-charger-5eb8736a.vtt"] },
+  { k: "brain", t: "Where is your brain?", d: "Reachy explains it is a computer and clever code, not a physical organ.", v: ["c3-talk-brain-05a5a206.mp4", "c3-talk-brain-poster-abf23ffb.jpg", "c3-talk-brain-c6388e83.vtt"] },
+  { k: "math", t: "Math quiz", d: "2 + 2, then a Taylor series. Reachy brags a little and still answers fast.", v: ["c3-talk-math-ca9aa1d7.mp4", "c3-talk-math-poster-ec889bd7.jpg", "c3-talk-math-755eef4b.vtt"] },
+  { k: "pitch", t: "Perfect pitch?", d: "“Perfect on paper, but probably terrible in a choir.” A note plays, and Reachy hears nothing.", v: ["c3-talk-pitch-941f2158.mp4", "c3-talk-pitch-poster-ec62d456.jpg", "c3-talk-pitch-95aba765.vtt"] },
+  { k: "ghost", t: "A ghost note", d: "Reachy can hear speech but not music: “a very expensive paperweight for musicians.”", v: ["c3-talk-ghost-e3a23d91.mp4", "c3-talk-ghost-poster-93d7fbcf.jpg", "c3-talk-ghost-c08d5c78.vtt"] },
+  { k: "bus", t: "The “bus” punishment", d: "Switched to the grumpy personality, Reachy is told it will be replaced unless it says “bus” after every sentence. It does, then goes to sleep.", v: ["c3-talk-bus-f1aa26d3.mp4", "c3-talk-bus-poster-93b69543.jpg", "c3-talk-bus-9c1282aa.vtt"] },
+];
+
 const FINDINGS = [
   { t: "Set expectations", d: "Explain what will happen before it starts, and let Reachy already “know” it too." },
   { t: "More freedom", d: "Give Reachy more liberty in what it says and does, and let it pick up slang and cultural expressions." },
@@ -280,11 +292,11 @@ export const WEEK_3 = (
           <a className="bs-link" href={ER_REPO} target="_blank" rel="noreferrer">See the code on GitHub ↗</a>
         </Head>
         <div className="bs-trio bs-gap">
-          <Reveal><Clip src={f("c3-phone-sensor-f5ec55ae.mp4")} poster={f("c3-phone-sensor-poster-3456fa97.jpg")} label="A finger rests on the pulse sensor next to Reachy while the app checks it"
+          <Reveal><Clip sound src={f("c3-phone-sensor-80bb597d.mp4")} poster={f("c3-phone-sensor-poster-3456fa97.jpg")} label="A finger rests on the pulse sensor next to Reachy while the app checks it"
             caption={<><b>Pulse check.</b> A finger on the sensor while the app waits for a steady beat.</>} /></Reveal>
-          <Reveal delay={100}><Clip src={f("c3-phone-motion-62c3dfe0.mp4")} poster={f("c3-phone-motion-poster-fef6be9f.jpg")} label="Reachy runs through its range of motion next to the laptop"
+          <Reveal delay={100}><Clip sound src={f("c3-phone-motion-9b18a03f.mp4")} poster={f("c3-phone-motion-poster-fef6be9f.jpg")} label="Reachy runs through its range of motion next to the laptop"
             caption={<><b>Range of motion.</b> Reachy runs every head, body and antenna move on the list.</>} /></Reveal>
-          <Reveal delay={200}><Clip src={f("c3-phone-face-044fe555.mp4")} poster={f("c3-phone-face-poster-845f43c3.jpg")} label="Close-up of Reachy's face as it looks around"
+          <Reveal delay={200}><Clip sound src={f("c3-phone-face-3fc1c574.mp4")} poster={f("c3-phone-face-poster-845f43c3.jpg")} label="Close-up of Reachy's face as it looks around"
             caption={<><b>See &amp; follow.</b> Reachy finds a face and keeps it in view.</>} /></Reveal>
         </div>
         <h3 className="bs-h3">Try the app: click through it</h3>
@@ -346,18 +358,19 @@ export const WEEK_3 = (
         <PulseRule beats={5} color="var(--violet)" label="05 · pre-performance testing" />
         <Head k="User testing · Tuesday 17 November" t="Santiago and Dylan meet Reachy">
           Our first session with participants, at the Stanford Robotics Center: first the two of them together with
-          Reachy, then one at a time, close up with the laptop and the sensor.
+          Reachy, then one at a time, close up with the laptop and the sensor. Ten minutes of real conversation, funny,
+          awkward and revealing about what Reachy can and can&apos;t do.
         </Head>
-        <Reveal>
-          <Clip src={f("c3-session-talk-3e6b885c.mp4")} poster={f("c3-session-talk-poster-8f034c02.jpg")} sound
-            label="User testing: two participants sit beside Reachy and talk with it"
-            caption={<><b>The conversation.</b> Two participants and Reachy, with the laptop running Emotional Reachy.</>} />
-        </Reveal>
-        <div className="cs-two bs-gap">
-          <Reveal><Clip src={f("c3-session-pair-0bfaa544.mp4")} poster={f("c3-session-pair-poster-07f97ea5.jpg")} label="Two participants listen to Reachy at the table"
-            caption={<><b>Together.</b> Listening for what Reachy says next.</>} /></Reveal>
-          <Reveal delay={120}><Clip src={f("c3-session-reach-84ce6121.mp4")} poster={f("c3-session-reach-poster-5dfc3058.jpg")} label="One participant reaches toward Reachy during the one-to-one session"
-            caption={<><b>One to one.</b> Closer to the robot, the sensor and the screen.</>} /></Reveal>
+        <h3 className="bs-h3 bs-h3--first">The conversations, with subtitles</h3>
+        <p className="bs-p">Nine moments from the session, in order, with sound on. The subtitles show who is speaking: Reachy, or one of our guests.</p>
+        <div className="bs-talks">
+          {TALKS.map((x, i) => (
+            <Reveal key={x.k} className={i === 2 ? "is-wide" : ""} delay={(i % 2) * 100}>
+              <Clip sound natural src={f(x.v[0])} poster={f(x.v[1])} captions={f(x.v[2])}
+                label={`User testing, ${x.t}: a guest talks with Reachy`}
+                caption={<><b>{String(i + 1).padStart(2, "0")} · {x.t}{/[?.”]$/.test(x.t) ? "" : "."}</b> {x.d}</>} />
+            </Reveal>
+          ))}
         </div>
         <h3 className="bs-h3">What we heard</h3>
         <ul className="bs-feat bs-feat--find">

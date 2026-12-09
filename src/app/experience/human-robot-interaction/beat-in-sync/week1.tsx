@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import { LoopVideo } from "@/components/CaseStudy";
 import PhotoGrid, { type Photo } from "./PhotoGrid";
 import Annotated, { type Note } from "./Annotated";
 import SignalCompare from "./SignalCompare";
@@ -198,7 +197,7 @@ export const WEEK_1 = (
           ].map((x, i) => (
             <Reveal key={x.k} delay={i * 100}>
               <figure className="bs-tile">
-                <div className="bs-tile__media"><LoopVideo src={`${M}/${x.v[0]}`} poster={`${M}/${x.v[1]}`} label={x.l} /></div>
+                <div className="bs-tile__media"><video className="cs-video" src={`${M}/${x.v[0]}`} poster={`${M}/${x.v[1]}`} controls preload="none" playsInline aria-label={x.l} /></div>
                 <figcaption><b>{x.k}.</b> {x.d}</figcaption>
               </figure>
             </Reveal>
