@@ -82,7 +82,7 @@ export default function BeatInSyncCaseStudy() {
             </div>
             <Reveal className="bs-hero__art">
               <figure>
-                <img src={`${M}/c-concept-433fcc64.jpg`} alt="Concept image: a guest kneels at the heart sensor in a dark room of hanging fabric lit in rainbow waves, with Reachy on a pedestal" />
+                <img src={`${M}/c-concept-e8148d4b.jpg`} alt="Concept image: a guest kneels at the heart sensor in a dark room of hanging fabric lit in rainbow waves, with Reachy on a pedestal" />
                 <figcaption>The concept render from our mid-point slide.</figcaption>
               </figure>
               <div className="bs-hero__clip">

@@ -71,12 +71,12 @@ export const BS_CSS = `
   .bs-hero__progress i b.on { background: linear-gradient(90deg, var(--pulse), var(--violet)); }
   .bs-hero__art { position: relative; }
   .bs-hero__art figure { margin: 0; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 80px -20px rgba(244,114,182,0.45); }
-  .bs-hero__art img { width: 100%; aspect-ratio: 1 / 1.02; object-fit: cover; display: block; }
-  .bs-hero__art figcaption { position: absolute; left: 14px; top: 14px; padding: 5px 10px; border-radius: 999px; background: rgba(11,10,18,0.7); font: 500 11px var(--font-geist-mono), monospace; color: rgba(240,237,230,0.85); }
-  .bs-hero__clip { position: absolute; right: -18px; bottom: -26px; width: 52%; border-radius: 16px; overflow: hidden; border: 3px solid var(--night); box-shadow: 0 18px 40px rgba(0,0,0,0.5); }
+  .bs-hero__art img { width: 100%; aspect-ratio: 1556 / 1011; object-fit: cover; display: block; }
+  .bs-hero__art figcaption { position: absolute; left: 14px; bottom: 14px; padding: 5px 10px; border-radius: 999px; background: rgba(11,10,18,0.7); font: 500 11px var(--font-geist-mono), monospace; color: rgba(240,237,230,0.85); }
+  .bs-hero__clip { position: absolute; right: -18px; top: -26px; width: 40%; border-radius: 16px; overflow: hidden; border: 3px solid var(--night); box-shadow: 0 18px 40px rgba(0,0,0,0.5); }
   .bs-hero__clip .cs-video { aspect-ratio: 16 / 9; }
   .bs-hero__clip span { position: absolute; left: 8px; bottom: 8px; padding: 3px 8px; border-radius: 999px; background: rgba(11,10,18,0.75); font: 500 10px var(--font-geist-mono), monospace; }
-  @media (max-width: 900px) { .bs-hero__clip { right: 10px; bottom: -20px; width: 56%; } .bs-hero__art img { aspect-ratio: 4 / 3; } }
+  @media (max-width: 900px) { .bs-hero__clip { right: 10px; top: -20px; width: 44%; } }
 
   .bs-pulse { position: relative; margin: clamp(48px, 6vw, 80px) 0 0; height: clamp(170px, 22vw, 260px); border-top: 1px solid var(--line-d); border-bottom: 1px solid var(--line-d); }
   .bs-pulse svg { position: absolute; inset: 0; width: 100%; height: 100%; }

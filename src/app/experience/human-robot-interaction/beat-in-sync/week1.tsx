@@ -103,10 +103,11 @@ const REFLECTION: QAItem[] = [
 
 
 const CONCEPT: Note[] = [
-  { x: 45, y: 72, t: "A guest at the sensor", d: "Kneeling at the pulse circuit: their heartbeat starts the piece." },
-  { x: 72, y: 48, t: "Reachy", d: "Waiting on its pedestal at the centre of the room." },
-  { x: 40, y: 18, t: "Fabric that carries light", d: "Waves of colour across hanging cloth, moving with the pulse." },
-  { x: 86, y: 86, t: "Light on the floor", d: "Reflections spill under the guest, so the whole room responds." },
+  { x: 27, y: 70, t: "A guest at the sensor", d: "Kneeling with a fingertip on the pulse sensor: their heartbeat starts the piece." },
+  { x: 50, y: 44, t: "Reachy", d: "Waiting on its pedestal at the centre of the room." },
+  { x: 49, y: 73, t: "The heartbeat, drawn on the floor", d: "The pulse travels from the guest to Reachy as a line of light." },
+  { x: 57, y: 84, t: "The signal", d: "The same pulse as a clean wave, like the readout on our breadboard." },
+  { x: 30, y: 20, t: "Fabric that carries light", d: "Waves of colour across hanging cloth, moving with the pulse." },
 ];
 
 export const SECTIONS_1 = [
@@ -131,7 +132,7 @@ export const WEEK_1 = (
         </Head>
         <div className="bs-goal">
           <Reveal>
-            <Annotated src={`${M}/c-concept-433fcc64.jpg`} alt="Concept image: a person kneels at a sensor in a dark room full of hanging fabric lit in rainbow waves, with Reachy on a pedestal" notes={CONCEPT} />
+            <Annotated src={`${M}/c-concept-e8148d4b.jpg`} alt="Concept image: a person kneels at a sensor in a dark room full of hanging fabric lit in rainbow waves, with Reachy on a pedestal" notes={CONCEPT} />
           </Reveal>
           <Reveal className="bs-goal__side" delay={120}>
             <div className="bs-human">

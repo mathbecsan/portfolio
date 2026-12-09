@@ -38,7 +38,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${bebasNeue.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#0d0d0d] text-[#f0ede6]">
+      <body className="min-h-full bg-[#0d0d0d] text-[#f0ede6]" suppressHydrationWarning>
         <IntroSeenMarker />
         {children}
       </body>
