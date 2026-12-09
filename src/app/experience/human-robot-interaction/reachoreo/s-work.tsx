@@ -2,6 +2,7 @@ import { Figure, FullVideo, Section } from "@/components/CaseStudy";
 import { ClipTabs, Count, Gallery, type Shot, type TabItem } from "./Interactive";
 import { Loop, Playlist, Scrolly, type PItem, type SStep } from "./Players";
 import { PlayPanel, type Level, type Mode } from "./Play";
+import { PlacesPanel, type HeadsetClip, type Place } from "./Places";
 import { BLU, Card, FigLoop, H, Q, RED, SKY, Voice, YEL, clip, css, m } from "./lib";
 
 /* 2. The Work — what Reachoreo is in its final form, how a visit unfolds, what the technology does, the
@@ -33,15 +34,20 @@ const LEVELS: Level[] = [
   { style: "Pop-rock", song: "One Way or Another", by: "Blondie", color: "#DB2777", sound: clip("g10-poprock-sound"), thumb: m("g10-poprock-thumb"), licensed: true },
 ];
 
-const PLACES: TabItem[] = [
-  { id: "src", tab: "SRC dance studio", color: RED, title: "SRC dance studio", img: { src: m("s-17-place-src-dance-studio"), alt: "The SRC dance studio in VR: mirror wall, barre, dance mark, the coach and two Reachys on plinths" }, alt: "",
+const PLACES: Place[] = [
+  { id: "src", name: "SRC Dance Studio", bg: BLU, fg: "#fff", img: m("s-17-place-src-dance-studio"), alt: "The SRC dance studio in VR: mirror wall, barre, dance mark, the coach and two Reachys on plinths",
     body: <p>The room the experience was first designed for, with a mirror wall and a barre so you can watch your avatar dance with the coach.</p> },
-  { id: "hoover", tab: "Hoover Tower", color: YEL, title: "Hoover Tower", img: { src: m("s-17-place-hoover-tower"), alt: "Hoover Tower in VR, with the stage rig set up in the plaza" }, alt: "",
-    body: <p>Outdoors, under the tower. The mirror becomes a freestanding panel.</p> },
-  { id: "memchu", tab: "Memorial Church", color: BLU, title: "Memorial Church", img: { src: m("s-17-place-memorial-church"), alt: "The Main Quad in front of Memorial Church in VR, with the dance mark and the robots" }, alt: "",
-    body: <p>The Main Quad in front of the church’s façade.</p> },
-  { id: "mcmurtry", tab: "McMurtry Building", color: "#0F766E", title: "McMurtry Building", img: { src: m("s-17-place-mcmurtry-building"), alt: "The McMurtry art building in VR with the stage rig in front" }, alt: "",
+  { id: "hoover", name: "Hoover Tower", bg: YEL, fg: "#111", img: m("s-17-place-hoover-tower"), alt: "Hoover Tower in VR, with the stage rig set up in the plaza",
+    body: <p>Outdoors, under the tower, the mirror becomes a freestanding panel.</p> },
+  { id: "memchu", name: "Memorial Church", bg: RED, fg: "#fff", img: m("s-17-place-memorial-church"), alt: "The Main Quad in front of Memorial Church in VR, with the dance mark and the robots",
+    body: <p>The Main Quad, in front of the church’s façade.</p> },
+  { id: "mcmurtry", name: "McMurtry Building", bg: BLU, fg: "#fff", img: m("s-17-place-mcmurtry-building"), alt: "The McMurtry art building in VR with the stage rig in front",
     body: <p>The art building. All four places share one stage rig: the dance mark, coach, mirror and two Reachy spots, so every level works everywhere. Dancing somewhere you know places you in a community, not an abstract void.</p> },
+];
+
+const HEADSET: HeadsetClip[] = [
+  { title: "Travelling between locations", note: "The stage rig moves from the SRC studio to Hoover Tower, Memorial Church and the McMurtry Building.", color: BLU, clip: clip("g17-places"), alt: "The stage rig travelling from the SRC studio to Hoover Tower, Memorial Church and the McMurtry Building" },
+  { title: "VR menus and settings", note: "Big buttons and a pointer. In settings you choose your place, the robots, standing or seated, the coach view, a count-in and audio.", color: RED, clip: clip("g01-menu"), alt: "Navigating the main menu and settings with a pointer ray" },
 ];
 
 const CREW: TabItem[] = [
@@ -177,12 +183,7 @@ export function Work() {
 
       <PlayPanel modes={MODES} levels={LEVELS} levelsIntro={<p>The levels open with the Latin dances of my family in Peru. Five use free music by Kevin MacLeod; the salsa, electronic ballet and pop-rock levels use licensed songs. Pick a level to watch it played, with its music.</p>} />
 
-      <H shape="tri">Four places at Stanford</H>
-      <ClipTabs items={PLACES} label="Places" />
-      <div className="rc-grid" style={css({ "--cols": 2, marginTop: 20 })}>
-        <FigLoop k="g17-places" alt="The stage rig travelling from the SRC studio to Hoover Tower, Memorial Church and the McMurtry Building" cap="Travelling between the four places." />
-        <FigLoop k="g01-menu" alt="Navigating the main menu and settings with a pointer ray" cap="Menus built for VR: big buttons and a pointer. In settings you choose your place, the robots, standing or seated, the coach view, a count-in and audio." />
-      </div>
+      <PlacesPanel places={PLACES} clips={HEADSET} />
 
       <H>Companion robots, honest bodies</H>
       <ClipTabs items={CREW} label="Companion robots" />
