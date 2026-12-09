@@ -8,7 +8,7 @@ export function initAudio() {
   if (ctx) { void ctx.resume(); return; }
   try { ctx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)(); } catch { ctx = null; }
 }
-export const setMuted = (m: boolean) => { muted = m; };
+export const setMuted = (m: boolean) => { muted = m; if (m) stopMusic(); };
 
 function tone(freq: number, dur: number, type: OscillatorType = "square", vol = 0.08, at = 0, slide?: number) {
   if (!ctx || muted) return;
@@ -38,4 +38,24 @@ export const sfx = {
   win: () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, 0.14, "square", 0.06, i * 0.09)),
   lose: () => { tone(440, 0.45, "sawtooth", 0.05, 0, 110); noise(0.18, 0.06); },
   crash: () => { noise(0.3, 0.16); tone(160, 0.3, "square", 0.06, 0, 60); },
+  unlock: () => [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0.08, "square", 0.05, i * 0.05)),
+  star: (k: number) => tone(880 + k * 220, 0.12, "square", 0.06),
+  wait: () => tone(330, 0.05, "triangle", 0.04),
 };
+
+/* A quiet two-voice loop while you play: bass on the beat, an arpeggio on top. Different key per room. */
+let timer: number | null = null, beat = 0;
+const ROOTS = [110, 98, 123.5, 87.3, 82.4, 103.8];
+const ARP = [0, 7, 12, 7, 3, 7, 12, 15], BASS = [0, 0, -5, -3];
+export function startMusic(room: number) {
+  stopMusic(); if (!ctx || muted) return;
+  const root = ROOTS[room % ROOTS.length], st = (n: number) => root * Math.pow(2, n / 12);
+  beat = 0;
+  timer = window.setInterval(() => {
+    if (!ctx || muted) return;
+    const b = beat++;
+    tone(st(ARP[b % 8] + 12), 0.09, "square", 0.018);
+    if (b % 2 === 0) tone(st(BASS[Math.floor(b / 8) % 4]), 0.2, "triangle", 0.05);
+  }, 150);
+}
+export function stopMusic() { if (timer !== null) { window.clearInterval(timer); timer = null; } }

@@ -1,6 +1,6 @@
 /* Pixel art for Keep Up, Gita! Everything is drawn in code at 16 px per tile, then scaled up with
  * nearest-neighbour filtering. Original sprites and palette; no assets from other games. */
-import { RULES, type Dir, type Mover, type State, type Theme } from "./engine";
+import { DARK_RANGE, dockOpen, type Character, type Dir, type Mover, type State, type Theme } from "./engine";
 
 export const TILE = 16, COLS = 21, ROWS = 13, HUD = 16;
 export const W = TILE * COLS, H = TILE * ROWS + HUD;
@@ -74,23 +74,48 @@ function sprite(rows: string[], pal: Record<string, string>, flip = false) {
   return c;
 }
 
-const PERSON = { h: "#3A2418", s: "#C98B5E", e: "#1B1B1B", t: "#2B3F73", T: "#4560A8", b: "#16161E", k: "#F4F4F4" };
-const P_DOWN = ["...hhhh...", "..hhhhhh..", "..hssssh..", "..sesses..", "...ssss...", "..tTTTTt..", ".tttTTttt.", "s.tttttt.s", "s.tttttt.s", "..bbbbbb..", "..bb..bb..", "..ss..ss..", "..kk..kk.."];
-const P_DOWN2 = [...P_DOWN.slice(0, 9), "..bbbbbb..", "..bb...bb.", "..ss...ss.", "..kk......"];
-const P_UP = ["...hhhh...", "..hhhhhh..", "..hhhhhh..", "..hhhhhh..", "...ssss...", "..tttttt..", ".tttttttt.", "s.tttttt.s", "s.tttttt.s", "..bbbbbb..", "..bb..bb..", "..ss..ss..", "..kk..kk.."];
-const P_UP2 = [...P_UP.slice(0, 9), "..bbbbbb..", ".bb...bb..", ".ss...ss..", "......kk.."];
-const P_SIDE = ["...hhhh...", "..hhhhhh..", "..hhssss..", "..hsssse..", "...ssss...", "...tTTt...", "..ttTTtt..", "..tttstt..", "..tttstt..", "...bbbb...", "...bb.bb..", "...ss..ss.", "...kk..kk."];
-const P_SIDE2 = [...P_SIDE.slice(0, 9), "...bbbb...", "....bbb...", "....ss....", "....kkk..."];
+/* People: 10×13 sprites. Each character has their own hair, face and clothes; legs are shared.
+ * h hair · s skin · e eyes · g glasses · then clothes letters per palette · b trousers · k shoes */
+type Look = { pal: Record<string, string>; down: string[]; up: string[]; side: string[] };
+const LOOKS: Record<Character["id"], Look> = {
+  mathias: { // curly black hair, red plaid shirt open over a black tee
+    pal: { h: "#17110D", s: "#B07A52", e: "#1B1B1B", R: "#D9383F", r: "#5A1A24", n: "#22222C", b: "#2E3A5C", k: "#F4F4F4" },
+    down: ["..h.hh.h..", ".hhhhhhhh.", ".hhsssshh.", "..sesses..", "...ssss...", "..RrnnrR..", ".RrRnnRrR.", "s.rRnnRr.s", "s.RrnnrR.s"],
+    up: ["..h.hh.h..", ".hhhhhhhh.", ".hhhhhhhh.", "..hhhhhh..", "...ssss...", "..RrRrRr..", ".RrRrRrRr.", "s.rRrRrR.s", "s.RrRrRr.s"],
+    side: ["...hh.h...", "..hhhhhhh.", ".hhhhssss.", "..hhsssse.", "...ssss...", "...RrRr...", "..RrRnRr..", "..rRrsrR..", "..RrRsRr.."],
+  },
+  yalcin: { // short dark hair, glasses, short beard, black polo
+    pal: { h: "#2A211B", s: "#E6BA96", e: "#1B1B1B", g: "#5A5E6A", t: "#26262F", c: "#4A4A58", b: "#57504A", k: "#2E2E36" },
+    down: ["...hhhh...", "..hhhhhh..", "..hssssh..", "..geggeg..", "...hhhh...", "..cttttc..", ".tttccttt.", "s.tttttt.s", "s.tttttt.s"],
+    up: ["...hhhh...", "..hhhhhh..", "..hhhhhh..", "..hhhhhh..", "...shhs...", "..cccccc..", ".tttttttt.", "s.tttttt.s", "s.tttttt.s"],
+    side: ["...hhhh...", "..hhhhhh..", "..hhssss..", "..hsggeg..", "...shhh...", "...cttc...", "..tttttt..", "..tttstt..", "..tttstt.."],
+  },
+  catie: { // long curly black hair, bright orange-and-pink top with a teal collar
+    pal: { h: "#120E0C", s: "#EBC2A0", e: "#1B1B1B", c: "#1FB7A6", O: "#FF8A2B", P: "#FF4F9A", b: "#2B2F48", k: "#F4F4F4" },
+    down: ["..hhhhhh..", ".hhhhhhhh.", ".hhsssshh.", ".hsessesh.", ".hhsssshh.", ".hcOPPOch.", ".hOPOOPOh.", "s.POPPOP.s", "s.OPOOPO.s"],
+    up: ["..hhhhhh..", ".hhhhhhhh.", ".hhhhhhhh.", ".hhhhhhhh.", ".hhhhhhhh.", ".hhhhhhhh.", ".OhhhhhhO.", "s.POPPOP.s", "s.OPOOPO.s"],
+    side: ["..hhhhh...", ".hhhhhhh..", ".hhhssss..", ".hhsssse..", ".hhhsss...", ".hhcOPc...", ".hhOPOPO..", "..POPsOP..", "..OPOsPO.."],
+  },
+};
+const LEGS = { down: ["..bbbbbb..", "..bb..bb..", "..bb..bb..", "..kk..kk.."], down2: ["..bbbbbb..", "..bb..bb..", "..kk..bb..", "......kk.."],
+  side: ["...bbbb...", "...bb.bb..", "...bb..bb.", "...kk..kk."], side2: ["...bbbb...", "....bbb...", "....bb....", "....kkk..."] };
+function personFrames(id: Character["id"]) {
+  const L = LOOKS[id], P = L.pal;
+  return [
+    [sprite([...L.up, ...LEGS.down], P), sprite([...L.up, ...LEGS.down2], P)],
+    [sprite([...L.side, ...LEGS.side], P), sprite([...L.side, ...LEGS.side2], P)],
+    [sprite([...L.down, ...LEGS.down], P), sprite([...L.down, ...LEGS.down2], P)],
+    [sprite([...L.side, ...LEGS.side], P, true), sprite([...L.side, ...LEGS.side2], P, true)],
+  ];
+}
+/* A character's sprite for menus: [direction][frame]. */
+export const personSprite = (id: Character["id"], dir: Dir, frame: number) => art().people[id][dir][frame % 2];
 
-type Cache = { player: HTMLCanvasElement[][]; gita: Map<string, HTMLCanvasElement>; chip: HTMLCanvasElement[]; cart: HTMLCanvasElement; chair: HTMLCanvasElement[] };
+type Cache = { people: Record<Character["id"], HTMLCanvasElement[][]>; gita: Map<string, HTMLCanvasElement>; chip: HTMLCanvasElement[]; cart: HTMLCanvasElement; chair: HTMLCanvasElement[] };
 let cache: Cache | null = null;
 function art(): Cache {
   if (cache) return cache;
-  const player: HTMLCanvasElement[][] = [];
-  player[0] = [sprite(P_UP, PERSON), sprite(P_UP2, PERSON)];
-  player[1] = [sprite(P_SIDE, PERSON), sprite(P_SIDE2, PERSON)];
-  player[2] = [sprite(P_DOWN, PERSON), sprite(P_DOWN2, PERSON)];
-  player[3] = [sprite(P_SIDE, PERSON, true), sprite(P_SIDE2, PERSON, true)];
+  const people = { mathias: personFrames("mathias"), yalcin: personFrames("yalcin"), catie: personFrames("catie") };
   const chip = [0, 1, 2, 3].map((f) => {
     const w = [5, 3, 1, 3][f], rows: string[] = [];
     for (let j = 0; j < 7; j++) { const half = Math.max(0, Math.round((w / 2) * (1 - Math.abs(j - 3) / 3.5))); rows.push(".".repeat(3 - half) + (half ? "y".repeat(half * 2 + 1).replace(/^y/, "w") : "y") + ".".repeat(3 - half)); }
@@ -101,7 +126,7 @@ function art(): Cache {
   const chairA = ["....bbbb....", "..bbBBBBbb..", ".bBBBBBBBBb.", ".bBBssssBBb.", ".bBssssssBb.", ".bBBssssBBb.", "..bbBBBBbb..", "....bbbb....", "..k..kk..k..", "............"];
   const chairB = [...chairA.slice(0, 8), ".k...kk...k.", "............"];
   const chair = [sprite(chairA, { b: "#2A2440", B: "#5B4FA8", s: "#8F84E0", k: "#111" }), sprite(chairB, { b: "#2A2440", B: "#5B4FA8", s: "#8F84E0", k: "#111" })];
-  cache = { player, gita: new Map(), chip, cart, chair };
+  cache = { people, gita: new Map(), chip, cart, chair };
   return cache;
 }
 
@@ -129,6 +154,9 @@ export const THEMES: Record<Theme, Pal> = {
   hall: { floor: "#3B3F75", floor2: "#454A86", wallTop: "#F3EFE4", wallFace: "#A9A2D8", trim: "#FF3D9A", accent: "#FFE14D" },
   atrium: { floor: "#DCE6EE", floor2: "#C9D7E2", wallTop: "#5E6E98", wallFace: "#2C3352", trim: "#36C2D9", accent: "#FF7A30" },
   lounge: { floor: "#2D2668", floor2: "#372F7E", wallTop: "#4E3BD0", wallFace: "#1B1645", trim: "#2DE2FF", accent: "#FF3D9A" },
+  kitchen: { floor: "#F4EBD8", floor2: "#BDE8DE", wallTop: "#FF7A30", wallFace: "#9C3A12", trim: "#FFE14D", accent: "#2BB5A0" },
+  night: { floor: "#1A1C3A", floor2: "#22254A", wallTop: "#6C68A8", wallFace: "#2A2858", trim: "#7A5CFF", accent: "#FFE14D" },
+  floor: { floor: "#2A3C6E", floor2: "#33488A", wallTop: "#FFE14D", wallFace: "#B3591A", trim: "#FF3D9A", accent: "#36C2D9" },
 };
 
 /* The static room, drawn once per level. */
@@ -140,7 +168,9 @@ export function drawRoom(s: State) {
     // floor with a two-tone pattern per room
     x.fillStyle = P.floor; x.fillRect(px, py, TILE, TILE); x.fillStyle = P.floor2;
     if (s.level.theme === "atrium") { x.fillRect(px, py, TILE, 1); x.fillRect(px, py, 1, TILE); }
-    else if (s.level.theme === "hall") { for (let k = 0; k < 16; k += 4) x.fillRect(px + ((k + j * 2) % 16), py + k, 2, 1); }
+    else if (s.level.theme === "hall" || s.level.theme === "night") { for (let k = 0; k < 16; k += 4) x.fillRect(px + ((k + j * 2) % 16), py + k, 2, 1); }
+    else if (s.level.theme === "kitchen") { if ((i + j) % 2 === 0) x.fillRect(px, py, TILE, TILE); x.fillStyle = "rgba(0,0,0,0.06)"; x.fillRect(px, py + 15, TILE, 1); }
+    else if (s.level.theme === "floor") { x.fillRect(px, py, TILE, 1); if ((i * 3 + j) % 5 === 0) x.fillRect(px + 6, py + 6, 4, 4); }
     else { if ((i + j) % 2 === 0) x.fillRect(px + 2, py + 2, 12, 12); x.fillStyle = P.floor; x.fillRect(px + 4, py + 4, 8, 8); }
   }
   for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) {
@@ -165,8 +195,8 @@ export function drawRoom(s: State) {
     } else if (ch === "T") {
       const L = at(i - 1, j) === "T", R = at(i + 1, j) === "T", U = at(i, j - 1) === "T", D = at(i, j + 1) === "T";
       x.fillStyle = "rgba(0,0,0,0.22)"; x.fillRect(px + (L ? 0 : 3), py + (U ? 2 : 5), TILE - (L ? 0 : 3) - (R ? 0 : 1), TILE - (U ? 2 : 5) - (D ? 0 : 0));
-      x.fillStyle = s.level.theme === "lounge" ? "#A8683A" : "#E2A35C"; x.fillRect(px + (L ? 0 : 2), py + (U ? 0 : 2), TILE - (L ? 0 : 2) - (R ? 0 : 2), TILE - (U ? 0 : 2) - (D ? 0 : 4));
-      x.fillStyle = s.level.theme === "lounge" ? "#6E4122" : "#A86A2E"; if (!D) x.fillRect(px + (L ? 0 : 2), py + 10, TILE - (L ? 0 : 2) - (R ? 0 : 2), 2);
+      x.fillStyle = s.level.theme === "lounge" ? "#A8683A" : s.level.theme === "kitchen" ? "#E9EEF2" : "#E2A35C"; x.fillRect(px + (L ? 0 : 2), py + (U ? 0 : 2), TILE - (L ? 0 : 2) - (R ? 0 : 2), TILE - (U ? 0 : 2) - (D ? 0 : 4));
+      x.fillStyle = s.level.theme === "lounge" ? "#6E4122" : s.level.theme === "kitchen" ? "#8A97A6" : "#A86A2E"; if (!D) x.fillRect(px + (L ? 0 : 2), py + 10, TILE - (L ? 0 : 2) - (R ? 0 : 2), 2);
       x.fillStyle = "rgba(255,255,255,0.35)"; if (!U) x.fillRect(px + (L ? 0 : 2), py + 2, TILE - (L ? 0 : 2) - (R ? 0 : 2), 1);
     } else if (ch === "A") {
       x.fillStyle = "rgba(0,0,0,0.3)"; x.fillRect(px + 2, py + 4, 13, 12);
@@ -192,6 +222,12 @@ export function drawDock(ctx: Ctx, s: State, t: number) {
     if (c !== "E") return;
     const px = i * TILE, py = HUD + j * TILE, p = (Math.sin(t * 6) + 1) / 2;
     ctx.fillStyle = "#0B0B1A"; ctx.fillRect(px + 1, py + 1, 14, 14);
+    if (!dockOpen(s)) { // locked: grey pad with a padlock until you have enough chips
+      ctx.fillStyle = "#5B5F80"; ctx.fillRect(px + 2, py + 2, 12, 12); ctx.fillStyle = "#0B0B1A"; ctx.fillRect(px + 4, py + 4, 8, 8);
+      ctx.fillStyle = "#C9CBE0"; ctx.fillRect(px + 6, py + 5, 4, 1); ctx.fillRect(px + 5, py + 6, 1, 2); ctx.fillRect(px + 10, py + 6, 1, 2); ctx.fillRect(px + 5, py + 8, 6, 3);
+      ctx.fillStyle = "#0B0B1A"; ctx.fillRect(px + 7, py + 9, 2, 1);
+      return;
+    }
     ctx.fillStyle = GITA_GREEN; ctx.fillRect(px + 2, py + 2, 12, 12);
     ctx.fillStyle = "#0B0B1A"; ctx.fillRect(px + 4, py + 4, 8, 8);
     ctx.fillStyle = p > 0.5 ? "#FFFFFF" : GITA_GREEN; ctx.fillRect(px + 6, py + 6, 4, 4);
@@ -213,7 +249,7 @@ export function drawPlayer(ctx: Ctx, s: State, t: number) {
   const a = art(), p = s.p, f = p.moving ? Math.floor(p.walk * 8) % 2 : 0;
   const px = Math.round(p.x * TILE) + 2, py = Math.round(HUD + p.y * TILE) - 1 - (p.moving && f ? 1 : 0);
   ctx.fillStyle = "rgba(0,0,0,0.28)"; ctx.fillRect(px + 2, py + 13, 9, 2);
-  ctx.drawImage(a.player[p.face][f], px, py);
+  ctx.drawImage(a.people[s.char.id][p.face][f], px, py);
   void t;
 }
 
@@ -242,7 +278,7 @@ export function drawWarnings(ctx: Ctx, s: State, t: number) {
     text(ctx, "?", px + 2, py + 1, "#FF3B3B");
   }
   if (s.status === "play" && !s.p.moving && !s.docked && s.stopT > 0.05) {
-    const k = 1 - s.stopT / RULES.stopLimit, cx = s.p.x * TILE + 8, cy = HUD + s.p.y * TILE + 6, r = 9;
+    const k = 1 - s.stopT / s.r.stopLimit, cx = s.p.x * TILE + 8, cy = HUD + s.p.y * TILE + 6, r = 9;
     ctx.fillStyle = "#FF3B3B";
     for (let a = 0; a < Math.PI * 2 * k; a += 0.35) ctx.fillRect(Math.round(cx + Math.sin(a) * r), Math.round(cy - Math.cos(a) * r), 2, 2);
   }
@@ -259,14 +295,16 @@ export function drawHud(ctx: Ctx, s: State, levelNo: number, best: number) {
     const bx = x + textWidth(label) + 3; ctx.fillStyle = "#2A2D4A"; ctx.fillRect(bx, 5, 30, 7);
     ctx.fillStyle = warn ? "#FF3B3B" : GITA_GREEN; ctx.fillRect(bx + 1, 6, Math.max(0, Math.round(28 * v)), 5);
   };
-  bar(104, "SIGHT", 1 - Math.min(1, s.sightT / RULES.sightLimit), !s.sees);
-  bar(176, "MOVE", s.status === "play" && !s.docked ? 1 - Math.min(1, s.stopT / RULES.stopLimit) : 1, s.stopT > 0.2);
-  const chips = `${s.got}/${s.chipTotal}`; ctx.drawImage(art().chip[0], 246, 3); text(ctx, chips, 256, 5, "#FFE14D");
+  bar(104, "SIGHT", 1 - Math.min(1, s.sightT / s.r.sightLimit), !s.sees);
+  bar(176, "MOVE", s.status === "play" && !s.docked ? 1 - Math.min(1, s.stopT / s.r.stopLimit) : 1, s.stopT > 0.2);
+  // chips: counts toward the lock while the dock is closed, then toward the total
+  const locked = !dockOpen(s), chips = locked ? `${s.got}/${s.need}` : `${s.got}/${s.chipTotal}`;
+  ctx.drawImage(art().chip[0], 246, 3); text(ctx, chips, 256, 5, locked ? "#FF9A2E" : "#FFE14D");
   const tm = s.time.toFixed(1).padStart(4, "0"); text(ctx, tm, W - textWidth(tm) - 4, 5, best && s.time > best ? "#9AA0C8" : "#FFFFFF");
 }
 
 /* ── Title scene: a pixel version of the painted-sky ceiling panel, with the two of us walking past ── */
-export function drawTitle(ctx: Ctx, t: number, motion: boolean) {
+export function drawTitle(ctx: Ctx, t: number, motion: boolean, who: Character["id"] = "mathias") {
   const sky = ["#2B6BE0", "#3A7FEA", "#4C93F2", "#61A8F7", "#7BBEFA", "#97D2FC", "#B6E3FE"];
   const band = Math.ceil((H - 64) / sky.length);
   sky.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(0, i * band, W, band + 1); if (i) { ctx.fillStyle = sky[i - 1]; for (let x = (i % 2) * 2; x < W; x += 4) ctx.fillRect(x, i * band, 2, 1); } });
@@ -284,8 +322,32 @@ export function drawTitle(ctx: Ctx, t: number, motion: boolean) {
   ctx.fillStyle = "#454A86"; for (let x = 0; x < W; x += 16) for (let y = fy + 6; y < H; y += 8) ctx.fillRect((x + (y % 16) + Math.floor(m * 40)) % W, y, 4, 2);
   // the walking pair
   const a = art(), f = Math.floor(t * 8) % 2, wx = ((m * 38) % (W + 80)) - 40;
-  ctx.drawImage(a.player[1][motion ? f : 0], Math.round(wx + 26), fy + 22);
+  ctx.drawImage(a.people[who][1][motion ? f : 0], Math.round(wx + 26), fy + 22);
   ctx.drawImage(gitaSprite(1, "#4BFF6B", Math.floor(t * 12) % 3), Math.round(wx), fy + 22);
 }
 
+/* Lights off: everything outside Gita's camera range goes dark, with a dim halo around you. */
+let darkC: HTMLCanvasElement | null = null;
+export function drawDark(ctx: Ctx, s: State, t: number) {
+  if (!darkC) { darkC = document.createElement("canvas"); darkC.width = W; darkC.height = TILE * ROWS; }
+  const d = darkC.getContext("2d")!;
+  d.globalCompositeOperation = "source-over"; d.clearRect(0, 0, W, TILE * ROWS);
+  d.fillStyle = "rgba(4,4,16,0.9)"; d.fillRect(0, 0, W, TILE * ROWS);
+  d.globalCompositeOperation = "destination-out";
+  const hole = (cx: number, cy: number, r: number) => { // stepped rings read as pixel art
+    for (const [k, a] of [[1, 0.35], [0.82, 0.6], [0.62, 1]] as const) {
+      d.fillStyle = `rgba(0,0,0,${a})`; const rr = Math.round(r * k);
+      for (let y = -rr; y <= rr; y += 2) { const w = Math.round(Math.sqrt(rr * rr - y * y)); d.fillRect(Math.round(cx - w), Math.round(cy + y), w * 2, 2); }
+    }
+  };
+  const flick = 1 + Math.sin(t * 7) * 0.02;
+  hole(s.g.x * TILE + 8, s.g.y * TILE + 8, DARK_RANGE * TILE * flick);
+  hole(s.p.x * TILE + 8, s.p.y * TILE + 8, 1.3 * TILE);
+  s.grid.forEach((r, j) => [...r].forEach((c, i) => { if (c === "E") hole(i * TILE + 8, j * TILE + 8, TILE); }));
+  ctx.drawImage(darkC, 0, HUD);
+}
+
 export function drawFlash(ctx: Ctx, color: string, alpha: number) { ctx.fillStyle = color; ctx.globalAlpha = alpha; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+
+/* Gita alone, for the hero: facing `heading`, status light green. */
+export const gitaFrame = (heading: Dir, tread: number) => gitaSprite(heading, "#4BFF6B", tread % 3);
