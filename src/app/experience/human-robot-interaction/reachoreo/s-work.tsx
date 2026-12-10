@@ -111,8 +111,6 @@ const SHOTS: Shot[] = [
     ["s-22-mcmurtry-building-first-person", "McMurtry Building, headset view"], ["s-22-mcmurtry-building-companions-wide", "McMurtry with gitamini, wide"], ["s-22-mcmurtry-building-companions-side", "McMurtry, side"],
     ["s-22-gitamini-close-mcmurtry-building", "gitamini at McMurtry"], ["s-22-gitamini-dancing-with-the-player-mcmurtry-building", "gitamini dancing with the player"],
   ].map(([k, c]) => sh(k, c, "Places & crew")),
-  ...[1, 2, 3, 5, 6, 8, 9, 10].map((n, i) => sh(`s-23-full-song-notanico-merengue-moment-${n}`, `Full merengue run: moment ${i + 1} of 8`, "Full song")),
-  sh("s-23-full-song-notanico-merengue-results", "The end of the run: “In perfect sync!”", "Full song"),
 ];
 
 const media = (k: string, alt: string) => <Loop src={m(k)} poster={m(`${k}-poster`)} label={alt} />;
@@ -283,7 +281,7 @@ export function Work() {
           <figure className="rc-in__feat"><img src={m("s-03-notanico-merengue-wide")} alt="The coach dancing merengue between two Reachy Minis on plinths in the studio" decoding="async" loading="lazy" /></figure>
         </div>
         <p className="rc-in__hint">Choose a set, then open any image. Arrow keys move through the viewer; Esc closes it.</p>
-        <Gallery shots={SHOTS} cols={3} cards groups={["Menus", "Levels", "Modes & moods", "Places & crew", "Full song"]} />
+        <Gallery shots={SHOTS} cols={3} cards groups={["Menus", "Levels", "Modes & moods", "Places & crew"]} />
       </div>
 
       {/* 2.5 */}
