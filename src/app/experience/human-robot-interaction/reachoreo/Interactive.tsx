@@ -214,7 +214,7 @@ export function MoveLibrary({ moves }: { moves: Move[] }) {
  * the thumbnail that opened it. */
 export type Shot = { src: string; alt: string; caption: string; group?: string };
 
-export function Gallery({ shots, groups, cols = 4 }: { shots: Shot[]; groups?: string[]; cols?: number }) {
+export function Gallery({ shots, groups, cols = 4, cards = false }: { shots: Shot[]; groups?: string[]; cols?: number; cards?: boolean }) {
   const [g, setG] = useState(groups?.[0] ?? "");
   const [open, setOpen] = useState<number | null>(null);
   const dlg = useRef<HTMLDialogElement>(null);
@@ -239,15 +239,33 @@ export function Gallery({ shots, groups, cols = 4 }: { shots: Shot[]; groups?: s
           ))}
         </div>
       )}
-      <ul className="rc-gal__grid" style={{ "--cols": cols } as CSSProperties}>
-        {list.map((s, n) => (
-          <li key={s.src}>
-            <button type="button" onClick={(e) => { opener.current = e.currentTarget; setOpen(n); }} aria-label={`Open image: ${s.caption}`}>
-              <img src={s.src} alt={s.alt} loading="lazy" decoding="async" />
-            </button>
-            <span>{s.caption}</span>
-          </li>
-        ))}
+      <ul className={`rc-gal__grid${cards ? " rc-gal__grid--cards" : ""}`} style={{ "--cols": cols } as CSSProperties}>
+        {list.map((s, n) => {
+          const openIt = (e: React.MouseEvent<HTMLButtonElement>) => { opener.current = e.currentTarget; setOpen(n); };
+          if (cards) {
+            // "Title: detail" captions become a bold title and a line under it
+            const at = s.caption.indexOf(": ");
+            const t = at > 0 ? s.caption.slice(0, at) : s.caption;
+            const d = at > 0 ? s.caption.slice(at + 2) : "";
+            return (
+              <li key={s.src}>
+                <button type="button" className="rc-gcard" onClick={openIt} aria-label={`Open image: ${s.caption}`}>
+                  <img src={s.src} alt={s.alt} loading="lazy" decoding="async" />
+                  <span className="rc-gcard__txt"><b>{t.charAt(0).toUpperCase() + t.slice(1)}</b>{d && <small>{d.charAt(0).toUpperCase() + d.slice(1)}</small>}</span>
+                  <i className="rc-gcard__go" aria-hidden="true">→</i>
+                </button>
+              </li>
+            );
+          }
+          return (
+            <li key={s.src}>
+              <button type="button" onClick={openIt} aria-label={`Open image: ${s.caption}`}>
+                <img src={s.src} alt={s.alt} loading="lazy" decoding="async" />
+              </button>
+              <span>{s.caption}</span>
+            </li>
+          );
+        })}
       </ul>
       <dialog ref={dlg} className="rc-viewer" aria-label="Image viewer"
         onClose={() => { setOpen(null); opener.current?.focus(); }}

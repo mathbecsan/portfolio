@@ -482,8 +482,36 @@ export const RC_CSS2 = `
   }
   @media (max-width: 640px) { .rc-tx__clips { grid-template-columns: minmax(0, 1fr); } .rc-tx__top { flex-direction: column; } }
 
-  /* 2.4 gallery: three columns at every width, so every set (9, 15, 9, 27, 9) fills its rows */
-  .rc-gal--three .rc-gal__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  @media (max-width: 600px) { .rc-gal--three .rc-gal__grid { gap: 8px; } .rc-gal--three .rc-gal__grid span { font-size: 11.5px; line-height: 1.3; } }
+  /* 2.4 "Inside Reachoreo" gallery */
+  .rc-in { position: relative; overflow: hidden; isolation: isolate; margin-top: clamp(36px, 5vw, 64px); padding: clamp(22px, 3.4vw, 52px); background: #0E0E0E; color: #fff; border: 2px solid var(--line-d); border-radius: 18px; }
+  .rc-in__swoop { position: absolute; z-index: -1; border-radius: 50%; border: clamp(40px, 6vw, 90px) solid var(--y); pointer-events: none; }
+  .rc-in__swoop--a { width: clamp(420px, 52vw, 820px); aspect-ratio: 1; top: clamp(-560px, -36vw, -300px); right: clamp(-520px, -32vw, -280px); }
+  .rc-in__swoop--b { width: clamp(420px, 48vw, 760px); aspect-ratio: 1; bottom: clamp(-520px, -34vw, -300px); left: clamp(-500px, -32vw, -280px); }
+  .rc-in__hero { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr); gap: clamp(20px, 3vw, 44px); align-items: center; }
+  .rc-in__k { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font: 700 12px/1.3 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+  .rc-in__k b { padding: 5px 8px; background: var(--y); color: var(--ink); }
+  .rc-in__h { margin: 0; color: var(--y); font: 900 clamp(40px, 5vw, 84px)/0.9 var(--font-body); letter-spacing: -0.05em; }
+  .rc-in__h span { display: block; }
+  .rc-in__say { margin: 18px 0 0; max-width: 34ch; font: 400 clamp(16px, 1.5vw, 21px)/1.4 var(--font-body); color: rgba(255,255,255,.88); }
+  .rc-in__feat { margin: 0; border: 4px solid #FBF1E4; border-radius: 18px; overflow: hidden; background: #000; }
+  .rc-in__feat img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+  .rc-in__hint { margin: clamp(26px, 3.4vw, 44px) 0 12px; font: 600 13.5px/1.4 var(--font-body); color: rgba(255,255,255,.7); }
+  .rc-in .rc-chips { gap: clamp(10px, 1.4vw, 18px); margin-bottom: clamp(18px, 2.4vw, 30px); }
+  .rc-in .rc-chips button { min-height: 50px; padding: 10px clamp(16px, 2vw, 30px); border: 2px solid #FBF1E4; border-radius: 8px; background: #0E0E0E; color: #fff; font: 800 clamp(13px, 1.1vw, 16px)/1 var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; }
+  .rc-in .rc-chips button:hover { background: #222; }
+  .rc-in .rc-chips button[aria-pressed="true"] { background: var(--y); border-color: var(--y); color: var(--ink); }
+  .rc-in .rc-chips button span { color: inherit; }
+  .rc-gal__grid--cards { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: clamp(14px, 1.8vw, 24px) !important; }
+  .rc-gal__grid--cards .rc-gcard { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; border: 3px solid #FBF1E4; border-radius: 14px; background: #FBF1E4; color: var(--ink); text-align: left; cursor: zoom-in; overflow: hidden; transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+  .rc-gal__grid--cards .rc-gcard:hover { transform: translateY(-4px); box-shadow: 0 10px 0 var(--y); }
+  .rc-gal__grid--cards .rc-gcard img { aspect-ratio: 16/10; border-radius: 10px 10px 0 0; background: #000; }
+  .rc-gal__grid--cards .rc-gcard:hover img { transform: none; }
+  .rc-gcard__txt { display: flex !important; flex-direction: column; gap: 4px; margin: 0 !important; padding: 14px 64px 16px 18px; color: var(--ink) !important; }
+  .rc-gcard__txt b { font: 800 clamp(17px, 1.6vw, 24px)/1.15 var(--font-body); letter-spacing: -0.02em; }
+  .rc-gcard__txt small { font: 400 clamp(13px, 1.1vw, 15.5px)/1.35 var(--font-body); color: rgba(31,41,55,.8); }
+  .rc-gcard__go { position: absolute; right: 16px; bottom: 16px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--y); color: var(--ink); font: 800 18px/1 var(--font-body); font-style: normal; transition: transform .2s var(--ease); }
+  .rc-gcard:hover .rc-gcard__go { transform: translateX(3px); }
+  @media (max-width: 900px) { .rc-in__hero { grid-template-columns: minmax(0, 1fr); } .rc-gcard__txt { padding-right: 56px; } }
+  @media (max-width: 680px) { .rc-gal__grid--cards { grid-template-columns: minmax(0, 1fr) !important; } .rc-in .rc-chips button { min-height: 44px; letter-spacing: 0.1em; } }
 
 `;

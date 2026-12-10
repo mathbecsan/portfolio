@@ -80,15 +80,15 @@ const MOODS: Card3[] = [
 const sh = (k: string, caption: string, group: string): Shot => ({ src: m(k), caption, group, alt: caption });
 const LV = [["s-03-notanico-merengue", "Merengue"], ["s-04-lagoa", "Samba"], ["s-06-vicious", "Hip-hop"], ["s-07-disco-con-tutti", "Disco"], ["s-08-zazie", "Swing"]];
 const SHOTS: Shot[] = [
-  sh("s-01-main-menu", "Main menu: dance with the coach, freestyle with Reachy, how to play, settings", "Menus"),
-  sh("s-01-freestyle-modes", "Freestyle has three flavours: with Reachy, improvise, and Follow me", "Menus"),
-  sh("s-01-how-to-play", "How to play, readable inside the headset", "Menus"),
+  sh("s-01-main-menu", "Main menu: dance with the coach, freestyle, and settings", "Menus"),
+  sh("s-01-freestyle-modes", "Freestyle modes: with Reachy, improvise, and Follow me", "Menus"),
+  sh("s-01-how-to-play", "How to play: readable inside the headset", "Menus"),
   sh("s-01-settings", "Settings: place, robots, standing or seated, coach view, count-in and audio", "Menus"),
-  sh("s-02-song-selection", "The song library, sorted by genre", "Menus"),
-  sh("s-02-favorites", "Hearts keep favourite songs one tap away", "Menus"),
-  sh("s-15-pause-screen", "Pause, with volume and a way out", "Menus"),
-  sh("s-15-resume-countdown", "Resuming always counts 3-2-1 first", "Menus"),
-  sh("s-16-results-summary", "Results: points, best combo, ratings and how in sync you were", "Menus"),
+  sh("s-02-song-selection", "Song library: browse and choose a song by genre", "Menus"),
+  sh("s-02-favorites", "Favourites: hearts keep songs one tap away", "Menus"),
+  sh("s-15-pause-screen", "Pause: volume and a way out", "Menus"),
+  sh("s-15-resume-countdown", "Resume: always counts 3-2-1 first", "Menus"),
+  sh("s-16-results-summary", "Results: points, best combo, ratings and sync", "Menus"),
   ...LV.flatMap(([k, s]) => [sh(`${k}-first-person`, `${s}: what the player sees`, "Levels"), sh(`${k}-player-and-reachys`, `${s}: the player between the two Reachys`, "Levels"), sh(`${k}-wide`, `${s}: wide, with the coach`, "Levels")]),
   sh("s-11-freestyle-player", "Freestyle with Reachy, close", "Modes & moods"),
   sh("s-11-freestyle-wide", "Freestyle with Reachy, wide", "Modes & moods"),
@@ -111,7 +111,7 @@ const SHOTS: Shot[] = [
     ["s-22-mcmurtry-building-first-person", "McMurtry Building, headset view"], ["s-22-mcmurtry-building-companions-wide", "McMurtry with gitamini, wide"], ["s-22-mcmurtry-building-companions-side", "McMurtry, side"],
     ["s-22-gitamini-close-mcmurtry-building", "gitamini at McMurtry"], ["s-22-gitamini-dancing-with-the-player-mcmurtry-building", "gitamini dancing with the player"],
   ].map(([k, c]) => sh(k, c, "Places & crew")),
-  ...[1, 2, 3, 5, 6, 8, 9, 10].map((n, i) => sh(`s-23-full-song-notanico-merengue-moment-${n}`, `Full merengue run, moment ${i + 1} of 8`, "Full song")),
+  ...[1, 2, 3, 5, 6, 8, 9, 10].map((n, i) => sh(`s-23-full-song-notanico-merengue-moment-${n}`, `Full merengue run: moment ${i + 1} of 8`, "Full song")),
   sh("s-23-full-song-notanico-merengue-results", "The end of the run: “In perfect sync!”", "Full song"),
 ];
 
@@ -270,10 +270,21 @@ export function Work() {
       />
 
       {/* 2.4 */}
-      <Q n="2.4" q="Images, video stills, screenshots and documentation" />
-      <p className="cs-p">Every screen of the game. Gameplay was recorded in the game’s simulator with a simulated player; the ratings, combos and robot responses are the game reacting live, not edited in. The room, headset and robot footage on this page is real.</p>
-      <p className="rc-hint"><span aria-hidden="true">▲</span>Choose a set, then open any image. Arrow keys move through the viewer; Esc closes it.</p>
-      <div className="rc-gal--three"><Gallery shots={SHOTS} cols={3} groups={["Menus", "Levels", "Modes & moods", "Places & crew", "Full song"]} /></div>
+      <div id="q-2-4" className="rc-anchor" />
+      <div className="rc-in">
+        <span className="rc-in__swoop rc-in__swoop--a" aria-hidden="true" />
+        <span className="rc-in__swoop rc-in__swoop--b" aria-hidden="true" />
+        <div className="rc-in__hero">
+          <div>
+            <p className="rc-in__k"><b>2.4</b>Images, video stills, screenshots and documentation</p>
+            <h3 className="rc-in__h">Inside <span>Reachoreo</span></h3>
+            <p className="rc-in__say">Screens and gameplay from the VR dance game Reachoreo. Gameplay was recorded in the game’s simulator; the ratings, combos and robot responses are the game reacting live, not edited in.</p>
+          </div>
+          <figure className="rc-in__feat"><img src={m("s-03-notanico-merengue-wide")} alt="The coach dancing merengue between two Reachy Minis on plinths in the studio" decoding="async" loading="lazy" /></figure>
+        </div>
+        <p className="rc-in__hint">Choose a set, then open any image. Arrow keys move through the viewer; Esc closes it.</p>
+        <Gallery shots={SHOTS} cols={3} cards groups={["Menus", "Levels", "Modes & moods", "Places & crew", "Full song"]} />
+      </div>
 
       {/* 2.5 */}
       <Q n="2.5" q="Your project is not neutral: what argument does it make?" />
