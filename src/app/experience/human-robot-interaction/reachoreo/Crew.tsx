@@ -10,7 +10,7 @@ import type { Clip } from "./Players";
 export type Companion = { id: string; name: string; title: string; body: ReactNode; clip: Clip; alt: string; sound?: boolean; play: string };
 export type Card3 = { title: string; cap: string; clip: Clip; alt: string };
 
-function Player({ clip, alt, sound, label, className }: { clip: Clip; alt: string; sound?: boolean; label: string; className: string }) {
+export function Player({ clip, alt, sound, label, className }: { clip: Clip; alt: string; sound?: boolean; label: string; className: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const toggle = () => { const v = ref.current; if (!v) return; if (v.paused) v.play().catch(() => {}); else v.pause(); };

@@ -73,7 +73,7 @@ export function Appendix() {
         </Figure>
         <div>
           <h3 className="rc-h3">Credits</h3>
-          <p className="cs-p" style={{ fontSize: 15 }}>Music by Kevin MacLeod (incompetech.com), CC BY 4.0: Notanico Merengue, Lagoa, Vicious, Disco con Tutti and Zazie. Reachy Mini model by Clément Plays for Pollen Robotics; emotions and dances libraries by Pollen Robotics. Stretch 3 from Hello Robot’s URDF. Coach animations from Adobe Mixamo. Follow me builds on HRI-EU’s reachy-vr-quest by Chao Wang. Thanks to Victoria Virgen, Yalcin Tur, Zen Yaskawa, Stephanie Zao, Dr. Catie Cuan and everyone who danced.</p>
+          <p className="cs-p" style={{ fontSize: 15 }}>Music by Kevin MacLeod (incompetech.com), CC BY 4.0: Notanico Merengue, Lagoa, Vicious, Disco con Tutti and Zazie. Reachy Mini model by Clément Plays for Pollen Robotics; emotions and dances libraries by Pollen Robotics. Stretch 3 from Hello Robot’s URDF. Coach animations from Adobe Mixamo. Follow me builds on HRI-EU’s reachy-vr-quest by Chao Wang (Honda Research Institute), whose research videos appear in 2.3. Thanks to Victoria Virgen, Yalcin Tur, Zen Yaskawa, Stephanie Zao, Dr. Catie Cuan and everyone who danced.</p>
         </div>
       </div>
 

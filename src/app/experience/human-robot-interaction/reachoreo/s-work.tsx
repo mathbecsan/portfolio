@@ -5,6 +5,7 @@ import { PlayPanel, type Level, type Mode } from "./Play";
 import { PlacesPanel, type HeadsetClip, type Place } from "./Places";
 import { CrewPanel, type Card3, type Companion } from "./Crew";
 import { VoicesPanel } from "./Voices";
+import { TechPanel } from "./Tech";
 import { SessionsPanel, type PSession } from "./Sessions";
 import { BLU, Card, H, Q, RED, SKY, YEL, clip, css, m } from "./lib";
 
@@ -241,22 +242,34 @@ export function Work() {
       />
 
       {/* 2.3 */}
-      <Q n="2.3" q="What role did AI, robotics and technology play?" />
-      <p className="cs-p rc-lead">Technology here is the medium through which people and robots dance together, not the subject of the piece.</p>
-      <ol className="rc-flow" aria-label="How a movement travels from the player to the robot">
-        <li style={css({ "--c": RED })}><b>1</b><span>Quest 3 body tracking</span><small>Movement SDK reads arms, torso, head and hands</small></li>
-        <li style={css({ "--c": YEL })}><b>2</b><span>The game</span><small>Compares your arms with the coach every beat; maps you onto Reachy</small></li>
-        <li style={css({ "--c": BLU })}><b>3</b><span>USB cable</span><small>adb reverse on the headset’s cable, so any Wi-Fi works</small></li>
-        <li style={css({ "--c": SKY })}><b>4</b><span>Reachy Mini</span><small>Moves arrive over its WebSocket API</small></li>
-      </ol>
-      <div className="rc-cards">
-        <Card c={RED} n="01" t="Human-robot interaction through dance">The relationship with Reachy is built entirely on movement, not conversation. In our emotional-conversation sessions Reachy’s scripted words felt hollow: it forgot what people said, the pauses felt too long, and one participant called it a “mean robot.” Its movement felt alive. So in Reachoreo, Reachy never talks.</Card>
-        <Card c={YEL} n="02" t="Dancing in sync">The Reachys dance the choreography beside the player, on the beat, and react with happy, surprised or dancing expressions as the player does well. The Reachy score in Freestyle rewards dancing with the robot, not just near it.</Card>
-        <Card c={BLU} n="03" t="Teleoperation as choreography">In Follow me, head and hand tracking drive the robots directly, building on HRI-EU’s reachy-vr-quest by Chao Wang. Teleoperation, normally a tool for controlling robots remotely, became a way to dance through a robot, bridging the partners you see in the headset and the one everyone else can see.</Card>
-        <Card c={RED} n="04" t="Body tracking and scoring">Meta’s Movement SDK reads the player’s body, and the game compares arm directions with the coach’s every beat. Scoring is arms-only, which is what makes seated play complete rather than a lesser version.</Card>
-        <Card c={YEL} n="05" t="Robots as real bodies, even in VR">The virtual Reachys, Stretch 3, Sprout, gitamini and Mirokai move only within their real joint limits. What you dance with in VR is what the real robot could do, which is why the same movement can be sent to the physical Reachy.</Card>
-        <Card c={BLU} n="06" t="Choreography made with computation">The companion web app finds a song’s beat and builds robot choreography from a library of moves, with a WebXR rehearsal mode. The coach’s dances come from motion-capture data.</Card>
-      </div>
+      <div id="q-2-3" className="rc-anchor" />
+      <TechPanel
+        n="2.3"
+        title="How technology makes the dance possible"
+        question="What role did AI, robotics and technology play?"
+        clips={[
+          { id: "hri1", step: "01 · Research · Honda Research Institute", title: "Teleoperating Reachy in VR", color: RED, sound: true, clip: clip("x-hri-1"),
+            alt: "Honda Research Institute's reachy-vr-quest: a person in a Quest headset moves their hands and a Reachy Mini on the table follows; controller buttons trigger sound expressions",
+            line: "Head and hand tracking drive a Reachy Mini in real time, and controller buttons trigger its sounds." },
+          { id: "hri2", step: "02 · Research · Honda Research Institute", title: "A robot that follows your reach", color: YEL, sound: true, clip: clip("x-hri-2"),
+            alt: "Honda Research Institute's reachy-vr-quest: a person reaches out an arm and the Reachy Mini turns to follow it",
+            line: "Teleoperation as a way to interact: the robot answers the body, not a joystick." },
+          { id: "game", step: "03 · The game", title: "Dance with Reachy in VR", color: BLU, clip: clip("g13-follow"),
+            alt: "Follow me in the game: both virtual Reachys turn and tilt as the player moves their head and hands",
+            line: "In Follow me, the virtual Reachys mirror your head and hands as you dance." },
+          { id: "player", step: "04 · A player", title: "Lead a physical Reachy", color: RED, sound: true, clip: clip("t2-d-full"),
+            alt: "A playtester in the headset leads the physical Reachy Mini on the table with his movements",
+            line: "The same movement travels over the cable to the real robot, for everyone in the room to see." },
+        ]}
+        roles={[
+          { title: "Reachy, a dance partner", color: RED, body: <>Reachy makes the game feel like dancing with a partner. It moves to the beat alongside you and responds with playful gestures when you do well. In Freestyle, the score rewards dancing in sync with Reachy, so paying attention to your partner is part of how you play.</> },
+          { title: "The headset, your controller", color: YEL, body: <>The VR headset lets you play by moving your body. You can watch the coach and the robots dance beside you while the game tracks your arms and scores how closely you match the coach on each beat. Because scoring is based on arm movements, you can play seated and still earn the full score.</> },
+          { title: "The physical robot, a shared stage", color: BLU, body: <>The physical robot lets people outside VR share the experience. In Follow Me, the headset tracks your head and hands and sends those movements through a wired connection to a physical Reachy Mini. You can improvise a dance inside VR and see it mirrored by your virtual partner, while people in the room watch the physical robot perform it.</> },
+        ]}
+        flow={["Quest 3 tracking", "Game", "USB link", "Reachy Mini"]}
+        stack="Movement SDK · adb reverse over USB · WebSocket API"
+        credit={<><b>Follow Me</b> builds on <a href="https://github.com/HRI-EU/reachy-vr-quest" target="_blank" rel="noreferrer">reachy-vr-quest</a>, the open-source VR teleoperation project developed by Chao Wang at the Honda Research Institute (HRI-EU). Videos 01 and 02 are from their research.</>}
+      />
 
       {/* 2.4 */}
       <Q n="2.4" q="Images, video stills, screenshots and documentation" />

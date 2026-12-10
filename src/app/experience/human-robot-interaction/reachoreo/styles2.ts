@@ -444,4 +444,44 @@ export const RC_CSS2 = `
     .rc-ps2__clips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
+  /* 2.3 technology panel */
+  .rc-tx { margin-top: clamp(36px, 5vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 0.36fr); background: #FBF1E4; color: var(--ink); border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--y); }
+  .rc-tx__main { padding: clamp(20px, 3vw, 40px); min-width: 0; }
+  .rc-tx__top { display: flex; align-items: flex-start; gap: clamp(14px, 2vw, 24px); padding-bottom: clamp(16px, 2vw, 24px); border-bottom: 2px solid var(--ink); }
+  .rc-tx__n { flex: none; padding: 10px 16px; background: var(--y); font: 800 clamp(22px, 2.4vw, 34px)/1 var(--font-body); }
+  .rc-tx__h { margin: 0; font: 800 clamp(28px, 3.6vw, 56px)/1 var(--font-body); letter-spacing: -0.035em; }
+  .rc-tx__q { margin: 10px 0 0; font: 400 clamp(15px, 1.3vw, 19px)/1.35 var(--font-body); opacity: .75; }
+  .rc-tx__clips { list-style: none; margin: clamp(20px, 2.6vw, 32px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 32px) clamp(16px, 2vw, 26px); }
+  .rc-tx__media { position: relative; border: 2px solid var(--ink); background: #000; }
+  .rc-tx__media .cs-video { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; cursor: pointer; }
+  .rc-tx__media .rc-pv { left: 12px; right: auto; background: #FBF1E4; color: var(--ink); border-color: var(--ink); }
+  .rc-tx__media .rc-pv:hover { background: var(--y); }
+  .rc-tx__step { margin: 14px 0 4px; font: 800 11.5px/1.3 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; opacity: .7; }
+  .rc-tx__clips h4 { display: flex; align-items: center; gap: 12px; margin: 0 0 6px; font: 800 clamp(20px, 2vw, 30px)/1.1 var(--font-body); letter-spacing: -0.025em; }
+  .rc-tx__clips h4 i { flex: none; width: 0.7em; height: 0.9em; background: var(--c); }
+  .rc-tx__line { margin: 0; font: 400 clamp(14.5px, 1.25vw, 17px)/1.45 var(--font-body); }
+  .rc-tx__foot { grid-column: 1 / -1; padding: 0 clamp(20px, 3vw, 40px) clamp(20px, 3vw, 36px); }
+  .rc-tx__roles { list-style: none; margin: 0; padding: clamp(18px, 2.2vw, 26px) 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+  .rc-tx__roles li { display: flex; gap: 14px; padding: 0 clamp(14px, 1.8vw, 24px); }
+  .rc-tx__roles li:first-child { padding-left: 0; }
+  .rc-tx__roles li + li { border-left: 2px solid var(--ink); }
+  .rc-tx__roles i { flex: none; width: 28px; height: 28px; background: var(--c); }
+  .rc-tx__roles h5 { margin: 2px 0 8px; font: 800 clamp(17px, 1.5vw, 21px)/1.2 var(--font-body); }
+  .rc-tx__roles p { margin: 0; font: 400 14.5px/1.55 var(--font-body); }
+  .rc-tx__credit { margin: 16px 0 0; padding-left: 12px; border-left: 6px solid var(--b); font: 400 clamp(14px, 1.25vw, 17px)/1.45 var(--font-body); }
+  .rc-tx__credit a { color: var(--b); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .rc-tx__flow { align-self: start; position: sticky; top: 96px; display: flex; flex-direction: column; margin: clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px) 0; padding: clamp(22px, 2.8vw, 36px); background: var(--b); color: #fff; border: 2px solid var(--ink); }
+  .rc-tx__flow h4 { margin: 0 0 22px; font: 800 clamp(26px, 2.6vw, 40px)/1.02 var(--font-body); letter-spacing: -0.03em; }
+  .rc-tx__flow ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 34px; }
+  .rc-tx__flow li { position: relative; padding: 16px 12px; background: #FBF1E4; color: var(--ink); text-align: center; font: 800 clamp(16px, 1.5vw, 22px)/1.1 var(--font-body); }
+  .rc-tx__flow li + li::before { content: "↓"; position: absolute; left: 50%; top: -31px; transform: translateX(-50%); color: var(--y); font: 900 26px/1 var(--font-body); }
+  .rc-tx__flow p { margin: auto 0 0; padding-top: 22px; border-top: 2px solid rgba(255,255,255,.6); font: 400 clamp(14px, 1.2vw, 17px)/1.45 var(--font-body); }
+  .rc-tx__flow ol + p { margin-top: 32px; }
+  @media (max-width: 1100px) { .rc-tx { grid-template-columns: minmax(0, 1fr); } .rc-tx__flow { position: static; margin: 0 clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px); } }
+  @media (max-width: 860px) {
+    .rc-tx__roles { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .rc-tx__roles li { padding: 0; } .rc-tx__roles li + li { border-left: 0; padding-top: 18px; border-top: 2px solid var(--ink); }
+  }
+  @media (max-width: 640px) { .rc-tx__clips { grid-template-columns: minmax(0, 1fr); } .rc-tx__top { flex-direction: column; } }
+
 `;
