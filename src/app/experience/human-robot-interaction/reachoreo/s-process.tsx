@@ -77,14 +77,15 @@ const TALK = [
   ["ghost", "e3a23d91", "93d7fbcf", "c08d5c78", "A ghost note", "Reachy can hear speech but not music: “a very expensive paperweight for musicians.”"],
   ["bus", "f1aa26d3", "93b69543", "9c1282aa", "The “bus” punishment", "Told it will be replaced unless it says “bus” after every sentence, the grumpy Reachy does, then goes to sleep."],
 ];
-const SESSIONS: PItem[] = [
-  { id: "ds", title: "Dylan and Santiago meet Reachy", meta: "Nov 17 · first user session · 1:30 excerpt", clip: clip("ds-loop"), full: clip("ds-full"),
+const TALK_DUR: Record<string, string> = { superpowers: "0:56", portal: "0:32", angry: "1:04", charger: "0:45", brain: "0:37", math: "1:02", pitch: "1:16", ghost: "1:06", bus: "1:04" };
+const SESSIONS: ReelItem[] = [
+  { id: "ds", title: "Dylan and Santiago meet Reachy", meta: "first session", dur: "1:30", src: m("ds-full"), poster: m("ds-full-poster"),
     alt: "Two participants, Dylan and Santiago, sitting at a desk talking with a Reachy Mini",
-    body: <p>Our first user session at the SRC, which I ran and filmed. Reachy forgot what they had just said, paused too long and sometimes ignored them.</p> },
-  ...TALK.map(([k, v, p, t, title, d]) => ({ id: k, title, meta: "Nov 17 · subtitled", clip: { src: bis(`c3-talk-${k}-${v}.mp4`), poster: bis(`c3-talk-${k}-poster-${p}.jpg`) },
-    full: { src: bis(`c3-talk-${k}-${v}.mp4`), poster: bis(`c3-talk-${k}-poster-${p}.jpg`), vtt: bis(`c3-talk-${k}-${t}.vtt`) }, alt: `Session moment: ${title}`, body: <p>{d}</p> })),
-  { id: "er", title: "Reachy in an Emotional Reachy session", meta: "Emotional Reachy · 1:30 excerpt", clip: clip("er-vid"), full: clip("er-vid-full"), alt: "An Emotional Reachy session: Reachy beside the laptop running the control room" },
-  { id: "fr", title: "Two Reachys talk to each other in French", meta: "Midpoint review", clip: clip("h-reachy-french"), full: clip("h-reachy-french"), alt: "Two Reachy Minis on a desk holding a conversation in French" },
+    body: <p>Our first user session at the SRC, which I ran and filmed.</p> },
+  ...TALK.map(([k, v, p, t, title, d]) => ({ id: k, title, meta: "subtitled", dur: TALK_DUR[k], src: bis(`c3-talk-${k}-${v}.mp4`), poster: bis(`c3-talk-${k}-poster-${p}.jpg`),
+    vtt: bis(`c3-talk-${k}-${t}.vtt`), alt: `Session moment: ${title}`, body: <p>{d}</p> })),
+  { id: "er", title: "An Emotional Reachy session", dur: "1:30", src: m("er-vid-full"), poster: m("er-vid-full-poster"), alt: "An Emotional Reachy session: Reachy beside the laptop running the control room" },
+  { id: "fr", title: "Two Reachys talk in French", meta: "midpoint review", dur: "3:43", src: m("h-reachy-french"), poster: m("h-reachy-french-poster"), alt: "Two Reachy Minis on a desk holding a conversation in French" },
 ];
 
 const CHARTS: Shot[] = [
@@ -110,7 +111,7 @@ const TRACE = [
   ["The 3D kitchen with a coach between two Reachys", "Check-in 2", "The core layout of every level: coach in front, a Reachy on each side, you in the middle."],
   ["VR teleoperation", "Check-in 2", "Follow me, where the Reachys, and a physical Reachy in the room, copy your head and hands."],
   ["Holding fingers still on sensors", "Check-in 2", "A game that asks people to move instead of freeze, read by the headset instead of a sensor."],
-  ["The failed conversation sessions", "Check-in 3", "Reachy never speaks. It expresses itself through movement, sound and mood."],
+  ["The conversation sessions", "Check-in 3", "Reachy never speaks. It expresses itself through movement, sound and mood."],
   ["Participant feedback", "Check-in 3", "Feedback on every beat (people asked for quick responses), a count-in and a clear coach (they asked to know what would happen), and Reachy reacting to the player’s energy (they asked to be mirrored)."],
   ["Room designs", "Check-ins 2–3", "The installation: a play area facing Reachy, seats for people watching, safe cables, a director’s desk."],
 ];
@@ -228,22 +229,30 @@ export function Process() {
               <FigImg src={bis("c3-room-plan-dfd17546.jpg")} alt="Top-down room plan for Beat in Sync: two pulse panels, a shared panel, curtains and seats" cap="The room from above: two pulse panels, a third for both heartbeats, curtains and seats." ar="16/9" />
             </div>
 
-            <H shape="sq">On November 17 it failed, and that failure was the turning point</H>
-            <div className="rc-split">
-              <div>
-                <ul className="cs-list">
-                  <li>Reachy forgot what people had just said, ignored them or went off track.</li>
-                  <li>It couldn’t make sense of music. One participant called it “a very expensive paperweight for musicians.”</li>
-                  <li>Long pauses before complex answers broke the conversation, and some participants described it as a “mean robot.”</li>
-                  <li>On whether Reachy reacted to them rather than to a script, participants scored it only <b>2–3 out of 7</b>.</li>
+            <div className="rc-lx">
+              <div className="rc-lx__top">
+                <p className="rc-lx__k"><b>Nov 17</b>Stanford Robotics Center</p>
+                <h3>First user testing sessions for Beat in Sync</h3>
+                <p className="rc-lx__sub">What participants showed us, and what I changed because of it.</p>
+              </div>
+              <Reel items={SESSIONS} listLabel="Session recordings" bare />
+              <h4 className="rc-lx__h4"><i aria-hidden="true" />What we learned</h4>
+              <ul className="rc-lx__cards">
+                <li style={css({ "--c": RED })}><small>Memory</small><b>It forgot</b><p>Reachy lost track of what people had just said.</p></li>
+                <li style={css({ "--c": YEL })}><small>Music</small><b>“An expensive paperweight for musicians”</b><p>It could hear speech, but not music.</p></li>
+                <li style={css({ "--c": BLU })}><small>Timing</small><b>“Mean robot”</b><p>Long pauses before answers broke the conversation.</p></li>
+                <li style={css({ "--c": SKY })}><small>Presence</small><b className="rc-lx__big">2–3<span> / 7</span></b><p>for reacting to people rather than to a script.</p></li>
+              </ul>
+              <div className="rc-lx__pipe">
+                <span>Under the hood</span>
+                <ul>
+                  <li>Gestures split Reachy’s replies</li>
+                  <li>Words wrapped in expression tags</li>
+                  <li>The mic heard Reachy’s own voice</li>
+                  <li>Latency in every emotional moment</li>
                 </ul>
-                <p className="cs-p"><b>Behind the scenes, the pipeline was fragile:</b> gestures triggered as tool calls split Reachy’s replies; the model wrapped real words in expression tags; the microphone heard Reachy’s own voice; latency undermined every emotional moment.</p>
-                <p className="rc-callout">The sessions taught me what I actually believe: emotional AI only feels real with embodiment, low latency and flexible dialogue. Every time Reachy moved well, people lit up. Every time it talked, the illusion was fragile.</p>
               </div>
-              <div>
-                <p className="rc-hint"><span aria-hidden="true">▲</span>Nine subtitled moments from the sessions. Press “Play the full clip with sound” for captions.</p>
-                <Playlist items={SESSIONS} label="Session recordings" />
-              </div>
+              <p className="rc-lx__take"><b>The lesson</b><span>Emotional AI only feels real with embodiment, low latency and flexible dialogue. Every time Reachy moved well, people lit up, so I let it move instead of talk.</span></p>
             </div>
             <H shape="tri">What the questionnaires said</H>
             <Gallery shots={CHARTS} cols={4} />

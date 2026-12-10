@@ -615,4 +615,32 @@ export const RC_CSS2 = `
   .rc-st__note { margin: 16px 0 0; font: 400 13px/1.45 var(--font-body); color: rgba(17,17,17,.65); }
   @media (max-width: 760px) { .rc-st__games { grid-template-columns: minmax(0, 1fr); } .rc-st__tabs { gap: 8px; } .rc-st__tabs button { flex: 1 1 100%; justify-content: flex-start; } .rc-st__tabs button small { margin-left: auto; } }
 
+  /* First user testing sessions (Beat in Sync) */
+  .rc-lx { margin-top: clamp(28px, 4vw, 48px); padding: clamp(18px, 2.6vw, 36px); background: #FFFDF7; color: var(--ink); border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--y); }
+  .rc-lx__top { padding-bottom: 16px; margin-bottom: 18px; border-bottom: 2px solid var(--ink); }
+  .rc-lx__k { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font: 700 12px/1.2 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: rgba(17,17,17,.7); }
+  .rc-lx__k b { padding: 5px 8px; background: var(--y); color: var(--ink); }
+  .rc-lx__top h3 { margin: 0; font: 800 clamp(26px, 3.2vw, 46px)/1.04 var(--font-body); letter-spacing: -0.03em; }
+  .rc-lx__sub { margin: 8px 0 0; font: 400 clamp(15px, 1.35vw, 19px)/1.4 var(--font-body); color: rgba(17,17,17,.75); }
+  .rc-reel--bare { margin-top: 0; }
+  .rc-reel__note p { margin: 0; }
+  .rc-lx__h4 { display: flex; align-items: center; gap: 12px; margin: clamp(24px, 3vw, 36px) 0 14px; font: 800 clamp(20px, 2vw, 28px)/1.1 var(--font-body); letter-spacing: -0.02em; }
+  .rc-lx__h4 i { width: 18px; height: 18px; border-radius: 50%; background: var(--r); }
+  .rc-lx__cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .rc-lx__cards li { display: flex; flex-direction: column; gap: 8px; padding: 16px; background: #FBF1E4; border: 2px solid var(--ink); border-top: 10px solid var(--c); }
+  .rc-lx__cards small { font: 800 11px/1 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(17,17,17,.6); }
+  .rc-lx__cards b { font: 800 clamp(17px, 1.6vw, 22px)/1.15 var(--font-body); letter-spacing: -0.02em; }
+  .rc-lx__cards .rc-lx__big { font-size: clamp(36px, 3.8vw, 56px); line-height: 1; letter-spacing: -0.04em; }
+  .rc-lx__big span { font-size: .45em; letter-spacing: 0; opacity: .7; }
+  .rc-lx__cards p { margin: auto 0 0; font: 400 14px/1.45 var(--font-body); color: rgba(17,17,17,.8); }
+  .rc-lx__pipe { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 14px; padding: 12px 14px; border: 2px dashed rgba(17,17,17,.35); }
+  .rc-lx__pipe > span { font: 800 11.5px/1 var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; }
+  .rc-lx__pipe ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .rc-lx__pipe li { padding: 6px 10px; background: var(--ink); color: #FBF1E4; font: 600 13px/1.2 var(--font-body); }
+  .rc-lx__take { display: flex; align-items: center; gap: clamp(14px, 2vw, 26px); margin: 16px 0 0; padding: clamp(16px, 2.2vw, 24px) clamp(16px, 2.4vw, 28px); background: var(--b); color: #fff; border: 2px solid var(--ink); }
+  .rc-lx__take b { flex: none; padding-right: clamp(14px, 2vw, 26px); border-right: 2px solid rgba(255,255,255,.7); font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 2.4vw, 36px); line-height: 1; text-transform: uppercase; }
+  .rc-lx__take span { font: 700 clamp(15px, 1.4vw, 20px)/1.4 var(--font-body); }
+  @media (max-width: 960px) { .rc-lx__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .rc-lx__cards { grid-template-columns: minmax(0, 1fr); } .rc-lx__take { flex-direction: column; align-items: flex-start; gap: 8px; } .rc-lx__take b { padding-right: 0; border-right: 0; } }
+
 `;
