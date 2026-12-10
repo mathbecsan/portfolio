@@ -61,16 +61,16 @@ export function RiskBoard({ items }: { items: Risk[] }) {
 }
 
 /* 4.4 · Technical and artistic: three tabs of media cards ──────────────────── */
-export type TCard = { who: string; from: string; to: string; media: Med; text: ReactNode };
+export type TCard = { who: string; from?: string; to?: string; media: Med; text: ReactNode };
 export type TGroup = { title: string; short: string; color: string; arrow: "→" | "↔"; cards: TCard[] };
 
-export function TensionBoard({ groups, close }: { groups: TGroup[]; close: ReactNode }) {
+export function TensionBoard({ groups, close, label = "How technical and artistic concerns met" }: { groups: TGroup[]; close?: ReactNode; label?: string }) {
   const { i, setI, refs, onKey } = useTabs(groups.length);
   const uid = useId();
   const g = groups[i];
   return (
     <div className="rc-tn" style={css({ "--c": g.color })}>
-      <div className="rc-tn__tabs" role="tablist" aria-label="How technical and artistic concerns met" onKeyDown={onKey}>
+      <div className="rc-tn__tabs" role="tablist" aria-label={label} onKeyDown={onKey}>
         {groups.map((x, n) => (
           <button key={x.title} ref={(el) => { refs.current[n] = el; }} type="button" role="tab" id={`${uid}-t${n}`} aria-controls={`${uid}-p`}
             aria-selected={n === i} tabIndex={n === i ? 0 : -1} onClick={() => setI(n)} style={css({ "--c": x.color })}>
@@ -84,13 +84,15 @@ export function TensionBoard({ groups, close }: { groups: TGroup[]; close: React
             <div className="rc-tn__media"><Media x={c.media} /></div>
             <div className="rc-tn__txt">
               <h4>{c.who}</h4>
-              <p className="rc-tn__flip"><span>{c.from}</span><i aria-label={g.arrow === "→" ? "became" : "against"}>{g.arrow}</i><span>{c.to}</span></p>
+              {c.from && (c.to
+                ? <p className="rc-tn__flip"><span>{c.from}</span><i aria-label={g.arrow === "→" ? "became" : "against"}>{g.arrow}</i><span>{c.to}</span></p>
+                : <p className="rc-tn__flip"><span className="rc-tn__tag">{c.from}</span></p>)}
               <p>{c.text}</p>
             </div>
           </li>
         ))}
       </ul>
-      <p className="rc-tn__close">{close}</p>
+      {close && <p className="rc-tn__close">{close}</p>}
     </div>
   );
 }

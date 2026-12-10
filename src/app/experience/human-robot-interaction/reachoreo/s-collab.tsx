@@ -5,6 +5,16 @@ import { BLU, Card, FigImg, H, Q, RED, SKY, YEL, bis, css, m } from "./lib";
 
 /* 6. Collaboration & Contribution — who did what, how I grew, norms, tensions, what I'd change, evaluation. */
 
+const NORMS = [
+  { ok: true, n: "GitHub, and learning from failure", d: "saved every experiment, failed or not, and showed it at each check-in: the web app, Encendido, Emotional Reachy and the first VR prototype." },
+  { ok: true, n: "Flexibility and resilience", d: "kept building through broken cameras and microphones and a heart circuit spiking to ±9 V, and after the split rebuilt the whole project in four days." },
+  { ok: true, n: "Challenge ideas, not people", d: "disagreed with the direction, said so directly, and built my own project instead of forcing a compromise." },
+  { ok: true, n: "Ask Yalcin for help", d: "asked constantly: replacement parts, and the dance-robotics survey that seeded Reachoreo." },
+  { ok: false, n: "Clear deliverables", d: "found they blurred once electronics and interaction had to merge into one room. After the split, I set and met every deliverable for the Dec 2 showcase myself." },
+  { ok: false, n: "Daily check-ins", d: "saw them fade as each of us went deep into our own part, so I tracked my own progress against the showcase." },
+  { ok: false, n: "Shared ownership", d: "learned it only works with a shared vision. Once ours diverged, I chose to own one project fully: Reachoreo." },
+];
+
 export function Collaboration() {
   return (
     <Section id="collaboration" n={6} label="Collaboration & contribution" title="Two committed visions instead of two half-committed ones" tone="paper">
@@ -97,27 +107,16 @@ export function Collaboration() {
       </div>
 
       <Q n="6.3" q="How well did your established norms serve you?" />
-      <div className="rc-split">
-        <div className="rc-cards" style={css({ "--cols": 1 })}>
-          <Card c={BLU} n="Served us well" t="">
-            <ul>
-              <li><b>GitHub and learning from failure.</b> Every experiment, failed or not, was saved and shown in the check-ins.</li>
-              <li><b>Flexibility and resilience.</b> Broken cameras and microphones, a heart circuit spiking to ±9 V, and the split itself didn’t stop us.</li>
-              <li><b>“Challenge ideas, not people.”</b> It helped most when it counted: we disagreed about direction without it becoming personal.</li>
-              <li><b>Asking Yalcin for help.</b> Constantly, from replacement parts to the dance-robotics survey that seeded Reachoreo.</li>
-            </ul>
-          </Card>
-        </div>
-        <div className="rc-cards" style={css({ "--cols": 1 })}>
-          <Card c={RED} n="Strained" t="">
-            <ul>
-              <li><b>Clear deliverables.</b> These worked while our roles were separate (electronics vs. interaction) but blurred as the two halves had to merge into one room.</li>
-              <li><b>Daily check-ins.</b> These became less regular as each of us went deep into our own part.</li>
-              <li><b>Shared ownership.</b> This only works when people share a vision. Once our visions diverged, the honest version of shared ownership was to let each of us fully own one project.</li>
-            </ul>
-          </Card>
-        </div>
-      </div>
+      <p className="cs-p rc-lead">Four norms held and three strained. Here is what I did with each.</p>
+      <ul className="rc-nm">
+        {NORMS.map((x) => (
+          <li key={x.n} className={x.ok ? "ok" : "no"}>
+            <span className="rc-nm__v">{x.ok ? "Held" : "Strained"}</span>
+            <b>{x.n}</b>
+            <p><em>I</em>{x.d}</p>
+          </li>
+        ))}
+      </ul>
 
       <Q n="6.4" q="What disagreements or tensions arose, and how did you navigate them?" />
       <p className="cs-p">The first tension was disciplinary. Victoria comes from electrical engineering and I come from language, music and interaction design. As I wrote at the mid-point, we were “still finding our own sync”: how to join electronics with the psychology of language and music in one piece.</p>
@@ -134,25 +133,6 @@ export function Collaboration() {
 
       <Q n="6.6" q="How would you evaluate your team members’ work?" />
       <div className="rc-ev">
-        <section className="rc-ev__vic" aria-labelledby="ev-vic">
-          <div className="rc-ev__vtxt">
-            <p className="rc-ev__k"><b>Teammate</b> Beat in Sync</p>
-            <h3 id="ev-vic">Victoria Virgen, a generous and careful partner</h3>
-            <p>Working with Victoria was a real pleasure. She was thoughtful, kind and precise, and Beat in Sync is better because of her:</p>
-            <ul className="rc-ev__chips">
-              <li><b>Circuit fix</b>Clamping diodes and a 2.5 V bias kept our hardware safe.</li>
-              <li><b>Two-person pipeline</b>From fingertip to projection: guests saw their heartbeats as waves.</li>
-              <li><b>Room design</b>Three light panels, blackout curtains and seats in the middle.</li>
-              <li><b>Ring wearable</b>A direct answer to our participants’ feedback.</li>
-            </ul>
-            <p>Her call that VR was too ambitious for Beat in Sync was a sound scope judgment, and she went on to lead it. Our mentor, Yalcin Tur, was generous throughout, from replacement parts to the research that shaped the dance direction.</p>
-          </div>
-          <div className="rc-ev__vimg">
-            <FigImg src={bis("c-waves-d78463ca.jpg")} alt="Victoria's pulse-wave visuals projected as waves of color" cap="Victoria’s pulse-wave visuals." ar="4/3" />
-            <FigImg src={bis("c-sketch-56dcc81c.jpg")} alt="Early sketch of the Beat in Sync room" cap="An early Beat in Sync sketch." ar="4/3" />
-          </div>
-        </section>
-
         <section className="rc-ev__me" aria-labelledby="ev-me">
           <p className="rc-ev__k"><b>Self-evaluation</b> Mathias, on Reachoreo</p>
           <h3 id="ev-me">A quarter of prototypes, then a whole game in four days, alone</h3>
@@ -177,6 +157,22 @@ export function Collaboration() {
             <p className="rc-ev__gk">How I’d grade myself</p>
             <p>I’m proud of this. I designed, built, choreographed, installed and hosted Reachoreo by myself, while managing a mobility disability and medical appointments that limited how much I could work each day. The room changed two days before, the robot link was fragile, and some nights were very short, and I still pulled it off: Reachoreo was there at the showcase, and people danced. Well done, Mathias.</p>
             <p className="rc-ev__fix"><b>Next time</b> Test the robot link earlier, ask for help sooner, and pace myself.</p>
+          </div>
+        </section>
+        <section className="rc-ev__vic" aria-labelledby="ev-vic">
+          <div className="rc-ev__vtxt">
+            <p className="rc-ev__k"><b>Teammate</b> Beat in Sync</p>
+            <h3 id="ev-vic">Victoria Virgen</h3>
+            <ul className="rc-ev__chips">
+              <li><b>Circuit fix</b>Clamping diodes and a 2.5 V bias protected the hardware.</li>
+              <li><b>Two-person pipeline</b>Fingertip to projection: heartbeats shown as waves.</li>
+              <li><b>Room design</b>Three light panels, blackout curtains, central seats.</li>
+              <li><b>Ring wearable</b>Built in response to participant feedback.</li>
+            </ul>
+            <p>She judged VR too ambitious for Beat in Sync and took the lead of that project. Our mentor, Yalcin Tur, supplied replacement parts and the survey behind the dance direction.</p>
+          </div>
+          <div className="rc-ev__vimg">
+            <FigImg src={bis("c-waves-d78463ca.jpg")} alt="Victoria's pulse-wave visuals projected as waves of color" cap="Victoria’s pulse-wave visuals." ar="4/3" />
           </div>
         </section>
       </div>

@@ -50,7 +50,7 @@ export function Context() {
       <Q n="5.2" q="What existing artistic, research or industry projects does your work respond to?" />
       <H>Explicitly</H>
       <div className="rc-cards">
-        <Card c={RED} t="Cuan’s choreorobotics: Breathless and AXIS">Reachoreo does at home and in VR what those pieces do on stage: a human and robots share one choreography, and the human body is the expressive source.</Card>
+        <Card c={RED} t="Dr. Catie Cuan’s choreorobotics: Breathless and AXIS">Reachoreo does at home and in VR what those pieces do on stage: a human and robots share one choreography, and the human body is the expressive source.</Card>
         <Card c={YEL} t="Wallace, Glette & Szorkovszky (2025)">“How can we make robot dance expressive and responsive?” (<i>Frontiers in Computer Science</i>). Our mentor Yalcin Tur gave us this survey before we pivoted. It was already in the Beat in Sync proposal, which shows dance was in my thinking from the start.</Card>
         <Card c={BLU} t="My own Encendido and the Reachoreo web app">A 76-second dance for two Reachy Minis and a human. The web app analyzes any song, tracks its real beats and generates robot choreography in the reachoreo.dance/1 format the game plays. One rule carried into everything: once the beat is in, the robots are never still.</Card>
         <Card c={SKY} t="HRI-EU’s reachy-vr-quest, by Chao Wang">Follow me is built on its mapping: your shoulder line turns Reachy’s body, your head moves its head, and your hand tilt moves its antennas. I extended it for dance, so crouching lowers the robot’s head.</Card>
@@ -91,7 +91,7 @@ export function Context() {
       <div className="rc-cols">
         <div>
           <H>Choreorobotics as method</H>
-          <p className="cs-p">I followed Cuan’s lead and treated every emotion and every song as a movement pattern. As I wrote in week 2: “Without legs, much of what makes a dancer look ‘in sync’ disappears.” So the rhythm had to live in head tilts, torso turns and antenna timing. Every robot in the game moves only within its real joint ranges and speeds: Stretch 3’s lift rises over a whole phrase instead of bouncing on every beat, because its real motors can’t do more, and a hidden coach plays slightly ahead so the companion robots land on the beat with the Reachys. Respect the machine’s body and its expressiveness follows.</p>
+          <p className="cs-p">I followed Dr. Catie Cuan’s lead and treated every emotion and every song as a movement pattern. As I wrote in week 2: “Without legs, much of what makes a dancer look ‘in sync’ disappears.” So the rhythm had to live in head tilts, torso turns and antenna timing. Every robot in the game moves only within its real joint ranges and speeds: Stretch 3’s lift rises over a whole phrase instead of bouncing on every beat, because its real motors can’t do more, and a hidden coach plays slightly ahead so the companion robots land on the beat with the Reachys. Respect the machine’s body and its expressiveness follows.</p>
         </div>
         <div>
           <H shape="sq">HRI through VR</H>

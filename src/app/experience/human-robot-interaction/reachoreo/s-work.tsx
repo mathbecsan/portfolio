@@ -172,7 +172,7 @@ const SESSIONS: PSession[] = [
 const ARG = [
   ["Dance is a right, not a reward for able bodies", "Scoring reads only the arms, and seated mode is a full game, not an easy mode. Someone in a wheelchair and someone standing play the same levels for the same score. The design says your body is enough as it is."],
   ["Exercise can come to you", "Everything happens inside a headset in your own room: the studio, the coach, the music and the partners. For someone who can’t get to a gym or a class, or who, like me during my medical leave, can’t leave a dorm room, the dance floor comes home. I set the installation in a domestic suite, not a stage, for the same reason."],
-  ["Exercise should feel like play, not therapy", "Rehab and fitness are often repetitive and lonely. Reachoreo borrows the mechanics of dance games (a coach, ratings, combos, Fever, songs you love) so that reaching, turning and lifting your arms feel like a performance, not a prescription. Older visitors coming back to try again, including Dr. Cuan’s mother three times, is the evidence I care about most."],
+  ["Exercise should feel like play, not therapy", "Rehab and fitness are often repetitive and lonely. Reachoreo borrows the mechanics of dance games (a coach, ratings, combos, Fever, songs you love) so that reaching, turning and lifting your arms feel like a performance, not a prescription. Older visitors coming back to try again, including Dr. Catie Cuan’s mother three times, is the evidence I care about most."],
   ["Limits are a choreographic language, not a failure", "Every robot moves only within its real joints. Reachy has no legs, so the rhythm moves into its head and antennas. A partner with a small body proves you can dance fully with what you have. I see the robot’s limits and the player’s as the same lesson."],
   ["Robots should be dance partners, not replacements", "Against the fear that robots and AI make us passive, Reachoreo makes the robot dependent on you. In Follow me, Reachy only moves when you move, in VR and in the real room. A person’s body, even seated or with limited mobility, can set a real machine in motion. If technology is going to change us, as Lanier warns, it should change us toward movement and toward each other."],
   ["Embodiment over conversation", "After my emotional-AI sessions showed that scripted words felt hollow, I removed speech completely. Robots earn connection through timing, posture and responsiveness, which is the core of choreorobotics."],
@@ -225,7 +225,7 @@ export function Work() {
         ]}
         notes="One player called it a workout. A teen loved watching her dad dance to Latin rhythms. Some children were reluctant to dance."
         surprise="Older adults and grandparents were the most eager to play. They tried their best to follow every move."
-        funFact="Dr. Cuan’s mother usually came back three times to play, and asked me in Spanish to set up more Latin music and dance moves in the game. I told her I felt a lot of pressure to make it enjoyable for her, since she is my professor’s mother."
+        funFact="Dr. Catie Cuan’s mother usually came back three times to play, and asked me in Spanish to set up more Latin music and dance moves in the game. I told her I felt a lot of pressure to make it enjoyable for her, since she is my professor’s mother."
       />
 
       <div id="playtests" className="rc-anchor" />

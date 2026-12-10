@@ -114,7 +114,7 @@ const RISKS: Risk[] = [
 const TENSION: TGroup[] = [
   { title: "Technical limits became art", short: "Limit → art", color: RED, arrow: "→", cards: [
     { who: "Reachy’s body", from: "No legs", to: "Head, torso, antennas", media: pic("s-14-reachy-dance", "Reachy Mini dancing with a head tilt and raised antennas"),
-      text: "My first dances looked mechanical. Following Dr. Cuan’s choreorobotics, I treated the body as a constraint, and the limit became the style." },
+      text: "My first dances looked mechanical. Following Dr. Catie Cuan’s choreorobotics, I treated the body as a constraint, and the limit became the style." },
     { who: "Real joint limits", from: "Real specs", to: "Honest dances", media: pic("s-20-stretch-3-dancing-with-the-player-hoover-tower", "Stretch 3 dancing beside the player at Hoover Tower"),
       text: "Every robot moves only within its real joints and speeds, rebuilt from URDFs and specs. Stretch’s dance is a Stretch dance." },
     { who: "Arms-only scoring", from: "Reliable tracking", to: "Seated play is full play", media: pic("n-exo-seated", "Illustration of a dancer in a wheelchair dancing with their arms"),
