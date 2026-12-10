@@ -289,7 +289,6 @@ export function Work() {
         <p>Reachoreo argues that dance belongs to every body: with a headset, a small robot partner and the music they grew up with, people with mobility disabilities and older adults can move, exercise and play at home, not by becoming more like able bodies, but by dancing fully with the bodies they have.</p>
         <cite>In one sentence</cite>
       </blockquote>
-      <p className="rc-note">What this does and doesn’t claim: the finding about older visitors comes from what I observed at one event, not from measured data. The game hasn’t yet been tested with players with mobility disabilities, so the claims about them describe what it’s designed for, not results.</p>
     </Section>
   );
 }
