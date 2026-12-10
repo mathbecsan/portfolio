@@ -1,55 +1,55 @@
-import type { ReactNode } from "react";
 import { FullVideo, Figure, Section } from "@/components/CaseStudy";
 import { Compare, Count, Gallery, MoveLibrary, Risks, type Move, type Shot } from "./Interactive";
 import { Hotspots } from "./Players";
 import { MEDIA } from "./media";
+import { ToolBoard, type ToolGroup } from "./Tools";
 import { BLU, Card, FigLoop, H, Q, RED, SKY, Voice, YEL, clip, css, m } from "./lib";
 
 /* 4. Technical & Artistic Choices — tools and why, constraints, risks, and where art and engineering met. */
 
 const ext = (href: string, label: string) => <a href={href} target="_blank" rel="noreferrer">{label} ↗</a>;
 
-const TOOLS: { t: string; c: string; items: [string, ReactNode][] }[] = [
-  { t: "Building the VR game", c: RED, items: [
-    ["Unity 6 (6000.3), Universal Render Pipeline", "The engine. It’s the standard for Meta Quest development, and Pollen Robotics’ own teleoperation work, Reachy2Teleoperation, is a Unity app: a proven path from headset to robot."],
-    ["Meta Quest 3 / 3S, Meta XR SDKs, OpenXR", "Tracks the body and hands without external sensors, so someone can play standing or seated, at home, with nothing but the headset."],
-    ["Meta Movement SDK", "Body tracking. Reads arms and torso so the game can score every beat and the Reachys can copy the player in Follow me."],
-    ["XR Interaction Toolkit, XR Hands, Input System", "The VR menus: big buttons, a pointer ray, controller buttons that trigger Reachy’s expressions, and hand tracking."],
-    ["ProBuilder", "The four Stanford places and the shared stage rig: dance mark, coach, mirror and two Reachy spots."],
-    ["Unity Recorder and the editor simulator", "Without a developer-mode headset for recording, I built a simulated player that dances in the editor exactly the way a real tracked body would, and recorded every gameplay video and screenshot with it."],
-    ["Unity MCP with Claude Code", "An AI coding assistant to cut down the time spent writing code by hand. Through Unity MCP it could inspect the scene, run checks and read errors in the editor. As one person with four days, I spent my own attention on design: the choreography, the feel of the feedback and how each robot should move."],
+const TOOLS: ToolGroup[] = [
+  { title: "The VR game", color: RED, tools: [
+    { name: "Unity 6 + URP", g: "cube", href: "https://unity.com", why: "The engine. Standard for Quest, and what Pollen’s own teleoperation app uses." },
+    { name: "Meta Quest 3 / 3S", g: "headset", href: "https://developers.meta.com/horizon/", why: "Body and hands tracked with no extra sensors." },
+    { name: "Meta Movement SDK", g: "body", href: "https://developers.meta.com/horizon/documentation/unity/move-overview/", why: "Reads arms and torso for scoring and Follow me." },
+    { name: "XR Interaction Toolkit", g: "pointer", href: "https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.0/manual/index.html", why: "Big VR buttons, pointer ray, hand tracking." },
+    { name: "ProBuilder", g: "blocks", href: "https://unity.com/features/probuilder", why: "The four Stanford places and the stage rig." },
+    { name: "Unity Recorder", g: "record", href: "https://docs.unity3d.com/Packages/com.unity.recorder@5.1/manual/index.html", why: "A simulated player recorded every gameplay video." },
+    { name: "Claude Code + Unity MCP", g: "spark", href: "https://github.com/CoplayDev/unity-mcp", why: "Less hand-coding, more time for choreography and feel." },
   ] },
-  { t: "Robots and their bodies", c: YEL, items: [
-    ["Pollen Robotics’ Reachy Mini SDK (reachy_mini)", "The real robot’s software. The game sends moves over its WebSocket API, through adb reverse on the headset’s USB cable, so the link works on any Wi-Fi."],
-    ["Pollen’s Reachy Mini model, emotions and dances libraries", "The Blender model by Clément Plays for the virtual Reachy; the emotions library for its 85 expressions and sounds; the dances library as a reference for how Reachy moves to music."],
-    ["Stretch 3", "From Hello Robot’s official URDF, with speeds from its stretch_body parameters."],
-    ["Sprout", "Made with TRELLIS, an image-to-3D tool, from Fauna Robotics’ published front and side views, then cut into 15 jointed links."],
-    ["gitamini", "From my own photo scan with the KIRI Engine app."],
-    ["Mirokai", "Built from simple shapes and matched to photos."],
-    ["Tripo3D", "Explored to generate 3D models of gita and Sprout from images."],
-    ["Blender and Python build scripts", "To turn each model into a light, rigged file the Quest can render smoothly."],
+  { title: "Robots", color: YEL, tools: [
+    { name: "Reachy Mini SDK", g: "robot", href: "https://github.com/pollen-robotics/reachy_mini", why: "Moves the real robot over its WebSocket API, via USB." },
+    { name: "Pollen’s emotions & dances", g: "smile", href: "https://github.com/pollen-robotics", why: "85 expressions and a reference for robot dance." },
+    { name: "Stretch 3", g: "arm", href: "https://hello-robot.com", why: "Hello Robot’s official model and speeds." },
+    { name: "Sprout + TRELLIS", g: "leaf", href: "https://github.com/microsoft/TRELLIS", why: "Image-to-3D from Fauna Robotics’ views, cut into 15 links." },
+    { name: "gitamini + KIRI Engine", g: "wheel", href: "https://www.kiriengine.app", why: "Scanned from my own photos." },
+    { name: "Mirokai", g: "shapes", href: "https://enchanted.tools", why: "Built from simple shapes, matched to photos." },
+    { name: "Tripo3D", g: "mesh", href: "https://www.tripo3d.ai", why: "Explored for image-to-3D models." },
+    { name: "Blender + Python", g: "cube", href: "https://www.blender.org", why: "Light, rigged models the Quest renders smoothly." },
   ] },
-  { t: "Dances, coach and music", c: BLU, items: [
-    ["Motion capture in the Human Motion Lab", "Mock-ups and demos of partner dancing with Stephanie Zao, plus datasets of Latin couple dances as references for the choreographies."],
-    ["Adobe Mixamo", "The coach’s character and its dance animations, chosen and sequenced from the motion-capture sessions and datasets to fit each style, from merengue to swing."],
-    ["Python with numpy and ffmpeg", "A song-analysis tool that finds each song’s beats, bars and sections, so the choreography and scoring land on the music."],
-    ["Music", "Kevin MacLeod’s tracks (CC BY 4.0), plus songs chosen for the cultural heart of the game, played in person but not published here."],
+  { title: "Dance & music", color: BLU, tools: [
+    { name: "Motion capture", g: "mocap", why: "Human Motion Lab sessions with Stephanie Zao, plus Latin couple-dance datasets." },
+    { name: "Adobe Mixamo", g: "figure", href: "https://www.mixamo.com", why: "The coach and its dances, sequenced per style." },
+    { name: "numpy + ffmpeg", g: "wave", href: "https://numpy.org", why: "Finds each song’s beats, bars and sections." },
+    { name: "Kevin MacLeod", g: "note", href: "https://incompetech.com", why: "Free music, CC BY 4.0." },
   ] },
-  { t: "The companion web app (the first Reachoreo)", c: SKY, items: [
-    ["Python", "To drive two real Reachy Minis on the beat."],
-    ["MediaPipe and OpenCV", "To track the dancer through a laptop camera and score the match."],
-    ["three.js, Vite and WebXR", "For the 3D rehearsal mode, which opens in VR or AR on a Quest."],
-    ["FastAPI", "To serve the dashboards and control room."],
+  { title: "The first web app", color: SKY, tools: [
+    { name: "Python", g: "code", href: "https://www.python.org", why: "Drives two real Reachy Minis on the beat." },
+    { name: "MediaPipe + OpenCV", g: "eye", href: "https://ai.google.dev/edge/mediapipe/solutions/guide", why: "Tracks a dancer through a laptop camera." },
+    { name: "three.js + WebXR", g: "globe", href: "https://threejs.org", why: "3D rehearsal that opens in VR or AR." },
+    { name: "FastAPI", g: "server", href: "https://fastapi.tiangolo.com", why: "Dashboards and the control room." },
   ] },
-  { t: "Beat in Sync and Emotional Reachy", c: RED, items: [
-    ["Pollen’s conversation app", "The starting point. I also studied Renka Ma’s talk_with_reachy, a research version built for adults with intellectual and developmental disabilities."],
-    ["ElevenLabs", "Reachy’s voice and conversational agent."],
-    ["Arduino heart-rate circuit", "Built with Victoria."],
+  { title: "Earlier studies", color: RED, tools: [
+    { name: "Pollen conversation app", g: "chat", href: "https://github.com/pollen-robotics/reachy_mini_conversation_app", why: "The start of Emotional Reachy; I also studied Renka Ma’s talk_with_reachy." },
+    { name: "ElevenLabs", g: "mic", href: "https://elevenlabs.io", why: "Reachy’s voice and conversational agent." },
+    { name: "Arduino", g: "heart", href: "https://www.arduino.cc", why: "A heart-rate circuit, built with Victoria." },
   ] },
-  { t: "Documentation and design", c: YEL, items: [
-    ["DaVinci Resolve", "Video editing."],
-    ["Figma", "Designing this portfolio website, which is built with Next.js and hosted on GitHub Pages."],
-    ["GitHub", "Version control, and publishing both repos."],
+  { title: "Documentation", color: YEL, tools: [
+    { name: "DaVinci Resolve", g: "film", href: "https://www.blackmagicdesign.com/products/davinciresolve", why: "Video editing." },
+    { name: "Figma", g: "pen", href: "https://www.figma.com", why: "Designed this site (Next.js on GitHub Pages)." },
+    { name: "GitHub", g: "branch", href: "https://github.com", why: "Version control and both public repos." },
   ] },
 ];
 
@@ -105,16 +105,8 @@ export function Technical() {
       <Count label="Technical & artistic choices" />
 
       <Q n="4.1" q="What tools, technologies and platforms did you use, and why?" />
-      <p className="cs-p rc-lead">I chose every tool for one reason: to get from an idea about dance to something a person could step into and play, fast enough to finish alone.</p>
-      <div className="rc-tools">
-        {TOOLS.map((g) => (
-          <details key={g.t} className="rc-tool" style={css({ "--c": g.c })} open={g.t === "Building the VR game"}>
-            <summary><span>{g.t}</span><small>{g.items.length} tools</small></summary>
-            <dl>{g.items.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
-          </details>
-        ))}
-      </div>
-      <p className="rc-hint" style={{ marginTop: 10 }}><span aria-hidden="true">▲</span>Open a group to see each tool and why I chose it.</p>
+      <p className="cs-p rc-lead">Every tool had one job: get from an idea about dance to something a person could play, fast enough to finish alone.</p>
+      <ToolBoard groups={TOOLS} />
 
       <H shape="sq">The coach’s move library</H>
       <p className="cs-p">Thirty Mixamo dances the coach draws from, chosen from the motion-capture sessions and dance datasets. Each level mixes the moves of its own style.</p>
