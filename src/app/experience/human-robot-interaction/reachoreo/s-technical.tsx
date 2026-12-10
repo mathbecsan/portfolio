@@ -3,11 +3,10 @@ import { Compare, Count, Gallery, MoveLibrary, Risks, type Move, type Shot } fro
 import { Hotspots } from "./Players";
 import { MEDIA } from "./media";
 import { ToolBoard, type ToolGroup } from "./Tools";
+import { StudiedPanel } from "./Studied";
 import { BLU, Card, FigLoop, H, Q, RED, SKY, Voice, YEL, clip, css, m } from "./lib";
 
 /* 4. Technical & Artistic Choices — tools and why, constraints, risks, and where art and engineering met. */
-
-const ext = (href: string, label: string) => <a href={href} target="_blank" rel="noreferrer">{label} ↗</a>;
 
 const TOOLS: ToolGroup[] = [
   { title: "The VR game", color: RED, tools: [
@@ -113,30 +112,33 @@ export function Technical() {
       <MoveLibrary moves={MOVES} />
       <p className="rc-note">Rendered for this page. The original Mixamo files stay out of the public repository.</p>
 
-      <H shape="tri">Projects I studied. I kept the mechanics of dance games, never their look</H>
-      <div className="rc-cards">
-        <Card c={RED} n="Commercial" t="Dance and fitness games">Just Dance VR, Les Mills XR Dance, Zumba VR and Persona 5: Dancing in Starlight taught me the core loop: a coach, move cues, ratings, combos and a results screen.</Card>
-        <Card c={YEL} n="Open source" t="VR dance games">
-          <ul>
-            <li>{ext("https://github.com/Takichiii/JustDanceRevolution", "Takichiii/JustDanceRevolution")}: a Unity VR game mixing Just Dance and Dance Dance Revolution;</li>
-            <li>{ext("https://github.com/r-Hifumi/new_dance", "r-Hifumi/new_dance")}: a simple VR dance game that scores movement from motion sensors;</li>
-            <li>{ext("https://github.com/scoutpred/DMXUVR", "scoutpred/DMXUVR")}: a Unity VR companion for the dance game Dance Maniax.</li>
-          </ul>
-          <p>These showed me how others structure scoring and timing in Unity.</p>
-        </Card>
-        <Card c={BLU} n="Reachy and dance" t="Robot choreography">
-          <ul>
-            <li>{ext("https://github.com/CharlesCNorton/reachy-dance", "CharlesCNorton/reachy-dance")}: beat-synced dancing for Reachy Mini, timing a robot’s moves to music;</li>
-            <li>{ext("https://github.com/pollen-robotics/reachy_mini_dances_library", "pollen-robotics/reachy_mini_dances_library")}: Reachy’s own movement vocabulary.</li>
-          </ul>
-        </Card>
-        <Card c={SKY} n="Teleoperation" t="Headset to robot">
-          <ul>
-            <li>{ext("https://github.com/pollen-robotics/Reachy2Teleoperation", "pollen-robotics/Reachy2Teleoperation")}: Pollen’s Unity app for teleoperating Reachy 2;</li>
-            <li>{ext("https://github.com/HRI-EU/reachy-vr-quest", "HRI-EU/reachy-vr-quest")}: the Honda Research Institute’s Quest-to-Reachy Mini work by Chao Wang, the basis of Follow me’s head and hand mapping.</li>
-          </ul>
-        </Card>
-      </div>
+      <StudiedPanel
+        title={<>Projects I studied. <span>I kept the mechanics of dance games, never their look.</span></>}
+        loop={["A coach to copy", "Move cues", "Ratings on the beat", "Combos", "A results screen"]}
+        tabs={[
+          { id: "games", label: "Dance & fitness games", color: RED,
+            note: "Short silent clips from my own research recordings, shown for study and commentary. The games and footage belong to their publishers.",
+            games: [
+              { name: "Just Dance VR", by: "Ubisoft", kept: "A coach to copy and cues on a track", clip: clip("x-ref-justdance"), alt: "Just Dance VR: dancers on a desert stage with move cues on a curved track" },
+              { name: "Les Mills XR Dance", by: "Les Mills · Odders Lab", kept: "Dance as a real workout, at home", clip: clip("x-ref-lesmills"), alt: "Les Mills XR Dance: a coach dancing on a neon stage" },
+              { name: "Zumba VR", by: "Zumba", kept: "The coach on a stage beside you", clip: clip("x-ref-zumba"), alt: "Zumba VR: a player in a headset following a coach on a colorful stage" },
+              { name: "Persona 5: Dancing in Starlight", by: "ATLUS", kept: "Ratings on every beat, and Will Power", clip: clip("x-ref-persona"), alt: "Persona 5 Dancing in Starlight: a character dancing to Will Power on a lit dance floor" },
+            ] },
+          { id: "oss", label: "Open-source VR games", color: YEL, repos: [
+            { repo: "Takichiii/JustDanceRevolution", href: "https://github.com/Takichiii/JustDanceRevolution", line: "Unity VR game mixing Just Dance and DDR.", kept: "Scoring structure" },
+            { repo: "r-Hifumi/new_dance", href: "https://github.com/r-Hifumi/new_dance", line: "Scores movement from motion sensors.", kept: "Movement scoring" },
+            { repo: "scoutpred/DMXUVR", href: "https://github.com/scoutpred/DMXUVR", line: "Unity VR companion for Dance Maniax.", kept: "Timing in Unity" },
+          ] },
+          { id: "robot", label: "Robot choreography", color: BLU, repos: [
+            { repo: "CharlesCNorton/reachy-dance", href: "https://github.com/CharlesCNorton/reachy-dance", line: "Beat-synced dancing for Reachy Mini.", kept: "Moves timed to music" },
+            { repo: "pollen-robotics/reachy_mini_dances_library", href: "https://github.com/pollen-robotics/reachy_mini_dances_library", line: "Reachy’s own movement vocabulary.", kept: "How Reachy dances" },
+          ] },
+          { id: "tele", label: "Teleoperation", color: SKY, repos: [
+            { repo: "pollen-robotics/Reachy2Teleoperation", href: "https://github.com/pollen-robotics/Reachy2Teleoperation", line: "Pollen’s Unity app for teleoperating Reachy 2.", kept: "Headset to robot in Unity" },
+            { repo: "HRI-EU/reachy-vr-quest", href: "https://github.com/HRI-EU/reachy-vr-quest", line: "Honda Research Institute’s Quest-to-Reachy Mini work by Chao Wang.", kept: "Follow me’s head and hand mapping" },
+          ] },
+        ]}
+      />
 
       <Q n="4.2" q="What constraints did you work within or against?" />
       <div className="rc-cards" style={css({ "--cols": 3 })}>
