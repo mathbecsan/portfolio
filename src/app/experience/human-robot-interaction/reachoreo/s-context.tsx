@@ -1,6 +1,40 @@
 import { Section } from "@/components/CaseStudy";
 import { Count } from "./Interactive";
+import { Shelf, type Reading } from "./Boards";
 import { BLU, Card, FigImg, H, Q, RED, SKY, YEL, css, m } from "./lib";
+
+const pic = (k: string, alt: string) => ({ src: m(k), alt });
+const vid = (k: string, alt: string) => ({ src: m(k), poster: m(`${k}-poster`), alt });
+
+const READINGS: Reading[] = [
+  { id: "cuan", color: RED, author: "Dr. Catie Cuan", title: "Choreorobotics", media: pic("s-14-reachy-dance", "Reachy Mini dancing with a head tilt and raised antennas"),
+    source: <>“Dancing with Robots,” <i>Scientific American</i> (2021) · <i>Breathless</i> (Cuan, Qiu, Ganti &amp; Goldberg, ISRR 2024) · AXIS Dance Company · Ken Goldberg’s lecture, Oct 28</>,
+    why: "The main inspiration. She began after her father’s stroke, wanting machines that make people feel empowered, not afraid.",
+    points: ["People notice how a robot moves before anything else.", "The whole robot can be the interface: gesture, teleoperate, puppet.", "Turning human motion into robot input is a choreographic problem.", <span key="axis">With AXIS, choreorobotics is also about <b>who gets to dance</b>.</span>],
+    quote: "If emotion can’t come through the face, it has to live in timing, posture, and the quality of movement.", quoteBy: "My second check-in",
+    mediaCap: "Reachy’s rhythm lives in head tilts, torso turns and antenna timing." },
+  { id: "flow", color: YEL, author: "Banfield & Burgess", title: "Flow as Embodied Knowing", media: pic("n-exo-seated", "Illustration of a dancer in a wheelchair, then standing with support at a barre"),
+    source: <>2013 · abstract and pp. 60–61, 64–65, 77–78, 84</>,
+    why: "The theory behind my pivot: flow is built in activity, through the body, not by ordering the mind.",
+    points: ["Tools become part of the body, like a pencil or a gouge.", "Every artist’s flow is limited by the body: pain, tiredness, allergies.", "So flow must be designed around the body’s limits."],
+    mediaCap: "Seated play and calibration: flow designed for the body you have." },
+  { id: "sontag", color: BLU, author: "Susan Sontag", title: "On Style", media: pic("s-01-how-to-play", "The How to play screen, teaching counts and moves"),
+    source: <>1965 · p. 2 ¶2 and ¶5; p. 4, Merce Cunningham’s <i>Winterbranch</i></>,
+    why: "Why the Beat in Sync conversations fell flat: emotion in art comes from form, not from saying emotional things.",
+    points: ["Art is an experience, not a statement.", "Art can’t seduce without the viewer’s complicity.", "A work becomes clear through repetition and redundancy."],
+    mediaCap: "The game teaches the way dance does: counts, phrases and repeated moves." },
+  { id: "lanier", color: SKY, author: "Jaron Lanier", title: "Tools, not creatures", media: pic("s-14-reachy-happy", "Reachy Mini reacting happily to the player’s dancing"),
+    source: <>“Mindless Thought Experiments” · “Your A.I. Lover Will Change You,” <i>New Yorker</i> (Mar 2025, pp. 17–18) · NYT op-ed (Nov 9, 2026, pp. 4, 8) · guest lecture, Nov 11</>,
+    why: "A warning against robots that pretend to be people, and a case for keeping the human in charge.",
+    points: ["If you can’t tell human from machine, maybe the human became more machine-like.", "Calling software “intelligent” adds nothing functional.", "The best moment in VR is taking the headset off.", "Build “tools not creatures,” with the human “in the driver’s seat.”"],
+    mediaCap: "Reachy is a dance partner that reacts to you, not a creature that pretends to understand you." },
+  { id: "abumrad", color: RED, author: "Jad Abumrad", title: "Gut Wrench & Gut Churn", media: vid("g13-follow", "Follow me: both Reachys copy the player’s head and hands"),
+    source: <>Transom, sec. 1 · TED talk</>,
+    why: "Words for the weeks around the split: direction comes from small, unplanned signals.",
+    points: ["The dread of not knowing has a name: gut churn.", "Change can be recognized, not planned."],
+    quote: "A pointing arrow; placed there by your future self, that says, ‘Follow me.’", quoteBy: "Jad Abumrad, Transom",
+    mediaCap: "Follow me became the name of Reachoreo’s teleoperation mode." },
+];
 
 /* 5. Intellectual & Artistic Context — readings, projects responded to, the argument and why now, course themes. */
 
@@ -10,39 +44,8 @@ export function Context() {
       <Count label="Intellectual & artistic context" tone="light" />
 
       <Q n="5.1" q="Which course readings, artworks or research most significantly shaped your thinking?" />
-      <ul className="rc-refs">
-        <li style={css({ "--c": RED })}>
-          <b>Dr. Catie Cuan, choreorobotics: the main inspiration</b>
-          <p>In “Dancing with Robots” (<i>Scientific American</i>, 2021) she traces the field to her father’s stroke: the machines around him felt frightening and out of reach, and she wanted machines to make people feel empowered instead. Three of her points became design rules for Reachoreo:</p>
-          <ul>
-            <li>People notice how a robot moves before anything else.</li>
-            <li>The whole robot can be the interface: gesturing at a robot, teleoperating it and puppeting it.</li>
-            <li>Turning human motion into robot inputs is a choreographic problem, not only a technical one.</li>
-          </ul>
-          <p>In my second check-in I wrote that her work “helped me see Reachy’s limited facial expression as a design constraint rather than a shortcoming. If emotion can’t come through the face, it has to live in timing, posture, and the quality of movement.” <i>Breathless</i>, her eight-hour duet with a UR5e arm (Cuan, Qiu, Ganti and Goldberg, ISRR 2024), showed me that human dance can be broken into sine-wave motions at each joint and replayed by a machine, and that the piece’s power comes from setting the expressive human body against the precise robot. Ken Goldberg’s guest lecture on Oct 28 made that real for me. Her work with AXIS Dance Company, an ensemble of disabled, non-disabled, d/Deaf and neurodiverse dancers presented by Stanford Live, showed me that choreorobotics can be about who gets to dance.</p>
-        </li>
-        <li style={css({ "--c": YEL })}>
-          <b>Banfield &amp; Burgess, “Flow as Embodied Knowing” (2013)</b>
-          <p>The theory for my pivot. The authors redefine flow as optimal precognitive engagement with the world: meaning is built in activity, not by ordering the contents of the mind (abstract, pp. 60–61; pp. 64–65). They describe tools that become part of the body, like Katherine’s pencil and Richard’s gouge (pp. 77–78), and note that every artist’s flow is limited by the body, through pain, tiredness and allergies (p. 84). For a game built for people whose bodies limit them, that matters: flow has to be designed around the body’s limits, not in spite of them.</p>
-        </li>
-        <li style={css({ "--c": BLU })}>
-          <b>Susan Sontag, “On Style” (1965)</b>
-          <p>Art is an experience, not a statement, and art can’t seduce without the viewer’s complicity (p. 2, ¶2 and ¶5). That described exactly why my Beat in Sync conversations failed: Reachy was trying to say emotional things, but emotion in art comes from form. Her closing example is Merce Cunningham’s <i>Winterbranch</i>, where a work becomes intelligible through repetition and redundancy (p. 4). That is how a dance game teaches: through counts, phrases and repeated moves.</p>
-        </li>
-        <li style={css({ "--c": SKY })}>
-          <b>Jaron Lanier: three pieces, plus his Nov 11 guest lecture</b>
-          <ul>
-            <li>In “Mindless Thought Experiments” (Thought Experiment #2), he flips the Turing Test: if you can’t tell the human from the machine, maybe the human has become more computer-like.</li>
-            <li>In Part 3 of the same essay, he argues that calling software “intelligent” brings no functional gain.</li>
-            <li>In “Your A.I. Lover Will Change You” (<i>New Yorker</i>, Mar 2025, pp. 17–18), he says the best moment in VR is taking the headset off and seeing the world fresh.</li>
-            <li>In his NYT op-ed (Nov 9, 2026, p. 4 and p. 8), he argues for “tools not creatures,” with the human kept “in the driver’s seat.”</li>
-          </ul>
-        </li>
-        <li style={css({ "--c": RED })}>
-          <b>Jad Abumrad, “Gut Wrench” and “Gut Churn”</b>
-          <p>Words for the weeks around the split. His essay describes Radiolab’s direction coming from small, unplanned signals: “A pointing arrow; placed there by your future self, that says, ‘Follow me.’” (Transom, sec. 1). Follow me is the name of Reachoreo’s teleoperation mode.</p>
-        </li>
-      </ul>
+      <p className="rc-hint"><span aria-hidden="true">▲</span>Pick a reading from the shelf to see what I took from it, and where it shows up in the game.</p>
+      <Shelf items={READINGS} />
 
       <Q n="5.2" q="What existing artistic, research or industry projects does your work respond to?" />
       <H>Explicitly</H>

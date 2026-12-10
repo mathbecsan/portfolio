@@ -1,11 +1,12 @@
 import { Section } from "@/components/CaseStudy";
-import { Compare, Count, Gallery, MoveLibrary, Risks, type Move, type Shot } from "./Interactive";
+import { Compare, Count, Gallery, MoveLibrary, type Move, type Shot } from "./Interactive";
+import { RiskBoard, TensionBoard, type Med, type Risk, type TGroup } from "./Boards";
 import { Hotspots, Loop } from "./Players";
 import { Player } from "./Crew";
 import { MEDIA } from "./media";
 import { ToolBoard, type ToolGroup } from "./Tools";
 import { StudiedPanel } from "./Studied";
-import { BLU, Card, H, Q, RED, SKY, Voice, YEL, clip, css, m } from "./lib";
+import { BLU, Card, H, Q, RED, SKY, YEL, clip, css, m } from "./lib";
 
 /* 4. Technical & Artistic Choices — tools and why, constraints, risks, and where art and engineering met. */
 
@@ -89,12 +90,54 @@ const DORM: Shot[] = [
 const ROOM: Shot[] = ["Before: the empty suite", "Glass: a mannequin and the stripes", "Corridor: the glass wall from outside", "Play area: rug, sofa and desk", "TV: the live view for the audience", "Stage: the play area facing Reachy"]
   .map((c, i) => ({ src: m(`r-room-${i + 1}`), alt: `The real installation in the SRC domestic suite. ${c}`, caption: c, group: "As built" }));
 
-const RISKS = [
-  { t: "Doing everything myself", cost: "After the split I was the designer, developer, choreographer, researcher, set designer, technician and host. No one to debug with, no one to cover a failure while I talked with visitors, and four days with very little sleep.", reward: "A project that is entirely mine, rooted in my family’s dances, my body and my beliefs. And the discovery that I could lead a whole piece from idea to gallery." },
-  { t: "One source for everything: my laptop", cost: "The game, the physical Reachy, the headset link, the projector and the TV all ran through my computer: a single point of failure. When something went wrong live, I couldn’t tell quickly whether it was the robot, the headset, the cable or the display.", reward: "When the TV failed, I could connect the projection to my own computer and still show the dance. Having one source meant I could improvise." },
-  { t: "The headset as the main way the work reaches people", cost: "Only one person can play at a time. Setup takes time, some visitors hesitate to put on a headset, and the audience depends on a working display to see the dance.", reward: "The most immersive version of the idea: inside the dance, at Hoover Tower or the SRC studio, with a coach and two Reachys beside you. The people most drawn to it were grandparents, who tried their best to follow every move." },
-  { t: "A live physical robot", cost: "Sometimes Reachy didn’t move when it should have, especially in “Freestyle with Reachy.” In a piece about a robot responding to you, a frozen robot is the worst failure.", reward: "When it worked, visitors looked up from the headset and saw a real machine moving because of their body. That moment is the core of my argument." },
-  { t: "VR teleoperation itself, from week 8", cost: "The biggest departure from Beat in Sync, one reason Victoria and I split: a hard conversation and a new project with very little time.", reward: "Follow me, where the player becomes Reachy’s choreographer, and the whole direction of Reachoreo." },
+const vid = (k: string, alt: string): Med => ({ src: m(k), poster: m(`${k}-poster`), alt });
+const pic = (k: string, alt: string): Med => ({ src: m(k), alt });
+
+const RISKS: Risk[] = [
+  { t: "Doing everything myself", color: RED, media: vid("e-room-setup", "Animated walkthrough of setting up the suite alone: rug, desk, Reachy and cables"),
+    cost: "Designer, developer, choreographer, set builder, technician and host at once. No one to debug with, and four days with little sleep.",
+    reward: "A project that is fully mine, rooted in my family’s dances, and proof that I can lead a piece from idea to gallery." },
+  { t: "One laptop runs everything", color: YEL, media: pic("r-dorm-reachy-workspace-cable-routing-1", "Render of Reachy’s workspace with every cable running to one laptop"),
+    cost: "Game, robot, headset, projector and TV all ran through one computer: a single point of failure that was hard to debug live.",
+    reward: "When the TV failed, I sent the projection from my own laptop, and the dance stayed visible." },
+  { t: "The headset as the way in", color: BLU, media: vid("t2-b", "A playtester in a headset warming up with the coach on the rug"),
+    cost: "One player at a time, slow setup, some visitors shy of headsets, and an audience that depends on a working display.",
+    reward: "The most immersive version: inside the dance with a coach and two Reachys. Grandparents were the most drawn to it." },
+  { t: "A live physical robot", color: RED, media: vid("x-real-reachy-loop", "A real Reachy Mini moving on a table in time with the player"),
+    cost: "Sometimes Reachy froze, especially in Freestyle. In a piece about a robot that answers you, that is the worst failure.",
+    reward: "When it worked, players looked up from the headset and saw a real machine moving because of their body." },
+  { t: "VR teleoperation, from week 8", color: SKY, media: vid("g13-follow", "Follow me: both Reachys copy the player’s head and hands"),
+    cost: "The biggest departure from Beat in Sync: a hard conversation, a split, and very little time.",
+    reward: "Follow me, where the player becomes Reachy’s choreographer, and the whole direction of Reachoreo." },
+];
+
+const TENSION: TGroup[] = [
+  { title: "Technical limits became art", short: "Limit → art", color: RED, arrow: "→", cards: [
+    { who: "Reachy’s body", from: "No legs", to: "Head, torso, antennas", media: pic("s-14-reachy-dance", "Reachy Mini dancing with a head tilt and raised antennas"),
+      text: "My first dances looked mechanical. Following Dr. Cuan’s choreorobotics, I treated the body as a constraint, and the limit became the style." },
+    { who: "Real joint limits", from: "Real specs", to: "Honest dances", media: pic("s-20-stretch-3-dancing-with-the-player-hoover-tower", "Stretch 3 dancing beside the player at Hoover Tower"),
+      text: "Every robot moves only within its real joints and speeds, rebuilt from URDFs and specs. Stretch’s dance is a Stretch dance." },
+    { who: "Arms-only scoring", from: "Reliable tracking", to: "Seated play is full play", media: pic("n-exo-seated", "Illustration of a dancer in a wheelchair dancing with their arms"),
+      text: "Arms are what the headset tracks best. That choice means a seated player and a standing one dance the same levels for the same score." },
+  ] },
+  { title: "Art pushed the technology", short: "Art → tech", color: YEL, arrow: "→", cards: [
+    { who: "Removing Reachy’s speech", from: "Emotion is movement", to: "No speech at all", media: vid("er-screen", "The Emotional Reachy control room during a conversation session"),
+      text: "Speech was fragile: split replies, swallowed words, Reachy hearing itself, slow answers. I removed it and built around what felt alive." },
+    { who: "Cultural music", from: "My family’s dances", to: "A song-analysis tool", media: pic("i-dance-merengue", "A couple dancing merengue"),
+      text: "Merengue, samba and salsa at the heart of the game meant building a tool to analyze songs and choreograph each level to its music." },
+    { who: "Real places at Stanford", from: "Places you know", to: "One shared stage rig", media: pic("s-17-place-hoover-tower", "The Hoover Tower place in the game"),
+      text: "Four real places share one rig, so each has the same dance mark, coach, mirror and Reachy spots." },
+  ] },
+  { title: "Moments of real tension", short: "Tension", color: BLU, arrow: "↔", cards: [
+    { who: "Ambition vs. time", from: "8 styles, 4 modes, 5 robots", to: "4 days", media: vid("g18-crew", "The companion robots dancing together with the player"),
+      text: "A simulated player and AI-assisted coding made it fit. The robot link was the least tested part, and it is what failed at the gallery." },
+    { who: "Immersion vs. sharing", from: "A private headset", to: "A social dance", media: pic("r-room-5", "The live view of the player’s headset on the TV in the suite"),
+      text: "The glass room and a live view on the TV shared the dance. When the TV failed, projecting on the curtains kept it visible but darkened the room." },
+    { who: "Real robot vs. reliability", from: "A real machine", to: "One that might not move", media: pic("s-13-follow-me-reachy-close-reachy-mini", "Close-up of Reachy Mini copying the player in Follow me"),
+      text: "A virtual Reachy always moves; a physical one might not. I chose the real robot, and would again, with a sturdier link." },
+    { who: "Authenticity in teleoperation", from: "A hidden puppeteer", to: "A visible player", media: pic("s-13-follow-me-wide", "Follow me: the player and both Reachys moving together"),
+      text: "A hidden performer behind Reachy raised Pendergrast’s and Lanier’s warning about hidden human work. Follow me puts the puppeteer in plain sight." },
+  ] },
 ];
 
 export function Technical() {
@@ -202,31 +245,13 @@ export function Technical() {
       </div>
 
       <Q n="4.3" q="What risks did you take? What was the cost and reward of each?" />
-      <p className="rc-hint"><span aria-hidden="true">▲</span>Flip all five between what each risk cost and what it gave back.</p>
-      <Risks items={RISKS} />
+      <p className="rc-hint"><span aria-hidden="true">▲</span>Pick a risk to see what it cost and what it gave back.</p>
+      <RiskBoard items={RISKS} />
 
       <Q n="4.4" q="How did technical and artistic concerns interact? Were there moments of tension?" />
-      <p className="cs-p">In Reachoreo, technical and artistic concerns were rarely separate. Almost every artistic choice had a technical cause, and almost every technical limit became an artistic decision. Sometimes they worked together; sometimes they pulled against each other.</p>
-      <H>Where technical limits became art</H>
-      <div className="rc-voices">
-        <Voice c={RED} who="Reachy’s body">Reachy has no legs, so it can’t reproduce human footwork. When my first dances looked mechanical, I faced a real tension: abandon dance with Reachy, or redesign what dance means for this body. Following Dr. Cuan’s choreorobotics, I treated the body as a choreographic constraint. The limit became the style, and my answer to Jussi Ängeslevä’s question at the gallery.</Voice>
-        <Voice c={RED} who="Real joint limits">Making every robot, virtual or physical, move only within its real joints and speeds meant rebuilding each model from URDFs, scans and published specs. Artistically, it made each robot’s dance honest. Stretch’s dance is a Stretch dance, not a human dance pasted on a robot.</Voice>
-        <Voice c={RED} who="Arms-only scoring">It began as a technical decision: arms are what headset body tracking reads most reliably, and it was achievable in four days. It became the game’s most important artistic and ethical choice: seated play is the full game, so a person in a wheelchair and a person standing dance the same levels for the same score.</Voice>
-      </div>
-      <H shape="sq">Where art pushed the technology</H>
-      <div className="rc-voices">
-        <Voice c={YEL} who="Removing Reachy’s speech">After November 17, conversation was technically fragile: tool-call gestures split replies, the model put tags around real words, the microphone heard Reachy’s own voice, and latency broke every emotional moment. The artistic lesson, that emotion lives in movement, gave me a reason to remove speech completely. Instead of fixing a broken pipeline, I redesigned the work around what felt alive.</Voice>
-        <Voice c={YEL} who="Cultural music">I wanted merengue, samba and salsa at the heart of the game because they’re my family’s dances. That forced me to build a song-analysis tool and choreograph every level to its music. The technology followed the culture.</Voice>
-        <Voice c={YEL} who="Real places at Stanford">I wanted players to dance somewhere they know. That meant building four places on one shared stage rig, so every place has the same dance mark, coach, mirror and Reachy spots.</Voice>
-      </div>
-      <H shape="tri">Moments of real tension</H>
-      <div className="rc-voices">
-        <Voice c={SKY} who="Ambition against time">Eight dance styles, four ways to play, four places, five kinds of robots and a live physical Reachy, in four days. I made it work with a simulated player and AI-assisted coding. Even so, the robot link was the least tested part of the system, and it’s exactly what failed at the gallery.</Voice>
-        <Voice c={SKY} who="Immersion against sharing">The deepest immersion lives in a headset, but a headset is private and dancing is social. The glass room and a live display of the player’s view were the answer, and they depended on a TV and projector that failed in the moment. Projecting onto the curtains kept the dance visible but darkened a room I’d designed to feel open.</Voice>
-        <Voice c={SKY} who="The physical robot against reliability">A virtual Reachy always moves when it should; a physical one might not. Artistically, the physical robot is the point: a person’s body moving a real machine. I chose the artistic value and accepted the risk, and I’d make the same choice again, with a sturdier link.</Voice>
-        <Voice c={SKY} who="Authenticity in teleoperation">My first idea put a hidden human performer behind Reachy. It worked technically, but raised the question Pendergrast and Lanier warn about: a robot’s “life” being hidden human work. Follow me resolves it by making the player the visible performer: teleoperation in plain sight.</Voice>
-      </div>
-      <p className="rc-callout">The tension between the technical and the artistic didn’t weaken the work; it shaped it. Reachy’s body, the four days, the borrowed headset, the last-minute room and my own body all shaped Reachoreo into what it argues: you can dance fully with the body you have.</p>
+      <p className="cs-p rc-lead">They were rarely separate: almost every artistic choice had a technical cause, and almost every technical limit became an artistic decision.</p>
+      <TensionBoard groups={TENSION}
+        close="The tension didn’t weaken the work; it shaped it. Reachy’s body, the four days, the borrowed headset, the last-minute room and my own body all argue the same thing: you can dance fully with the body you have." />
     </Section>
   );
 }

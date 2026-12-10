@@ -1,5 +1,6 @@
 import { Section } from "@/components/CaseStudy";
 import { Count } from "./Interactive";
+import { Loop } from "./Players";
 import { BLU, Card, FigImg, H, Q, RED, SKY, YEL, bis, css, m } from "./lib";
 
 /* 6. Collaboration & Contribution — who did what, how I grew, norms, tensions, what I'd change, evaluation. */
@@ -132,22 +133,52 @@ export function Collaboration() {
       </ol>
 
       <Q n="6.6" q="How would you evaluate your team members’ work?" />
-      <div className="rc-split">
-        <div>
-          <p className="cs-p">Victoria did strong, careful work:</p>
-          <ul className="cs-list">
-            <li><b>The circuit fix.</b> The clamping diodes and 2.5 V bias protected our hardware.</li>
-            <li><b>The pipeline.</b> Expanding it to two people, from fingertip to projection, made the mid-point review work: guests saw their heartbeats as waves on the big screen.</li>
-            <li><b>The room design.</b> Three light panels, one per heartbeat and one where they meet, with blackout curtains and seats in the middle: thoughtful experience design.</li>
-            <li><b>The ring wearable.</b> It answered our participants’ feedback directly.</li>
-          </ul>
-          <p className="cs-p">Victoria’s call that VR was too ambitious for Beat in Sync was a sound scope judgment, even though I chose to pursue it on my own. She then took the lead of Beat in Sync. Our mentor, Yalcin Tur, was consistently generous, from finding replacement parts to pointing us to the research that shaped the dance direction.</p>
-        </div>
-        <div className="rc-grid rc-grid--keep2" style={css({ "--cols": 2 })}>
-          <FigImg src={bis("c-waves-d78463ca.jpg")} alt="Victoria's pulse-wave visuals projected as waves of color" cap="Victoria’s pulse-wave visuals." ar="4/3" />
-          <FigImg src={bis("c-sketch-56dcc81c.jpg")} alt="Early sketch of the Beat in Sync room" cap="An early Beat in Sync sketch." ar="4/3" />
-          <div style={{ gridColumn: "1 / -1" }}><FigImg src={m("deck-04")} alt="Presentation slide: where it started, human dance" cap="From the final presentation: where it started." ar="16/9" /></div>
-        </div>
+      <div className="rc-ev">
+        <section className="rc-ev__vic" aria-labelledby="ev-vic">
+          <div className="rc-ev__vtxt">
+            <p className="rc-ev__k"><b>Teammate</b> Beat in Sync</p>
+            <h3 id="ev-vic">Victoria Virgen, a generous and careful partner</h3>
+            <p>Working with Victoria was a real pleasure. She was thoughtful, kind and precise, and Beat in Sync is better because of her:</p>
+            <ul className="rc-ev__chips">
+              <li><b>Circuit fix</b>Clamping diodes and a 2.5 V bias kept our hardware safe.</li>
+              <li><b>Two-person pipeline</b>From fingertip to projection: guests saw their heartbeats as waves.</li>
+              <li><b>Room design</b>Three light panels, blackout curtains and seats in the middle.</li>
+              <li><b>Ring wearable</b>A direct answer to our participants’ feedback.</li>
+            </ul>
+            <p>Her call that VR was too ambitious for Beat in Sync was a sound scope judgment, and she went on to lead it. Our mentor, Yalcin Tur, was generous throughout, from replacement parts to the research that shaped the dance direction.</p>
+          </div>
+          <div className="rc-ev__vimg">
+            <FigImg src={bis("c-waves-d78463ca.jpg")} alt="Victoria's pulse-wave visuals projected as waves of color" cap="Victoria’s pulse-wave visuals." ar="4/3" />
+            <FigImg src={bis("c-sketch-56dcc81c.jpg")} alt="Early sketch of the Beat in Sync room" cap="An early Beat in Sync sketch." ar="4/3" />
+          </div>
+        </section>
+
+        <section className="rc-ev__me" aria-labelledby="ev-me">
+          <p className="rc-ev__k"><b>Self-evaluation</b> Mathias, on Reachoreo</p>
+          <h3 id="ev-me">A quarter of prototypes, then a whole game in four days, alone</h3>
+          <p className="rc-ev__lead">Reachoreo didn’t come from nowhere. Every prototype I built over the quarter fed it, and after the split I carried all of it into one piece for the showcase.</p>
+          <ol className="rc-ev__path">
+            <li style={css({ "--c": YEL })}><div className="rc-ev__m"><Loop src={m("enc-everything")} poster={m("enc-everything-poster")} fit="cover" label="Encendido: a dance for two Reachy Minis and a human, with both robots' cameras" /></div><span>Prototype 1</span><b>Encendido and the web app</b><p>A dance for two Reachys, and a tool that turns any song into robot choreography.</p></li>
+            <li style={css({ "--c": RED })}><div className="rc-ev__m"><Loop src={m("er-vid")} poster={m("er-vid-poster")} fit="cover" label="The Emotional Reachy control room running a session" /></div><span>Prototype 2</span><b>Emotional Reachy</b><p>The Beat in Sync control room: personalities, voice, sensors and a hardware check.</p></li>
+            <li style={css({ "--c": BLU })}><div className="rc-ev__m"><Loop src={bis("c2-vr-freestyle-e816ac1c.mp4")} poster={bis("c2-vr-freestyle-poster-671361a2.jpg")} fit="cover" label="The first Unity freestyle prototype" /></div><span>Prototype 3</span><b>The first VR freestyle</b><p>A rough Unity test of a body driving a robot’s body.</p></li>
+            <li style={css({ "--c": SKY })}><div className="rc-ev__m"><Loop src={m("g18-crew")} poster={m("g18-crew-poster")} fit="cover" label="Reachoreo: the player dancing with Reachys and companion robots" /></div><span>Showcase</span><b>Reachoreo</b><p>A full VR dance game with a real Reachy, built and installed in four days.</p></li>
+          </ol>
+          <div className="rc-ev__grid">
+            <div className="rc-ev__roles">
+              <h4>Every role, one person</h4>
+              <ul>{["Designer", "Developer", "Choreographer", "Researcher", "Set designer", "Technician", "Host"].map((r) => <li key={r}>{r}</li>)}</ul>
+            </div>
+            <ul className="rc-ev__nums" aria-label="What I built for the showcase">
+              <li><b>8</b>dance styles</li><li><b>4</b>ways to play</li><li><b>4</b>Stanford places</li>
+              <li><b>5</b>kinds of robots</li><li><b>30</b>coach dances</li><li><b>4</b>days</li>
+            </ul>
+          </div>
+          <div className="rc-ev__grade">
+            <p className="rc-ev__gk">How I’d grade myself</p>
+            <p>I’m proud of this. I designed, built, choreographed, installed and hosted Reachoreo by myself, while managing a mobility disability and medical appointments that limited how much I could work each day. The room changed two days before, the robot link was fragile, and some nights were very short, and I still pulled it off: Reachoreo was there at the showcase, and people danced. Well done, Mathias.</p>
+            <p className="rc-ev__fix"><b>Next time</b> Test the robot link earlier, ask for help sooner, and pace myself.</p>
+          </div>
+        </section>
       </div>
     </Section>
   );
