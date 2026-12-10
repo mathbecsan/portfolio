@@ -85,7 +85,6 @@ const SHOTS: Shot[] = [
   sh("s-01-how-to-play", "How to play, readable inside the headset", "Menus"),
   sh("s-01-settings", "Settings: place, robots, standing or seated, coach view, count-in and audio", "Menus"),
   sh("s-02-song-selection", "The song library, sorted by genre", "Menus"),
-  sh("s-02-latin-songs", "Filtering the library by genre", "Menus"),
   sh("s-02-favorites", "Hearts keep favourite songs one tap away", "Menus"),
   sh("s-15-pause-screen", "Pause, with volume and a way out", "Menus"),
   sh("s-15-resume-countdown", "Resuming always counts 3-2-1 first", "Menus"),
@@ -112,7 +111,7 @@ const SHOTS: Shot[] = [
     ["s-22-mcmurtry-building-first-person", "McMurtry Building, headset view"], ["s-22-mcmurtry-building-companions-wide", "McMurtry with gitamini, wide"], ["s-22-mcmurtry-building-companions-side", "McMurtry, side"],
     ["s-22-gitamini-close-mcmurtry-building", "gitamini at McMurtry"], ["s-22-gitamini-dancing-with-the-player-mcmurtry-building", "gitamini dancing with the player"],
   ].map(([k, c]) => sh(k, c, "Places & crew")),
-  ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => sh(`s-23-full-song-notanico-merengue-moment-${n}`, `Full merengue run, moment ${n} of 10`, "Full song")),
+  ...[1, 2, 3, 5, 6, 8, 9, 10].map((n, i) => sh(`s-23-full-song-notanico-merengue-moment-${n}`, `Full merengue run, moment ${i + 1} of 8`, "Full song")),
   sh("s-23-full-song-notanico-merengue-results", "The end of the run: “In perfect sync!”", "Full song"),
 ];
 
@@ -274,7 +273,7 @@ export function Work() {
       <Q n="2.4" q="Images, video stills, screenshots and documentation" />
       <p className="cs-p">Every screen of the game. Gameplay was recorded in the game’s simulator with a simulated player; the ratings, combos and robot responses are the game reacting live, not edited in. The room, headset and robot footage on this page is real.</p>
       <p className="rc-hint"><span aria-hidden="true">▲</span>Choose a set, then open any image. Arrow keys move through the viewer; Esc closes it.</p>
-      <Gallery shots={SHOTS} groups={["Menus", "Levels", "Modes & moods", "Places & crew", "Full song"]} />
+      <div className="rc-gal--three"><Gallery shots={SHOTS} cols={3} groups={["Menus", "Levels", "Modes & moods", "Places & crew", "Full song"]} /></div>
 
       {/* 2.5 */}
       <Q n="2.5" q="Your project is not neutral: what argument does it make?" />

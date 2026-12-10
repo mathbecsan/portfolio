@@ -482,4 +482,8 @@ export const RC_CSS2 = `
   }
   @media (max-width: 640px) { .rc-tx__clips { grid-template-columns: minmax(0, 1fr); } .rc-tx__top { flex-direction: column; } }
 
+  /* 2.4 gallery: three columns at every width, so every set (9, 15, 9, 27, 9) fills its rows */
+  .rc-gal--three .rc-gal__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 600px) { .rc-gal--three .rc-gal__grid { gap: 8px; } .rc-gal--three .rc-gal__grid span { font-size: 11.5px; line-height: 1.3; } }
+
 `;
