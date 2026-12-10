@@ -460,14 +460,13 @@ export const RC_CSS2 = `
   .rc-tx__clips h4 { display: flex; align-items: center; gap: 12px; margin: 0 0 6px; font: 800 clamp(20px, 2vw, 30px)/1.1 var(--font-body); letter-spacing: -0.025em; }
   .rc-tx__clips h4 i { flex: none; width: 0.7em; height: 0.9em; background: var(--c); }
   .rc-tx__line { margin: 0; font: 400 clamp(14.5px, 1.25vw, 17px)/1.45 var(--font-body); }
-  .rc-tx__foot { grid-column: 1 / -1; padding: 0 clamp(20px, 3vw, 40px) clamp(20px, 3vw, 36px); }
-  .rc-tx__roles { list-style: none; margin: 0; padding: clamp(18px, 2.2vw, 26px) 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
-  .rc-tx__roles li { display: flex; gap: 14px; padding: 0 clamp(14px, 1.8vw, 24px); }
-  .rc-tx__roles li:first-child { padding-left: 0; }
-  .rc-tx__roles li + li { border-left: 2px solid var(--ink); }
-  .rc-tx__roles i { flex: none; width: 28px; height: 28px; background: var(--c); }
-  .rc-tx__roles h5 { margin: 2px 0 8px; font: 800 clamp(17px, 1.5vw, 21px)/1.2 var(--font-body); }
-  .rc-tx__roles p { margin: 0; font: 400 14.5px/1.55 var(--font-body); }
+  .rc-tx__foot { grid-column: 1 / -1; padding: clamp(4px, 1vw, 12px) clamp(20px, 3vw, 40px) clamp(20px, 3vw, 36px); }
+  .rc-tx__roles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 26px); }
+  .rc-tx__roles li { display: flex; gap: clamp(14px, 1.8vw, 22px); padding: clamp(18px, 2.2vw, 28px); background: #FFFDF7; border: 2px solid var(--ink); border-top: 10px solid var(--c); }
+  .rc-tx__roles i { flex: none; align-self: flex-start; width: clamp(34px, 3.4vw, 48px); height: clamp(34px, 3.4vw, 48px); background: var(--c); }
+  .rc-tx__roles li:nth-child(2) i { border-radius: 50%; }
+  .rc-tx__roles h5 { margin: 0 0 10px; font: 800 clamp(20px, 1.9vw, 28px)/1.1 var(--font-body); letter-spacing: -0.02em; }
+  .rc-tx__roles p { margin: 0; font: 400 clamp(15px, 1.3vw, 17.5px)/1.55 var(--font-body); }
   .rc-tx__credit { margin: 16px 0 0; padding-left: 12px; border-left: 6px solid var(--b); font: 400 clamp(14px, 1.25vw, 17px)/1.45 var(--font-body); }
   .rc-tx__credit a { color: var(--b); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   .rc-tx__flow { align-self: start; display: flex; flex-direction: column; margin: clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px) 0; padding: clamp(22px, 2.8vw, 36px); background: var(--b); color: #fff; border: 2px solid var(--ink); }
@@ -479,8 +478,7 @@ export const RC_CSS2 = `
   .rc-tx__flow ol + p { margin-top: 32px; }
   @media (max-width: 1100px) { .rc-tx { grid-template-columns: minmax(0, 1fr); } .rc-tx__flow { margin: 0 clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px); } }
   @media (max-width: 860px) {
-    .rc-tx__roles { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-    .rc-tx__roles li { padding: 0; } .rc-tx__roles li + li { border-left: 0; padding-top: 18px; border-top: 2px solid var(--ink); }
+    .rc-tx__roles { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 640px) { .rc-tx__clips { grid-template-columns: minmax(0, 1fr); } .rc-tx__top { flex-direction: column; } }
 

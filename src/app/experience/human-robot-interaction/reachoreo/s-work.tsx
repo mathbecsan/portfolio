@@ -264,7 +264,6 @@ export function Work() {
         roles={[
           { title: "Reachy, a dance partner", color: RED, body: <>Reachy makes the game feel like dancing with a partner. It moves to the beat alongside you and responds with playful gestures when you do well. In Freestyle, the score rewards dancing in sync with Reachy, so paying attention to your partner is part of how you play.</> },
           { title: "The headset, your controller", color: YEL, body: <>The VR headset lets you play by moving your body. You can watch the coach and the robots dance beside you while the game tracks your arms and scores how closely you match the coach on each beat. Because scoring is based on arm movements, you can play seated and still earn the full score.</> },
-          { title: "The physical robot, a shared stage", color: BLU, body: <>The physical robot lets people outside VR share the experience. In Follow Me, the headset tracks your head and hands and sends those movements through a wired connection to a physical Reachy Mini. You can improvise a dance inside VR and see it mirrored by your virtual partner, while people in the room watch the physical robot perform it.</> },
         ]}
         flow={["Quest 3 tracking", "Game", "USB link", "Reachy Mini"]}
         stack="Movement SDK · adb reverse over USB · WebSocket API"
