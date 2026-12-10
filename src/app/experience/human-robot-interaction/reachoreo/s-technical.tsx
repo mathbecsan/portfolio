@@ -1,10 +1,11 @@
-import { FullVideo, Figure, Section } from "@/components/CaseStudy";
+import { Section } from "@/components/CaseStudy";
 import { Compare, Count, Gallery, MoveLibrary, Risks, type Move, type Shot } from "./Interactive";
-import { Hotspots } from "./Players";
+import { Hotspots, Loop } from "./Players";
+import { Player } from "./Crew";
 import { MEDIA } from "./media";
 import { ToolBoard, type ToolGroup } from "./Tools";
 import { StudiedPanel } from "./Studied";
-import { BLU, Card, FigLoop, H, Q, RED, SKY, Voice, YEL, clip, css, m } from "./lib";
+import { BLU, Card, H, Q, RED, SKY, Voice, YEL, clip, css, m } from "./lib";
 
 /* 4. Technical & Artistic Choices — tools and why, constraints, risks, and where art and engineering met. */
 
@@ -72,23 +73,21 @@ const SPOTS = [
 ];
 
 const DORM: Shot[] = [
-  ["r-dorm-compact-robotics-lab-with-glass-corridor-5", "Design render: the suite from the glass corridor"],
-  ["r-dorm-compact-robotics-lab-with-glass-corridor-7", "Design render: the corridor view, closer"],
-  ["r-dorm-compact-robotics-lab-from-entrance-8", "Design render: from the entrance"],
-  ["r-dorm-compact-robotics-lab-interior-9", "Design render: the interior"],
-  ["r-dorm-compact-robotics-lab-sofa-and-robots-2", "Design render: sofa and robots"],
-  ["r-dorm-reverse-view-of-a-compact-robotics-lab-1", "Design render: the reverse view"],
-  ["r-dorm-robotics-lab-entrance-with-articulated-arm-3", "Design render: the entrance, with the lab’s robot arm"],
-  ["r-dorm-ceiling-view-of-a-compact-robotics-lab-6", "Design render: ceiling view"],
-  ["r-dorm-compact-robotics-lab-from-above-4", "Design render: from above"],
-  ["r-dorm-clean-cable-routing-behind-sofa-2", "Cables routed behind the sofa"],
-  ["r-dorm-reachy-workspace-cable-routing-1", "Reachy’s workspace and its cables"],
-  ["r-env-setup", "Placing Reachy, the director and the user"],
-  ["r-striped-glass", "The striped glass, as people see it from outside"],
-  ["r-studio-concept", "The first concept, for the SRC dance studio, before the room changed"],
+  ["r-dorm-compact-robotics-lab-with-glass-corridor-7", "Corridor: the suite through the glass"],
+  ["r-dorm-compact-robotics-lab-from-entrance-8", "Entrance: the suite from the door"],
+  ["r-dorm-compact-robotics-lab-interior-9", "Interior: inside the suite"],
+  ["r-dorm-compact-robotics-lab-sofa-and-robots-2", "Sofa: the sofa and the robots"],
+  ["r-dorm-robotics-lab-entrance-with-articulated-arm-3", "Robot arm: the lab’s arm by the entrance"],
+  ["r-dorm-ceiling-view-of-a-compact-robotics-lab-6", "Ceiling: the suite from the ceiling"],
+  ["r-dorm-compact-robotics-lab-from-above-4", "Above: the whole suite as a plan"],
+  ["r-dorm-clean-cable-routing-behind-sofa-2", "Cables: routed behind the sofa"],
+  ["r-dorm-reachy-workspace-cable-routing-1", "Cables: Reachy’s workspace"],
+  ["r-env-setup", "Placement: Reachy, the director and the player"],
+  ["r-striped-glass", "Glass: the stripes, as people see them from outside"],
+  ["r-studio-concept", "First concept: the SRC dance studio, before the room changed"],
 ].map(([k, c]) => ({ src: m(k), alt: c, caption: c, group: "Design" }));
-const ROOM: Shot[] = ["The suite before setup", "A mannequin and the striped glass", "The glass wall from the corridor", "Play area, sofa and desk", "The live view on the TV", "The play area facing Reachy"]
-  .map((c, i) => ({ src: m(`r-room-${i + 1}`), alt: `The real installation in the SRC domestic suite: ${c.toLowerCase()}`, caption: c, group: "As built" }));
+const ROOM: Shot[] = ["Before: the empty suite", "Glass: a mannequin and the stripes", "Corridor: the glass wall from outside", "Play area: rug, sofa and desk", "TV: the live view for the audience", "Stage: the play area facing Reachy"]
+  .map((c, i) => ({ src: m(`r-room-${i + 1}`), alt: `The real installation in the SRC domestic suite. ${c}`, caption: c, group: "As built" }));
 
 const RISKS = [
   { t: "Doing everything myself", cost: "After the split I was the designer, developer, choreographer, researcher, set designer, technician and host. No one to debug with, no one to cover a failure while I talked with visitors, and four days with very little sleep.", reward: "A project that is entirely mine, rooted in my family’s dances, my body and my beliefs. And the discovery that I could lead a whole piece from idea to gallery." },
@@ -108,7 +107,18 @@ export function Technical() {
       <ToolBoard groups={TOOLS} />
 
       <H shape="sq">The coach’s move library</H>
-      <p className="cs-p">Thirty Mixamo dances the coach draws from, chosen from the motion-capture sessions and dance datasets. Each level mixes the moves of its own style.</p>
+      <div className="rc-src">
+        <div className="rc-src__txt">
+          <p className="rc-src__k"><b>Reference</b> Human Perception Lab · with Stephanie Zao</p>
+          <p>Before the coach existed, Stephanie Zao and I recorded partner dances and movement datasets in motion-capture suits at the Human Perception Lab. When I moved from Beat in Sync to Reachoreo, that data set the new direction: I used it to choose and sequence the Mixamo dances below, so the coach moves the way the people we recorded moved.</p>
+        </div>
+        <ul className="rc-src__clips">
+          <li><Loop src={m("p-moving-together")} poster={m("p-moving-together-poster")} fit="cover" label="Two dancers in motion-capture suits dancing a partner duet, with the captured skeletons below" /><span>A mocap duet</span></li>
+          <li><Loop src={m("p-mocap")} poster={m("p-mocap-poster")} fit="cover" label="Captured dance data retargeted onto two plain 3D mannequins" /><span>Capture to characters</span></li>
+          <li><Loop src={m("p-app-motion")} poster={m("p-app-motion-poster")} fit="cover" label="A dancer in a motion-capture suit with the tracked skeleton below" /><span>One dancer, tracked</span></li>
+        </ul>
+      </div>
+      <p className="cs-p">Thirty Mixamo dances the coach draws from. Each level mixes the moves of its own style.</p>
       <MoveLibrary moves={MOVES} />
       <p className="rc-note">Rendered for this page. The original Mixamo files stay out of the public repository.</p>
 
@@ -150,23 +160,46 @@ export function Technical() {
         <Card c={YEL} n="Copyright and ethics" t="Mechanics, never the look">I studied commercial dance games but kept only their mechanics. I kept Mixamo files and licensed songs out of the public repo, and credited every model and track.</Card>
       </div>
 
-      <H shape="sq">Space and logistics: designed for one room, built in another, in a day</H>
-      <p className="cs-p">I had designed the experience for the SRC dance studio. Two days before the showcase, I was told it wouldn’t be held there. I had to redesign the whole installation for the glass-walled domestic suite, and my card didn’t give me access until one day before. I designed the setup from scratch, as the wiring plan shows, and improvised with whatever I could find to black out the light and make the room feel like a place to dance, not a lab.</p>
-      <p className="rc-hint"><span aria-hidden="true">▲</span>Pick a number on the plan, or from the list, to see what each part of the room is for.</p>
-      <Hotspots src={m("r-dorm-corrected-reachy-dorm-wiring-plan")} alt="Top-down wiring plan of the suite: Reachy at the head of a rug, the headset user on the rug, a director's desk with a laptop, water bottles by the sofa, and cables routed along the walls" spots={SPOTS}
-        caption="The wiring plan for the suite: 1 Reachy, 2 director, 3 headset user, 4 water." />
+      <div className="rc-sp">
+        <header className="rc-sp__top">
+          <p className="rc-sp__k"><b>Space &amp; logistics</b> SRC domestic suite</p>
+          <h3>Designed for one room, built in another, in a day</h3>
+          <ol className="rc-sp__time" aria-label="How the room changed">
+            <li style={css({ "--c": YEL })}><span>Plan</span><b>Designed for the SRC dance studio</b></li>
+            <li style={css({ "--c": RED })}><span>2 days before</span><b>Moved to the glass-walled domestic suite</b></li>
+            <li style={css({ "--c": BLU })}><span>1 day before</span><b>Card access, then built in a day</b></li>
+          </ol>
+          <p className="rc-sp__say">I redesigned the whole installation from scratch and improvised with whatever I could find to black out the light, so the room felt like a place to dance, not a lab.</p>
+        </header>
 
-      <H>The room, as designed and as built</H>
-      <Compare before={{ src: m("r-dorm-compact-robotics-lab-with-glass-corridor-5"), alt: "Design render of the suite seen from the glass corridor" }} after={{ src: m("r-room-3"), alt: "Photo of the real suite seen from the corridor" }}
-        beforeLabel="Designed" afterLabel="Built" caption="Drag the handle, or focus it and use the arrow keys, to compare the design render with the real room." />
-      <div className="rc-grid" style={css({ "--cols": 2, marginTop: 24 })}>
-        <FigLoop k="e-room-setup" alt="An animated walkthrough of setting up the room: rug, desk, Reachy and cables" cap="Setting up the room, in 15 seconds." />
-        <Figure caption="The duet session in the suite, as an animated plan: step onto the rug, with the headset cable hanging from above, off the floor.">
-          <FullVideo src={m("e-duet")} poster={m("e-duet-poster")} label="Animated plan of a duet session in the suite: a player steps onto the rug facing Reachy" />
-        </Figure>
+        <section className="rc-sp__row" aria-labelledby="sp-plan">
+          <h4 className="rc-sp__h" id="sp-plan"><i aria-hidden="true">01</i>The wiring plan<span>Pick a number on the plan or in the list</span></h4>
+          <Hotspots src={m("r-dorm-corrected-reachy-dorm-wiring-plan")} alt="Top-down wiring plan of the suite: Reachy at the head of a rug, the headset user on the rug, a director's desk with a laptop, water bottles by the sofa, and cables routed along the walls" spots={SPOTS} />
+        </section>
+
+        <section className="rc-sp__row" aria-labelledby="sp-room">
+          <h4 className="rc-sp__h" id="sp-room"><i aria-hidden="true">02</i>Designed vs. built<span>Drag the handle, or focus it and use the arrow keys</span></h4>
+          <div className="rc-sp__duo">
+            <Compare before={{ src: m("r-dorm-compact-robotics-lab-with-glass-corridor-5"), alt: "Design render of the suite seen from the glass corridor" }} after={{ src: m("r-room-3"), alt: "Photo of the real suite seen from the corridor" }}
+              beforeLabel="Designed" afterLabel="Built" caption="The suite from the glass corridor: the render, then the real room." />
+            <div className="rc-sp__vids">
+              <figure className="rc-sp__vid">
+                <Loop src={m("e-room-setup")} poster={m("e-room-setup-poster")} label="An animated walkthrough of setting up the room: rug, desk, Reachy and cables" />
+                <figcaption><b>Setup</b>The room, built in 15 seconds</figcaption>
+              </figure>
+              <figure className="rc-sp__vid">
+                <Player clip={clip("e-duet")} alt="Animated plan of a duet session in the suite: a player steps onto the rug facing Reachy" sound label="" className="rc-sp__media" />
+                <figcaption><b>A duet</b>Step onto the rug; the headset cable hangs from above</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section className="rc-sp__row" aria-labelledby="sp-gal">
+          <h4 className="rc-sp__h" id="sp-gal"><i aria-hidden="true">03</i>Renders, plans and photos<span>Open any image to see it full size</span></h4>
+          <Gallery shots={[...DORM, ...ROOM]} cols={3} cards groups={["Design", "As built"]} />
+        </section>
       </div>
-      <H shape="tri">Renders, plans and photos</H>
-      <Gallery shots={[...DORM, ...ROOM]} groups={["Design", "As built"]} />
 
       <Q n="4.3" q="What risks did you take? What was the cost and reward of each?" />
       <p className="rc-hint"><span aria-hidden="true">▲</span>Flip all five between what each risk cost and what it gave back.</p>

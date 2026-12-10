@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { Figure, FullVideo, Section } from "@/components/CaseStudy";
 import { Count, Gallery, type Shot } from "./Interactive";
-import { Angles, Playlist, Rail, type PItem } from "./Players";
+import { Angles, Rail } from "./Players";
 import { Reel, type ReelItem } from "./Reel";
-import { BLU, Card, FigImg, FigLoop, H, Q, RED, SKY, YEL, bis, clip, con, css, m } from "./lib";
+import { BLU, Card, FigImg, FigLoop, H, Q, RED, SKY, YEL, bis, clip, css, m } from "./lib";
 
 /* 3. Process & Evolution — from Beat in Sync's heartbeat to a body dancing in VR, check-in by check-in. */
 
@@ -39,18 +39,6 @@ const APP: Shot[] = [
   ["app-vr-camera-2-b05f30f4", "Webcam on: my tracked body as a ghost over the coach", "3D kitchen"], ["app-vr-scored-d65d250e", "Scored live: a GOOD rating under the coach", "3D kitchen"],
   ["app-vr-taptest-6bfa4644", "Tap to the beat to sync what you hear", "3D kitchen"], ["app-vr-compare-09e49e10", "3D beside the 2D preview, same frame", "3D kitchen"],
 ].map(([k, c, g]) => ({ src: bis(`${k}.jpg`), alt: c, caption: c, group: g }));
-
-const MOCAP: PItem[] = [
-  { id: "duet", title: "Moving together: a mocap duet", meta: "Human Motion Lab", clip: clip("p-moving-together"), full: clip("p-moving-together"), portrait: true,
-    alt: "Two dancers in motion-capture suits dancing a partner duet, with the captured skeletons below",
-    body: <p>Before any robot danced, I danced: partner-dance demos in motion-capture suits with Stephanie Zao, studying how bodies lead, follow and mirror each other.</p> },
-  { id: "mocap", title: "From capture to characters", meta: "Human Motion Lab", clip: clip("p-mocap"), alt: "Captured dance data retargeted onto two plain 3D mannequins" },
-  { id: "app", title: "One dancer, tracked", meta: "Human Motion Lab", clip: clip("p-app-motion"), portrait: true, alt: "A dancer in a motion-capture suit with the tracked skeleton below" },
-  { id: "bts", title: "Behind the scenes of the duet", meta: "With sound, 3:25", clip: clip("p-circle-bts"), full: clip("p-circle-bts"),
-    alt: "Behind-the-scenes film of the motion-capture duet, from recording to particles", body: <p>From recording the movement to stick figures, mannequins and particles: capturing the movement was only the first step. The full piece is on the <Link href="/experience/human-robot-interaction/connection">Connection</Link> page.</p> },
-  { id: "hl", title: "Highlight film", meta: "With sound, 1:00", clip: clip("p-highlight"), full: clip("p-highlight"), alt: "Highlight film of the motion-capture duet" },
-  { id: "s1", title: "The duet in the lab", meta: "Human Motion Lab", clip: { src: con("s1-duet-a34102d3.mp4"), poster: con("s1-duet-poster-58fa0c80.jpg") }, alt: "Two dancers in motion-capture suits dancing a duet in the lab" },
-];
 
 const ER: Shot[] = [
   ["er-setup-connect-0e5136e4", "Setup 1 of 7: connect Reachy", "Hardware check"], ["er-setup-pulse-8a7ac2b4", "Setup 2: both pulse sensors", "Hardware check"],
@@ -201,10 +189,6 @@ export function Process() {
             </div>
             <H shape="tri">Every screen of the web app</H>
             <Gallery shots={APP} groups={["Web app", "3D kitchen"]} />
-
-            <H>Before any robot danced, I danced</H>
-            <p className="cs-p">I recorded partner-dance demos in motion-capture suits with Stephanie Zao in the Human Motion Lab, to study how bodies lead, follow and mirror each other.</p>
-            <Playlist items={MOCAP} label="Motion-capture clips" />
 
             <H shape="sq">Two surprises, and the biggest risk</H>
             <div className="rc-cards" style={css({ "--cols": 3 })}>
