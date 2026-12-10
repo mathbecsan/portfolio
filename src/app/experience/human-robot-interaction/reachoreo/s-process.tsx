@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Figure, FullVideo, Section } from "@/components/CaseStudy";
 import { Count, Gallery, type Shot } from "./Interactive";
 import { Angles, Playlist, Rail, type PItem } from "./Players";
+import { Reel, type ReelItem } from "./Reel";
 import { BLU, Card, FigImg, FigLoop, H, Q, RED, SKY, YEL, bis, clip, con, css, m } from "./lib";
 
 /* 3. Process & Evolution — from Beat in Sync's heartbeat to a body dancing in VR, check-in by check-in. */
@@ -16,11 +17,11 @@ const BUILD: Shot[] = [
 const REACT_H = [["01-99ac5c4b", "01-poster-f8b4c9ab"], ["02-26142c47", "02-poster-fc0919ca"], ["03-95b163b6", "03-poster-9968426a"], ["04-55f72f4c", "04-poster-6db81bb1"],
   ["05-790ff766", "05-poster-a23c9d84"], ["06-28c345c1", "06-poster-90cf3854"], ["07-177f791d", "07-poster-7d723838"], ["08-d4f7d310", "08-poster-00ad56ba"],
   ["09-034eb04b", "09-poster-2fbbcf03"], ["10-be94e431", "10-poster-d20fa1d1"], ["11-7633ea4e", "11-poster-57c9aa93"], ["12-e0edbe59", "12-poster-71d6fe3f"]];
-const REACTIONS: PItem[] = REACT_H.map(([v, p], i) => {
-  const c = { src: bis(`reaction-${v}.mp4`), poster: bis(`reaction-${p}.jpg`) };
-  return { id: `r${i + 1}`, title: `Reaction ${i + 1}`, meta: "Reachy reactions, check-in 1", clip: c, full: c, alt: `Reachy Mini reaction clip ${i + 1}: head turns, tilts and antenna moves` };
-});
-REACTIONS[0].body = <p>Head turns, tilts and antenna moves, filmed one night while the robots were new. Our app would later tie them to speech and heartbeat; in Reachoreo they became the moods.</p>;
+const REACT_DUR = ["0:54", "0:39", "1:05", "1:27", "1:01", "0:24", "0:43", "1:23", "0:41", "1:45", "4:30", "0:41"];
+const REACTIONS: ReelItem[] = REACT_H.map(([v, p], i) => ({
+  id: `r${i + 1}`, title: `Reaction ${i + 1}`, src: bis(`reaction-${v}.mp4`), poster: bis(`reaction-${p}.jpg`), dur: REACT_DUR[i],
+  alt: `Reachy Mini reaction clip ${i + 1}: head turns, tilts and antenna moves`,
+}));
 
 const APP: Shot[] = [
   ["app-home-4531c67f", "Home: wake up the robots, choose the dance, rehearse and record", "Web app"],
@@ -28,12 +29,12 @@ const APP: Shot[] = [
   ["app-setup-timing-eceb1bf4", "Setup: timing, so both robots land on the beat", "Web app"], ["app-create-7c82ede4", "Make a dance: a song and its beats", "Web app"],
   ["app-create-teach-39c29aa8", "Learn moves from a dance video, then teach both Reachys", "Web app"], ["app-perform-ready-6a2de585", "Rehearse: camera on, both robots ready", "Web app"],
   ["app-dance-1-80589f59", "Rehearse: the count-in", "Web app"], ["app-dance-2-077ce5d5", "Rehearse: a pose match score mid-dance", "Web app"],
-  ["app-dance-3-7e270841", "Both Reachys cheer after an arm move on time", "Web app"], ["app-dance-4-d9338bd2", "Rehearse: Peekaboo", "Web app"], ["app-dance-5-0a48c5ca", "Rehearse: Chicken peck", "Web app"],
+  ["app-dance-3-7e270841", "Both Reachys cheer after an arm move on time", "Web app"], ["app-dance-4-d9338bd2", "Rehearse: Peekaboo", "Web app"],
   ["app-control-9d9de91e", "The control room: show clock, joints, cues and reactions", "Web app"],
   ["app-vr-t4-b52c727c", "3D kitchen: a flicker, the coach frozen between two sleeping Reachys", "3D kitchen"], ["app-vr-t22-f81bdee5", "3D kitchen: the coach reboots one limb at a time", "3D kitchen"],
   ["app-vr-t38-59fd5099", "3D kitchen: the funky chicken under the lamp", "3D kitchen"], ["app-vr-t52-767894cb", "3D kitchen: a running man turn", "3D kitchen"],
-  ["app-vr-t68-9ac61090", "3D kitchen: everybody at full power", "3D kitchen"], ["app-vr-orbit-side-4a4265ed", "3D kitchen from the side", "3D kitchen"],
-  ["app-vr-orbit-top-39bba48f", "3D kitchen from above", "3D kitchen"], ["app-vr-close-0d9e5b5b", "3D kitchen up close", "3D kitchen"],
+  ["app-vr-t68-9ac61090", "3D kitchen: everybody at full power", "3D kitchen"],
+  ["app-vr-orbit-top-39bba48f", "3D kitchen from above", "3D kitchen"],
   ["app-vr-nomirror-aea5d5ed", "Mirroring turned off", "3D kitchen"], ["app-vr-practice-ac27acc7", "Practise phrases 10–12 on loop at 50% speed", "3D kitchen"],
   ["app-vr-camera-2-b05f30f4", "Webcam on: my tracked body as a ghost over the coach", "3D kitchen"], ["app-vr-scored-d65d250e", "Scored live: a GOOD rating under the coach", "3D kitchen"],
   ["app-vr-taptest-6bfa4644", "Tap to the beat to sync what you hear", "3D kitchen"], ["app-vr-compare-09e49e10", "3D beside the 2D preview, same frame", "3D kitchen"],
@@ -164,14 +165,13 @@ export function Process() {
             <p className="cs-p">I also tested whether Reachy should share the stage. We tried Stretch, a mobile robot with a telescoping arm. We flew drones in the dance studio. I 3D-printed small robot companions at the GSE Makery. Each time I asked the same question: could this robot tell a story with people?</p>
             <H shape="sq">Assembling a Reachy Mini, in 14 photos</H>
             <Gallery shots={BUILD} cols={7} />
-            <H shape="tri">Reachy’s first reactions</H>
-            <Playlist items={REACTIONS} label="Reachy reaction clips" />
-            <div className="rc-grid" style={css({ "--cols": 4, marginTop: 20 })}>
-              <FigLoop src={bis("stretch-9c341d2c.mp4")} poster={bis("stretch-poster-9a239c5f.jpg")} alt="Stretch, a mobile robot with a telescoping arm, moving in the lab" cap="Stretch in the lab." />
-              <FigLoop src={bis("drones-adab983f.mp4")} poster={bis("drones-poster-991d858b.jpg")} alt="Small drones flying in the dance studio" cap="Drones in the dance studio." />
-              <FigImg src={m("a-3d-print")} alt="A small blue 3D-printed robot companion with a red scarf" cap="A 3D-printed companion." ar="4/3" />
-              <FigImg src={bis("makery-print-c68adaf9.jpg")} alt="A 3D print on the printer bed at the GSE Makery" cap="Printing at the GSE Makery." ar="4/3" />
-            </div>
+            <Reel title="Reachy’s first reactions" items={REACTIONS}
+              note="Head turns, tilts and antenna moves, filmed one night while the robots were new. Our app would later tie them to speech and heartbeat; in Reachoreo they became the moods." extrasTitle="Other robots I tested"
+              extras={[
+                { title: "Stretch in the lab", dur: "1:39", src: bis("stretch-9c341d2c.mp4"), poster: bis("stretch-poster-9a239c5f.jpg"), alt: "Stretch, a mobile robot with a telescoping arm, moving in the lab", cap: "A mobile robot with a telescoping arm." },
+                { title: "Drones in the dance studio", dur: "0:22", src: bis("drones-adab983f.mp4"), poster: bis("drones-poster-991d858b.jpg"), alt: "Small drones flying in the dance studio", cap: "Small drones flown in the studio." },
+                { title: "A 3D-printed companion", src: m("a-3d-print"), alt: "A small blue 3D-printed robot companion with a red scarf", cap: "Printed at the GSE Makery." },
+              ]} />
             <p className="rc-callout">Looking back, Reachoreo’s seed was already there. The best moment of those weeks wasn’t a clean signal on the oscilloscope. It was seeing a robot I had just built turn its head toward me. Even then, what moved me was movement.</p>
           </li>
 
