@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
-import { LoopVideo } from "@/components/CaseStudy";
+import { Loop } from "./Players";
 
 /* Interactive pieces of the Reachoreo case study. Every control is a real button (keyboard and touch work the
  * same way), every moving thing respects prefers-reduced-motion, and nothing essential sits behind hover. */
@@ -77,7 +77,7 @@ export function ClipTabs({ items, label, hint }: { items: TabItem[]; label: stri
       </div>
       <div className="rc-tabs__panel" role="tabpanel" id={`${uid}-p`} aria-labelledby={`${uid}-t${i}`}>
         <div className="rc-tabs__media" key={it.id}>
-          {it.clip ? <LoopVideo src={it.clip.src} poster={it.clip.poster} label={it.alt} />
+          {it.clip ? <Loop src={it.clip.src} poster={it.clip.poster} label={it.alt} />
             : it.img ? <img src={it.img.src} alt={it.img.alt} loading="lazy" decoding="async" /> : null}
         </div>
         <div className="rc-tabs__copy">
@@ -115,7 +115,7 @@ export function Journey({ steps }: { steps: Step[] }) {
       </ol>
       <div className="rc-journey__stage">
         <figure className="rc-journey__media" key={s.k}>
-          {s.clip ? <LoopVideo src={s.clip.src} poster={s.clip.poster} label={s.alt ?? s.caption} />
+          {s.clip ? <Loop src={s.clip.src} poster={s.clip.poster} label={s.alt ?? s.caption} />
             : s.img ? <img src={s.img.src} alt={s.img.alt} loading="lazy" decoding="async" /> : null}
           <figcaption>{s.caption}</figcaption>
         </figure>
@@ -200,7 +200,7 @@ export function MoveLibrary({ moves }: { moves: Move[] }) {
       <ul className="rc-moves__grid">
         {shown.map((m) => (
           <li key={m.name}>
-            <LoopVideo src={m.clip.src} poster={m.clip.poster} label={`The coach dancing: ${m.name}`} />
+            <Loop src={m.clip.src} poster={m.clip.poster} label={`The coach dancing: ${m.name}`} />
             <span>{m.name}</span>
           </li>
         ))}
@@ -214,7 +214,7 @@ export function MoveLibrary({ moves }: { moves: Move[] }) {
  * the thumbnail that opened it. */
 export type Shot = { src: string; alt: string; caption: string; group?: string };
 
-export function Gallery({ shots, groups, cols = 4 }: { shots: Shot[]; groups?: string[]; cols?: number }) {
+export function Gallery({ shots, groups, cols = 4, cards = false }: { shots: Shot[]; groups?: string[]; cols?: number; cards?: boolean }) {
   const [g, setG] = useState(groups?.[0] ?? "");
   const [open, setOpen] = useState<number | null>(null);
   const dlg = useRef<HTMLDialogElement>(null);
@@ -239,15 +239,33 @@ export function Gallery({ shots, groups, cols = 4 }: { shots: Shot[]; groups?: s
           ))}
         </div>
       )}
-      <ul className="rc-gal__grid" style={{ "--cols": cols } as CSSProperties}>
-        {list.map((s, n) => (
-          <li key={s.src}>
-            <button type="button" onClick={(e) => { opener.current = e.currentTarget; setOpen(n); }} aria-label={`Open image: ${s.caption}`}>
-              <img src={s.src} alt={s.alt} loading="lazy" decoding="async" />
-            </button>
-            <span>{s.caption}</span>
-          </li>
-        ))}
+      <ul className={`rc-gal__grid${cards ? " rc-gal__grid--cards" : ""}`} style={{ "--cols": cols } as CSSProperties}>
+        {list.map((s, n) => {
+          const openIt = (e: React.MouseEvent<HTMLButtonElement>) => { opener.current = e.currentTarget; setOpen(n); };
+          if (cards) {
+            // "Title: detail" captions become a bold title and a line under it
+            const at = s.caption.indexOf(": ");
+            const t = at > 0 ? s.caption.slice(0, at) : s.caption;
+            const d = at > 0 ? s.caption.slice(at + 2) : "";
+            return (
+              <li key={s.src}>
+                <button type="button" className="rc-gcard" onClick={openIt} aria-label={`Open image: ${s.caption}`}>
+                  <img src={s.src} alt={s.alt} loading="lazy" decoding="async" />
+                  <span className="rc-gcard__txt"><b>{t.charAt(0).toUpperCase() + t.slice(1)}</b>{d && <small>{d.charAt(0).toUpperCase() + d.slice(1)}</small>}</span>
+                  <i className="rc-gcard__go" aria-hidden="true">→</i>
+                </button>
+              </li>
+            );
+          }
+          return (
+            <li key={s.src}>
+              <button type="button" onClick={openIt} aria-label={`Open image: ${s.caption}`}>
+                <img src={s.src} alt={s.alt} loading="lazy" decoding="async" />
+              </button>
+              <span>{s.caption}</span>
+            </li>
+          );
+        })}
       </ul>
       <dialog ref={dlg} className="rc-viewer" aria-label="Image viewer"
         onClose={() => { setOpen(null); opener.current?.focus(); }}
