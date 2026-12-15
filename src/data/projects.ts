@@ -51,6 +51,18 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    slug: "unicode-silicon",
+    title: "Unicode × SILICON",
+    href: "/experience/ai-governance-research/unicode-silicon",
+    categories: ["ai-governance-research", "community-education"],
+    meta: "2025 · Language policy · Unicode CLDR · Fieldwork",
+    summary: "A summer with Stanford SILICON and Unicode: interviews on how language communities decide new words, CLDR terms pulled from open corpora, and a poster at AISES.",
+    blurb: "As a 2025 SILICON-Unicode intern I interviewed Quechua speakers in Peru and language experts in Africa and South Asia about who decides new words, pulled CLDR interface terms out of Meta's NLLB corpus, drafted the Decider report, and presented the research as a poster at AISES.",
+    accent: "#FBBF24",
+    image: "/case-studies/unicode-silicon/field-lamas.webp",
+    date: "2025-08",
+  },
+  {
     slug: "connection",
     title: "Connection",
     href: "/experience/human-robot-interaction/connection",
