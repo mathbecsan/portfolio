@@ -15,6 +15,7 @@ import ClipLab, { type Moment, type Span } from "./ClipLab";
 import Gallery, { type Clip } from "./Gallery";
 import { RULES } from "./game/engine";
 import type { DemoId } from "./game/demos";
+import RobotScrollCompanion from "@/components/RobotScrollCompanion";
 
 /* Gitandem — Gita case study, organized around one research question.
  * Footage: 7 phone takes (VID_20261006_*) and 3 Zoom-recorded floor-camera takes (GMT20261007-*: A tables, B lounge, C hallway),
@@ -338,6 +339,7 @@ export default function GitaCaseStudy() {
           </div>
         </div>
       </section>
+      <RobotScrollCompanion robot="gita" accent="#D4E43A" sections={SECTIONS} />
     </main>
   );
 }

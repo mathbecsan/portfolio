@@ -44,6 +44,9 @@ export type Project = {
   accent: string;
   image: string;
   video?: string;
+  /** when it shipped, "YYYY-MM". The project with the latest date is the
+   * "Latest project" on /projects; give a new project a date to put it there. */
+  date?: string;
 };
 
 export const PROJECTS: Project[] = [
@@ -106,6 +109,7 @@ export const PROJECTS: Project[] = [
     accent: "#38BDF8",
     image: "/case-studies/reachoreo/g18-crew-poster-9e77bee3.jpg",
     video: "/case-studies/reachoreo/g18-crew-2de8b80e.mp4",
+    date: "2026-12",
   },
   {
     slug: "aruco-markers",
@@ -119,6 +123,19 @@ export const PROJECTS: Project[] = [
     image: "/case-studies/aruco-markers/thumb-8dfb90da.jpg",
   },
 ];
+
+/** The most recently shipped project (latest `date`), shown as "Latest project" on /projects. */
+export function latestProject(): Project {
+  const dated = PROJECTS.filter((p) => p.date);
+  if (!dated.length) return PROJECTS[PROJECTS.length - 1];
+  return dated.reduce((a, b) => (b.date! >= a.date! ? b : a));
+}
+
+/** "2026-12" → "December 2026" */
+export function formatMonth(ym: string) {
+  const [y, m] = ym.split("-").map(Number);
+  return new Date(Date.UTC(y, (m || 1) - 1, 1)).toLocaleString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+}
 
 /** Projects tagged with a field: the ones whose home field it is first, then the ones that also belong to it. */
 export function projectsIn(field: string): Project[] {

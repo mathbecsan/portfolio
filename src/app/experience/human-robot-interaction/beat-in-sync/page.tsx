@@ -8,6 +8,7 @@ import { WEEK_1, SECTIONS_1 } from "./week1";
 import { WEEK_2, SECTIONS_2 } from "./week2";
 import { WEEK_3, SECTIONS_3 } from "./week3";
 import { BS_CSS } from "./styles";
+import RobotScrollCompanion from "@/components/RobotScrollCompanion";
 
 /* Beat in Sync (Prototype) — CS334 final project with Victoria Virgen, one tab per weekly check-in.
  * Check-in content lives in week1.tsx, week2.tsx and week3.tsx; styles in styles.ts; motion (the pulse motif, scroll reveals,
@@ -124,6 +125,7 @@ export default function BeatInSyncCaseStudy() {
           </div>
         </div>
       </section>
+      <RobotScrollCompanion robot="reachy" accent="#F472B6" />
     </main>
   );
 }

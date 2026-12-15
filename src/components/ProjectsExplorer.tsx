@@ -3,22 +3,25 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { CategoriesGrid, DISCIPLINES, FIELDS, ProjectsGrid, TileStyles, type Discipline, type Field } from "./ExperienceGallery";
 import { PlaceholderArt } from "./FeaturedProjects";
+import { FIELD_NAMES, formatMonth, latestProject } from "@/data/projects";
 
 /* ── /projects ─────────────────────────────────────────────────────────
  * Hero (intro, stats, latest project) + search & discipline filters over
  * the field galleries. Filtering dims non-matching tiles instead of removing
  * them, so the collage layout never shifts.
  *
- * LATEST: point it at the project you most recently added / worked on.
- * Without `image` it shows a placeholder; without `href` the link is hidden. */
+ * The "Latest project" card is the project in src/data/projects.ts with the
+ * latest `date`; give a new project a later date and it shows up here. */
 
-const LATEST: { title: string; summary: string; field?: string; date?: string; image?: string; href?: string } = {
-  title: "Gitandem",
-  summary: "When does Gita, a robot that follows one person, lose track of you? I filmed where it struggles and turned it into a game where you lead.",
-  field: "Human-Robot Interaction",
-  date: "October 2026",
-  image: "/case-studies/gita/hero-still-81daff9c.jpg",
-  href: "/experience/human-robot-interaction/gita",
+const latest = latestProject();
+const LATEST = {
+  title: latest.title.replace(/\s*\(.*\)$/, ""),
+  summary: latest.summary,
+  field: FIELD_NAMES[latest.categories[0]],
+  date: latest.date ? formatMonth(latest.date) : undefined,
+  image: latest.image,
+  video: latest.video,
+  href: latest.href,
 };
 
 // Shown in the hero stats. Update as projects are added.
@@ -76,8 +79,8 @@ export default function ProjectsExplorer() {
         .px-latest__eyebrow::before { content: "✦"; color: var(--bauhaus-yellow); }
         .px-latest { display: block; color: inherit; text-decoration: none; background: #161616; border: 1px solid rgba(240,237,230,0.12); border-radius: 4px; overflow: hidden; }
         .px-latest__media { aspect-ratio: 16 / 8; overflow: hidden; border-bottom: 4px solid var(--bauhaus-red); }
-        .px-latest__media img, .px-latest__media svg { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s cubic-bezier(0.22,1,0.36,1); }
-        a.px-latest:hover .px-latest__media img, a.px-latest:hover .px-latest__media svg { transform: scale(1.04); }
+        .px-latest__media img, .px-latest__media svg, .px-latest__media video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s cubic-bezier(0.22,1,0.36,1); }
+        a.px-latest:hover .px-latest__media img, a.px-latest:hover .px-latest__media svg, a.px-latest:hover .px-latest__media video { transform: scale(1.04); }
         .px-latest__body { padding: clamp(18px, 2.2vw, 28px); }
         .px-latest__meta { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-family: var(--font-body); font-size: 13px; color: rgba(240,237,230,0.6); }
         .px-latest__tag { padding: 4px 10px; background: var(--bauhaus-blue); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
@@ -149,7 +152,9 @@ export default function ProjectsExplorer() {
                 const body = (
                   <>
                     <div className="px-latest__media">
-                      {LATEST.image ? <img src={LATEST.image} alt="" /> : <PlaceholderArt n={3} />}
+                      {LATEST.video
+                        ? <video src={LATEST.video} poster={LATEST.image} muted loop playsInline autoPlay preload="metadata" aria-hidden="true" />
+                        : LATEST.image ? <img src={LATEST.image} alt="" /> : <PlaceholderArt n={3} />}
                     </div>
                     <div className="px-latest__body">
                       <div className="px-latest__meta">

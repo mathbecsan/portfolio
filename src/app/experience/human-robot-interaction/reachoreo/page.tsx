@@ -15,6 +15,7 @@ import { Collaboration } from "./s-collab";
 import { Reflection } from "./s-reflect";
 import { Growth } from "./s-growth";
 import { Appendix } from "./s-appendix";
+import RobotScrollCompanion from "@/components/RobotScrollCompanion";
 
 /* Reachoreo — final project for CS334 Robots and Arts (Stanford, Fall 2026). A VR dance game for Meta Quest 3 and
  * the installation built around it. The page follows the nine sections of the course's final-report spec, in
@@ -113,6 +114,7 @@ export default function ReachoreoCaseStudy() {
       <Reflection />
       <Growth />
       <Appendix />
+      <RobotScrollCompanion robot="reachy" accent="#38BDF8" sections={NAV} />
     </main>
   );
 }
