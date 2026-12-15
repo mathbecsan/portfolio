@@ -457,7 +457,7 @@ export default function SpeakIoCaseStudy() {
           <div className="cs-next">
             <Link href="/projects" className="cs-btn" transitionTypes={["nav-back"]}>← All projects</Link>
             <Link href="/experience/app-development" className="cs-btn" transitionTypes={["nav-back"]}>← App Development</Link>
-            <Link href="/experience/human-robot-interaction/reachy-polyglot-science" className="cs-btn cs-btn--solid" transitionTypes={["nav-forward"]}>Next: Reachy × Polyglot Science →</Link>
+            <Link href="/experience/human-robot-interaction/reachy-polyglot-science" className="cs-btn cs-btn--solid" transitionTypes={["nav-forward"]}>Next: Human-Centered Robotics →</Link>
           </div>
         </div>
       </section>

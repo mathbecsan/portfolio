@@ -46,8 +46,8 @@ export const FEATURED: Featured[] = [
   fromProjects("connection", { clip: clip("connection") }),
   fromProjects("reachoreo", { clip: clip("reachoreo") }),
   fromProjects("reachy-polyglot-science", {
-    title: "Polyglot",
-    subtitle: "Human-Centered Robotics for Immersive Language Learning in Extreme Environments",
+    title: "Human-Centered Robotics",
+    subtitle: "Immersive Language and STEM Learning in Extreme Environments with Interactive Embodied AI",
     meta: "2026 · Honor Thesis",
     summary: "",
     clip: clip("polyglot"),

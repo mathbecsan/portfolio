@@ -121,7 +121,7 @@ export default function BeatInSyncCaseStudy() {
           </div>
           <div className="cs-next">
             <Link href="/experience/human-robot-interaction" className="bs-btn" transitionTypes={["nav-back"]}>← Human-Robot Interaction</Link>
-            <Link href="/experience/human-robot-interaction/reachy-polyglot-science" className="bs-btn bs-btn--solid" transitionTypes={["nav-forward"]}>Reachy × Polyglot Science →</Link>
+            <Link href="/experience/human-robot-interaction/reachy-polyglot-science" className="bs-btn bs-btn--solid" transitionTypes={["nav-forward"]}>Human-Centered Robotics →</Link>
           </div>
         </div>
       </section>

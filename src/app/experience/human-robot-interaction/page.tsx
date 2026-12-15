@@ -9,7 +9,7 @@ import { otherFields, projectsIn } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Human-Robot Interaction — Mathias Becerra",
-  description: "Case studies in human-robot interaction by Mathias Becerra: Connection, Reachy × Polyglot Science, Gitandem, Beat in Sync, Reachoreo and Bit by Bit.",
+  description: "Case studies in human-robot interaction by Mathias Becerra: Connection, Human-Centered Robotics (Reachy Mini × Polyglot Science), Gitandem, Beat in Sync, Reachoreo and Bit by Bit.",
 };
 
 /* One row per case study: a 16:9 looping tile and a short paragraph, alternating sides. Every tile is the same width,

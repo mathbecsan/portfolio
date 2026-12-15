@@ -15,12 +15,16 @@ export default function GreetingBot({ greetings }: { greetings: Greeting[] }) {
   const idx = picked ?? scrollIdx;
 
   useEffect(() => {
-    const el = box.current?.closest("header") ?? box.current; if (!el) return;
+    // Inside a block marked data-greet-scope, step through the languages while that block crosses the
+    // viewport; otherwise (in a hero header) while the header scrolls away.
+    const scope = box.current?.closest<HTMLElement>("[data-greet-scope]");
+    const el = scope ?? box.current?.closest("header") ?? box.current; if (!el) return;
     let raf = 0;
     const read = () => {
       raf = 0;
       const r = el.getBoundingClientRect();
-      const p = Math.max(0, Math.min(0.999, -r.top / Math.max(1, r.height * 0.75)));
+      const raw = scope ? (window.innerHeight * 0.85 - r.top) / Math.max(1, r.height + window.innerHeight * 0.35) : -r.top / Math.max(1, r.height * 0.75);
+      const p = Math.max(0, Math.min(0.999, raw));
       const i = Math.floor(p * greetings.length);
       if (i !== last.current) { last.current = i; setScrollIdx(i); setPicked(null); }
     };
