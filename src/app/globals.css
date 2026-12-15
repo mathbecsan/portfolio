@@ -166,6 +166,30 @@ html, body {
   .site-nav__links { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); padding-right: 24px; }
 }
 
+/* Nav glyphs (NavGlyph.tsx): 7×7 pixel objects that morph on hover, scatter on press,
+   and reassemble on the page you land on. */
+.site-nav__link, .site-nav__cta { display: inline-flex; align-items: center; gap: 0.6em; }
+.ng { width: 1.4em; height: 1.4em; flex-shrink: 0; overflow: visible; }
+.ng rect {
+  fill: currentColor; opacity: calc(var(--a) * 0.9);
+  transform-box: fill-box; transform-origin: center;
+  transform: scale(calc(0.2 + var(--a) * 0.8));
+  transition: opacity 0.22s ease var(--d), transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d), fill 0.3s ease var(--d);
+}
+.site-nav__link:hover .ng rect, .site-nav__link:focus-visible .ng rect,
+.site-nav__cta:hover .ng rect, .site-nav__cta:focus-visible .ng rect {
+  opacity: var(--b); transform: scale(calc(0.2 + var(--b) * 0.8)); fill: var(--c);
+}
+.site-nav__link:active .ng rect, .site-nav__cta:active .ng rect {
+  opacity: 1; transform: translate(var(--dx), var(--dy)) scale(0.55); transition-duration: 0.14s; transition-delay: 0s;
+}
+[aria-current="page"] > .ng rect { animation: ng-assemble 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--d) + 120ms) backwards; }
+@keyframes ng-assemble { from { opacity: 0; transform: translate(calc(var(--dx) * 1.6), calc(var(--dy) * 1.6)) scale(0.3) rotate(90deg); fill: var(--c); } }
+@media (max-width: 767px) { .site-nav__link, .site-nav__cta { gap: 0.45em; } .ng { width: 1.1em; height: 1.1em; } }
+@media (prefers-reduced-motion: reduce) {
+  .ng rect { transition: opacity 0.15s ease, fill 0.15s ease; transform: none !important; animation: none !important; }
+}
+
 /* Offset page content below the fixed nav */
 .below-site-nav { padding-top: var(--site-nav-h); }
 

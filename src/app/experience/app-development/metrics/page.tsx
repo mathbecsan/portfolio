@@ -10,7 +10,7 @@ export default function MetricsPage() {
     >
       <SiteNav current="Projects" />
       <div className="below-site-nav">
-        <Breadcrumbs bar items={[{ label: "Projects", href: "/projects" }, { label: "App Development", href: "/experience/app-development" }, { label: "Metrics of Impact" }]} />
+        <Breadcrumbs bar items={[{ label: "Projects", href: "/projects" }, { label: "App Development", href: "/experience/app-development" }, { label: "Speak.io", href: "/experience/app-development/speakio" }, { label: "Metrics of Impact" }]} />
       </div>
 
       {/* ── Top Bauhaus strip ── */}

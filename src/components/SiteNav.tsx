@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import NavGlyph from "./NavGlyph";
 
 /* ── Site-wide navigation ───────────────────────────────────────────────
  * One nav for every page, styled in globals.css (.site-nav*).
@@ -12,7 +13,7 @@ export const SITE_LINKS = [
   { label: "Experience",         href: "/experience", cta: true },
   { label: "Projects",           href: "/projects" },
   { label: "Playground",         href: "/playground" },
-  // Blog is hidden for now: /blog still builds but isn't linked. Re-add { label: "Blog", href: "/blog" } here to bring it back.
+  { label: "Blog",               href: "/blog" },
   { label: "News",               href: "/news" },
   { label: "Contact",            href: "/contact" },
 ] as const;
@@ -55,7 +56,8 @@ export default function SiteNav({ current, variant = "bar" }: { current?: SiteSe
               aria-current={active ? "page" : undefined}
               transitionTypes={direction(here, i)}
             >
-              {isCta ? `${l.label} ✦` : l.label}
+              <NavGlyph name={l.label} seed={i} />
+              <span>{l.label}</span>
               {/* One indicator, shared across pages, so it glides from the old tab to the new one. */}
               {active && <span className="site-nav__ind" aria-hidden="true" style={{ viewTransitionName: "nav-indicator" }} />}
             </Link>
