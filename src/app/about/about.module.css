@@ -136,34 +136,35 @@
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
   opacity: 0; user-select: none;
 }
-.pmStage img[data-s="prev"] { opacity: 1; z-index: 1; }
-.pmStage img[data-s="cur"] { opacity: 1; z-index: 2; animation: 0.95s cubic-bezier(0.65, 0, 0.35, 1) both; }
-.pm[data-shape="circle"]   img[data-s="cur"] { animation-name: pmCircle; }
-.pm[data-shape="triangle"] img[data-s="cur"] { animation-name: pmTriangle; }
-.pm[data-shape="square"]   img[data-s="cur"] { animation-name: pmSquare; }
-.pm[data-shape="bar"]      img[data-s="cur"] { animation-name: pmBar; }
-.pm[data-shape="fade"]     img[data-s="cur"] { animation: pmFade 0.4s ease both; }
-@keyframes pmCircle   { from { clip-path: circle(0% at 62% 34%); }  to { clip-path: circle(150% at 62% 34%); } }
-@keyframes pmTriangle { from { clip-path: polygon(50% 48%, 50% 48%, 50% 48%); } to { clip-path: polygon(50% -160%, 260% 210%, -160% 210%); } }
-@keyframes pmSquare   { from { clip-path: inset(50% 50% 50% 50%); } to { clip-path: inset(0% 0% 0% 0%); } }
-@keyframes pmBar      { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes pmFade     { from { opacity: 0; } to { opacity: 1; } }
-
-/* A coloured Bauhaus shape that pops just ahead of each reveal. */
-.pmFlash {
-  position: absolute; z-index: 3; left: 50%; top: 42%; width: 42%; aspect-ratio: 1; translate: -50% -50%;
-  background: var(--sw); pointer-events: none; mix-blend-mode: multiply;
-  animation: pmFlash 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+.pmStage img[data-s="prev"] { opacity: 1; z-index: 1; animation: pmOut 1.3s cubic-bezier(0.45, 0, 0.2, 1) both; }
+.pmStage img[data-s="cur"] {
+  opacity: 1; z-index: 2;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
 }
-.pm[data-shape="circle"]   .pmFlash { border-radius: 50%; }
-.pm[data-shape="triangle"] .pmFlash { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-.pm[data-shape="square"]   .pmFlash { rotate: 45deg; }
-.pm[data-shape="bar"]      .pmFlash { width: 18%; aspect-ratio: 1 / 4; }
-@keyframes pmFlash {
-  0%   { opacity: 0; transform: scale(0.2); }
-  30%  { opacity: 0.9; transform: scale(1); }
-  100% { opacity: 0; transform: scale(2.2); }
+/* Feathered masks, so each style washes in rather than being cut in. */
+.pm[data-shape="circle"] img[data-s="cur"] {
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+  -webkit-mask-position: 50% 34%; mask-position: 50% 34%;
+  animation: pmCircle 1.3s cubic-bezier(0.65, 0, 0.25, 1) both, pmSettle 1.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+.pm[data-shape="sweep"] img[data-s="cur"] {
+  -webkit-mask-image: linear-gradient(115deg, #000 42%, transparent 58%); mask-image: linear-gradient(115deg, #000 42%, transparent 58%);
+  -webkit-mask-size: 300% 100%; mask-size: 300% 100%;
+  animation: pmSweep 1.3s cubic-bezier(0.65, 0, 0.25, 1) both, pmSettle 1.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.pm[data-shape="rise"] img[data-s="cur"] {
+  -webkit-mask-image: linear-gradient(to top, #000 42%, transparent 58%); mask-image: linear-gradient(to top, #000 42%, transparent 58%);
+  -webkit-mask-size: 100% 300%; mask-size: 100% 300%;
+  animation: pmRise 1.3s cubic-bezier(0.65, 0, 0.25, 1) both, pmSettle 1.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.pm[data-shape="fade"] img[data-s="cur"] { animation: pmFade 0.4s ease both; }
+.pm[data-shape="fade"] img[data-s="prev"] { animation: none; }
+@keyframes pmCircle { from { -webkit-mask-size: 0% 0%; mask-size: 0% 0%; } to { -webkit-mask-size: 340% 340%; mask-size: 340% 340%; } }
+@keyframes pmSweep  { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0% 0; mask-position: 0% 0; } }
+@keyframes pmRise   { from { -webkit-mask-position: 0 0%; mask-position: 0 0%; } to { -webkit-mask-position: 0 100%; mask-position: 0 100%; } }
+@keyframes pmSettle { from { transform: scale(1.07); } to { transform: scale(1); } }
+@keyframes pmOut    { from { transform: scale(1); filter: none; } to { transform: scale(0.97); filter: saturate(0.6) brightness(0.92); } }
+@keyframes pmFade   { from { opacity: 0; } to { opacity: 1; } }
 
 /* Label + dots sit on the portrait's top-left corner, clear of the overlapping snapshots. */
 .pmBar {
@@ -181,10 +182,15 @@
 .pmDots { display: flex; gap: 7px; }
 
 .pmDots button {
+  position: relative; overflow: hidden;
   width: 10px; height: 10px; padding: 0; border: 2px solid var(--ink); border-radius: 999px; background: transparent; cursor: pointer;
-  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s, border-color 0.2s;
 }
-.pmDots button[aria-pressed="true"] { width: 26px; background: var(--bauhaus-red); border-color: var(--bauhaus-red); }
+.pmDots button[aria-pressed="true"] { width: 30px; border-color: var(--bauhaus-red); background: rgba(230, 51, 41, 0.18); }
+/* The active dot fills up while the current style is on screen: a timer you can read. */
+.pmDots button i { position: absolute; inset: 0; background: var(--bauhaus-red); transform-origin: left; }
+.pm[data-run] .pmDots button i { animation: pmTimer var(--dwell) linear both; }
+@keyframes pmTimer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .pmDots button:hover { background: var(--bauhaus-yellow); }
 .pmDots button:focus-visible { outline: 2px solid var(--bauhaus-blue); outline-offset: 2px; }
 
