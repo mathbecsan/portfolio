@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import SiteNav, { Breadcrumbs } from "@/components/SiteNav";
 import { CaseStudyStyles, Figure, FullVideo, LoopVideo, Section, SectionNav, YouTubeFacade } from "@/components/CaseStudy";
+import RobotScrollCompanion from "@/components/RobotScrollCompanion";
 
 /* Connection — case study, told in the order the work happened:
  * dance → motion-capture data → TinyPilot → Claude animation → Blender via MCP → final video.
@@ -412,6 +413,7 @@ export default function ConnectionCaseStudy() {
           </div>
         </div>
       </section>
+      <RobotScrollCompanion robot="reachy" accent="#E63329" sections={SECTIONS} />
     </main>
   );
 }

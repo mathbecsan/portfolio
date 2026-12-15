@@ -9,6 +9,9 @@ import { REACHY_CSS } from "./ReachyBot";
 import GreetingBot, { type Greeting } from "./GreetingBot";
 import SwitchClip, { type SwitchLine } from "./SwitchClip";
 import GestureDemo, { type BodyTag } from "./GestureDemo";
+import ReachyBot from "./ReachyBot";
+import WildGallery, { type WildTile } from "./WildGallery";
+import RobotScrollCompanion from "@/components/RobotScrollCompanion";
 
 /* Reachy × Polyglot Science — case study.
  * Sources: Dec 1 2026 user sessions (Downloads/Videos of user interactin), transcribed locally
@@ -28,6 +31,7 @@ const SECTIONS = [
   { id: "overview", label: "Overview" },
   { id: "polyglot", label: "Polyglot Science" },
   { id: "build", label: "Building Reachy" },
+  { id: "wild", label: "In the wild" },
   { id: "conversations", label: "Conversations" },
   { id: "body", label: "Body language" },
   { id: "explorations", label: "Explorations" },
@@ -266,6 +270,33 @@ const EXPLORE_MOMENTS: Moment[] = [
   },
 ];
 
+/* Short silent loops cut from the session footage for the "In the wild" mosaic. */
+const W = (n: string) => ({ src: `${M}/wild-${n}.mp4`, poster: `${M}/wild-${n}-poster.jpg` });
+const WILD: WildTile[] = [
+  { ...W("two-reachys"), tag: "Robot ↔ robot", caption: "Two Reachy Minis, talking to each other in French", shape: "wide" },
+  { ...W("teaser"), tag: "Junín teaser", caption: "¡Conoce a Reachy Mini!", shape: "tall" },
+  { ...W("heartbeat"), tag: "Body signals", caption: "Midpoint review: Reachy listens to a story and a pulse", shape: "long" },
+  { ...W("gesture"), tag: "Gestures", caption: "Explaining 3D-printed concrete" },
+  { ...W("lean"), tag: "Listening", caption: "Leaning in for a course roadmap" },
+  { ...W("testimonial"), tag: "Reaction", caption: "“It felt a little bit human”", shape: "tall" },
+  { ...W("grumpy"), tag: "Personality", caption: "A “digital grumble”: one antenna up, one down" },
+  { ...W("hearing"), tag: "Perception", caption: "“Maybe it's a ghost note”" },
+  { ...W("wheel"), tag: "Trust", caption: "“Tú sigues llevando el volante”", shape: "long" },
+];
+
+/* Big-number spec grid under the hero. */
+const SPECS = [
+  { n: "30", u: "languages", d: "Reachy can listen and answer in with our setup" },
+  { n: "9", u: "conversations", d: "recorded on Dec 1, playable below with transcripts" },
+  { n: "5", u: "explorations", d: "role play, math, music, heartbeat, robot ↔ robot" },
+  { n: "3", u: "languages, 1 chat", d: "Spanish, English and Portuguese in one conversation" },
+  { n: "6", u: "gesture tags", d: "nods, laughs, happy, thinking, heartbeat, sleep" },
+  { n: "60", u: "min workshop", d: "the session we're taking to schools in Junín" },
+];
+
+const TICKER = ["Speaks 30 languages", "Moves when it talks", "First user sessions · Dec 1, 2026", "Quechua & Aymara next",
+  "Rural schools in Junín, Peru", "Funded by Invivo Lab", "Reachy Mini × Polyglot Science"];
+
 const NEXT_STEPS = [
   {
     when: "Before Junín · Dec 2026", c: "var(--bauhaus-red)",
@@ -423,42 +454,69 @@ export default function ReachyPolyglotCaseStudy() {
           ]} />
           <div className="rp-hero__top">
             <div className="rp-hero__copy">
-              <p className="cs-hero__eyebrow">Case study · Polyglot Science · 2026</p>
-              <h1>Reachy <em>×</em> Polyglot Science</h1>
+              <p className="rp-chip"><span>RM·01</span>Reachy Mini × Polyglot Science · 2026</p>
+              <h1>Reachy <em>×</em><br />Polyglot Science</h1>
+              <p className="rp-hero__tag">Speaks your language <i>·</i> Moves when it talks</p>
               <p className="rp-hero__lede">
                 Reachy Mini is a desktop robot that answers in your language and acts out its replies with its head and
                 antennas. We tested it with people at Stanford on December 1. In late December it comes with me to rural
                 schools in <b>Junín, Peru</b>.
               </p>
               <div className="rp-hero__ctas">
-                <a className="cs-btn cs-btn--solid" href="#conversations">Hear the conversations ↓</a>
+                <a className="cs-btn cs-btn--solid" href="#film">Roll the tape ↓</a>
                 <a className="cs-btn" href="#junin">The Junín plan ↓</a>
               </div>
             </div>
             <div className="rp-hero__bot">
+              <span className="rp-sticker rp-sticker--a">Dec 1<small>first user sessions</small></span>
+              <span className="rp-sticker rp-sticker--b">Next stop<small>Junín, Peru</small></span>
               <GreetingBot greetings={GREETINGS} />
               <p className="rp-hero__note">Scroll, or pick a language. These are the languages Polyglot Science teaches in; Reachy speaks the last five today, and Quechua and Aymara are the goal.</p>
             </div>
           </div>
-          <figure className="rp-hero__clip">
-            <figcaption className="rp-hero__cue"><b>Watch it switch</b><span>A participant asks in Spanish. Reachy answers in English until he asks: “Hablemos español.”</span></figcaption>
+        </div>
+      </header>
+
+      {/* ── Ticker ─────────────────────────────────────────────────────── */}
+      <div className="rp-ticker" aria-label={TICKER.join(" · ")}>
+        <div className="rp-ticker__track" aria-hidden="true">
+          {[0, 1].map((k) => (
+            <span key={k}>{TICKER.map((t) => <b key={t}>{t}<i>✦</i></b>)}</span>
+          ))}
+        </div>
+      </div>
+
+      {/* ── Roll the tape: the opening clip ───────────────────────────── */}
+      <section id="film" className="rp-film" aria-labelledby="film-title">
+        <div className="rp-film__inner">
+          <div className="rp-film__head">
+            <p className="rp-kicker">Roll the tape <span>· sound on</span></p>
+            <h2 id="film-title" className="rp-film__title">Watch it switch languages</h2>
+            <p className="rp-film__cue">A participant asks in Spanish. Reachy answers in English until he asks: <b>“Hablemos español.”</b> The transcript follows along; click a line to jump there.</p>
+          </div>
+          <div className="rp-film__clip">
             <SwitchClip src={`${M}/m-language-switch-f5246b1d.mp4`} poster={`${M}/m-language-switch-poster-4cd7208a.jpg`} lines={SWITCH}
               label="A participant asks Reachy a question in Spanish; Reachy answers in English, then switches to Spanish when asked" />
-          </figure>
-          <div className="cs-stats rp-stats">
-            <div className="cs-stat" style={{ "--c": "var(--bauhaus-red)" } as CSSProperties}><b>14</b><span>playable moments on this page: 9 conversations and 5 explorations</span></div>
-            <div className="cs-stat" style={{ "--c": "var(--bauhaus-yellow)" } as CSSProperties}><b>3</b><span>languages heard in one conversation: Spanish, English, Portuguese</span></div>
-            <div className="cs-stat" style={{ "--c": "var(--bauhaus-blue)" } as CSSProperties}><b>30</b><span>languages Reachy can speak with our setup</span></div>
-            <div className="cs-stat" style={{ "--c": "var(--cream)" } as CSSProperties}><b>Dec</b><span>Reachy travels to rural schools in Junín, Peru</span></div>
           </div>
-          <dl className="cs-meta">
+        </div>
+      </section>
+
+      {/* ── Spec grid ──────────────────────────────────────────────────── */}
+      <section className="rp-specs" aria-label="The project in numbers">
+        <div className="rp-specs__inner">
+          <ul className="rp-specs__grid">
+            {SPECS.map((x) => (
+              <li key={x.u}><b>{x.n}</b><strong>{x.u}</strong><span>{x.d}</span></li>
+            ))}
+          </ul>
+          <dl className="rp-meta">
             <div><dt>Role</dt><dd>Co-founder of Polyglot Science; robot programming, study design, facilitation &amp; curriculum</dd></div>
             <div><dt>Partners</dt><dd>Invivo Lab (workshop funding) · Stanford · CS334 collaborator Victoria Virgen (Heartsong)</dd></div>
             <div><dt>Timeline</dt><dd>Fall 2026 → Junín workshops, late December 2026</dd></div>
             <div><dt>Tools</dt><dd>Reachy Mini SDK, ElevenLabs Agents, heart-rate sensor, Whisper, Google Forms</dd></div>
           </dl>
         </div>
-      </header>
+      </section>
 
       <SectionNav items={SECTIONS} />
 
@@ -541,8 +599,17 @@ export default function ReachyPolyglotCaseStudy() {
         </ol>
       </Section>
 
-      {/* ── 04 Conversations ──────────────────────────────────────────── */}
-      <Section id="conversations" n={4} label="Conversations" title="Questions, answers and reactions" tone="cream">
+      {/* ── 04 In the wild ─────────────────────────────────────────────── */}
+      <Section id="wild" n={4} label="In the wild" title="Five seconds at a time" tone="ink">
+        <p className="cs-p">
+          Before the full conversations, a look around the room: short, silent loops from the Dec 1 sessions, the
+          midpoint review and the Junín teaser. Hover a tile to play it.
+        </p>
+        <WildGallery tiles={WILD} />
+      </Section>
+
+      {/* ── 05 Conversations ──────────────────────────────────────────── */}
+      <Section id="conversations" n={5} label="Conversations" title="Questions, answers and reactions" tone="cream">
         <p className="cs-p">
           Nine moments from the Dec 1 sessions. Pick one to play it with sound; the transcript follows along and you can
           click any line to jump there. Participants nicknamed Reachy <em>“Richie”</em>. Transcripts were made with Whisper
@@ -552,7 +619,7 @@ export default function ReachyPolyglotCaseStudy() {
       </Section>
 
       {/* ── 05 Body language ──────────────────────────────────────────── */}
-      <Section id="body" n={5} label="Body language" title="Antennas, nods and a thinking head" tone="ink">
+      <Section id="body" n={6} label="Body language" title="Antennas, nods and a thinking head" tone="ink">
         <p className="cs-p">
           Text on a screen can&apos;t lean in. Reachy&apos;s gestures were what participants talked about most afterwards:
           <em> “When he&apos;s searching for information… he&apos;s shaking his head a little bit. It was fun to watch.”</em>
@@ -573,7 +640,7 @@ export default function ReachyPolyglotCaseStudy() {
       </Section>
 
       {/* ── 06 Explorations ───────────────────────────────────────────── */}
-      <Section id="explorations" n={6} label="Explorations" title="Beyond Q&amp;A: five questions we pushed on">
+      <Section id="explorations" n={7} label="Explorations" title="Beyond Q&amp;A: five questions we pushed on">
         <p className="cs-p">
           Our first robot work was about movement: in <Link href="/experience/human-robot-interaction/connection">Connection</Link> we
           captured two people dancing and turned that data into animation. Reachy brought the movement back into a room
@@ -637,7 +704,7 @@ export default function ReachyPolyglotCaseStudy() {
       </Section>
 
       {/* ── 07 Survey ─────────────────────────────────────────────────── */}
-      <Section id="survey" n={7} label="Survey" title="What we asked, and why" tone="cream">
+      <Section id="survey" n={8} label="Survey" title="What we asked, and why" tone="cream">
         <p className="cs-p">
           After their sessions, participants answered a branching questionnaire (consent first, about 5–10 minutes,
           anonymous). Each section maps to a question we need answered before Junín: Is Reachy understood? Does it help people
@@ -647,7 +714,7 @@ export default function ReachyPolyglotCaseStudy() {
       </Section>
 
       {/* ── 08 What we saw ────────────────────────────────────────────── */}
-      <Section id="learnings" n={8} label="What we saw" title="Six things the footage taught us">
+      <Section id="learnings" n={9} label="What we saw" title="Six things the footage taught us">
         <p className="cs-p">Early observations from the recordings. They are qualitative and will be checked against the survey once responses are in.</p>
         <ol className="rp-learn">
           {LEARNINGS.map((l, i) => (
@@ -663,7 +730,7 @@ export default function ReachyPolyglotCaseStudy() {
       </Section>
 
       {/* ── 09 Junín ──────────────────────────────────────────────────── */}
-      <Section id="junin" n={9} label="Next: Junín" title="Aprende con Reachy Mini" tone="ink">
+      <Section id="junin" n={10} label="Next: Junín" title="Aprende con Reachy Mini" tone="ink">
         <p className="cs-p">
           At the end of December, Reachy comes with me to Peru to co-teach free workshops in languages, science and
           technology at rural schools in <b>Junín</b>, funded by <b>Invivo Lab</b>. This is where the online program
@@ -694,6 +761,22 @@ export default function ReachyPolyglotCaseStudy() {
         </div>
       </Section>
 
+      {/* ── Sign-off ──────────────────────────────────────────────────── */}
+      <section className="rp-end" aria-label="End of session">
+        <div className="rp-end__inner">
+          <div className="rp-end__bot"><ReachyBot gesture="sleep" title="Reachy Mini, asleep" /></div>
+          <div>
+            <p className="rp-kicker rp-kicker--dark">End of session <span>· for now</span></p>
+            <p className="rp-end__title">“Ve a dormir, Reachy.”</p>
+            <p className="rp-end__p">That&apos;s how every session ends: Reachy says goodnight and droops off to sleep. The next one starts in a classroom in Junín. Field notes land here in January 2027.</p>
+            <div className="rp-hero__ctas">
+              <a className="cs-btn cs-btn--solid" href="#junin">See the Junín plan ↑</a>
+              <a className="cs-btn" href={FORM_URL} target="_blank" rel="noopener noreferrer">Take the survey ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ── Credits ───────────────────────────────────────────────────── */}
       <section className="cs-sec cs-sec--ink" aria-label="Credits">
         <div className="cs-sec__inner">
@@ -708,28 +791,85 @@ export default function ReachyPolyglotCaseStudy() {
           </div>
         </div>
       </section>
+      <RobotScrollCompanion robot="reachy" accent="#FBBF24" sections={SECTIONS} />
     </main>
   );
 }
 
 const RP_CSS = `
-  /* hero */
-  .rp-hero__top { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.8fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+  /* hero (Microduck-style: model chip, big name, two-part tagline, stickers) */
+  .rp-hero { padding-bottom: clamp(48px, 6vw, 88px); background: radial-gradient(120% 90% at 85% 30%, #2a2416 0%, var(--ink) 55%); }
+  .rp-hero__top { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.85fr); gap: clamp(24px, 4vw, 64px); align-items: center; margin-top: clamp(10px, 2vw, 24px); }
   @media (max-width: 860px) { .rp-hero__top { grid-template-columns: 1fr; } .rp-hero__bot { max-width: 360px; justify-self: center; width: 100%; } }
-  .rp-hero h1 { margin: 0; font-size: clamp(52px, 7.4vw, 116px); line-height: 0.9; }
+  .rp-chip { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px; padding: 5px 14px 5px 5px; border-radius: 999px; border: 1px solid rgba(240,237,230,0.25);
+    font: 700 12px var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; color: rgba(240,237,230,0.8); }
+  .rp-chip span { padding: 4px 9px; border-radius: 999px; background: var(--bauhaus-yellow); color: var(--ink); font-family: var(--font-geist-mono), monospace; letter-spacing: 0.04em; }
+  .rp-hero h1 { margin: 0; font-size: clamp(56px, 8.4vw, 132px); line-height: 0.86; }
   .rp-hero h1 em { font-style: normal; color: var(--bauhaus-yellow); }
-  .rp-hero__lede { margin: clamp(18px, 2.4vw, 28px) 0 0; max-width: 40ch; font-family: var(--font-body); font-size: clamp(18px, 1.75vw, 22px); line-height: 1.5; color: rgba(240,237,230,0.9); }
+  .rp-hero__tag { margin: clamp(14px, 1.8vw, 22px) 0 0; font-family: var(--font-geist-mono), monospace; font-size: clamp(14px, 1.3vw, 17px); letter-spacing: 0.06em; text-transform: uppercase; color: var(--bauhaus-yellow); }
+  .rp-hero__tag i { font-style: normal; color: rgba(240,237,230,0.4); margin: 0 6px; }
+  .rp-hero__lede { margin: clamp(16px, 2vw, 22px) 0 0; max-width: 44ch; font-family: var(--font-body); font-size: clamp(17px, 1.6vw, 21px); line-height: 1.55; color: rgba(240,237,230,0.88); }
   .rp-hero__lede b { color: var(--bauhaus-yellow); }
   .rp-hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(20px, 2.6vw, 30px); }
+  .rp-hero__bot { position: relative; }
   .rp-hero__note { margin: 14px 0 0; text-align: center; font-family: var(--font-body); font-size: 13px; line-height: 1.5; color: rgba(240,237,230,0.6); }
-  .rp-hero__clip { margin: clamp(32px, 4.6vw, 60px) 0 0; }
-  .rp-hero__clip { display: grid; grid-template-columns: minmax(0, calc(68vh * 16 / 9)) minmax(200px, 1fr); gap: clamp(20px, 3vw, 40px); align-items: end; }
-  .rp-hero__clip > .sc { grid-row: 1; grid-column: 1; }
-  .rp-hero__cue { grid-row: 1; grid-column: 2; padding-bottom: 60px; max-width: 30ch; display: grid; gap: 10px; font-family: var(--font-body); color: rgba(240,237,230,0.8); font-size: 15px; }
-  @media (max-width: 1000px) { .rp-hero__clip { grid-template-columns: 1fr; } .rp-hero__cue { grid-column: 1; padding-bottom: 0; max-width: none; } .rp-hero__clip > .sc { grid-row: 2; } }
-  .rp-hero__cue span { font-size: clamp(16px, 1.5vw, 19px); line-height: 1.5; }
-  .rp-hero__cue b { font: 800 12px var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--bauhaus-yellow); }
-  .rp-hero .rp-stats { margin-top: clamp(32px, 4.4vw, 56px); }
+  .rp-sticker { position: absolute; z-index: 2; display: grid; place-items: center; align-content: center; width: 92px; height: 92px; border-radius: 50%; text-align: center;
+    font: 400 24px/0.9 var(--font-display); text-transform: uppercase; letter-spacing: 0.02em; box-shadow: 3px 4px 0 rgba(0,0,0,0.45); }
+  .rp-sticker small { display: block; margin-top: 4px; font: 800 9px/1.2 var(--font-body); letter-spacing: 0.08em; max-width: 70px; }
+  .rp-sticker--a { left: -6px; top: 50%; background: var(--bauhaus-red); color: #fff; transform: rotate(-12deg); }
+  .rp-sticker--b { right: -4px; top: 40%; background: var(--cream); color: var(--ink); transform: rotate(9deg); border-radius: 18px; width: 104px; height: 74px; }
+  @media (max-width: 500px) { .rp-sticker { transform: scale(0.8); } }
+
+  /* ticker */
+  .rp-ticker { overflow: hidden; background: var(--bauhaus-yellow); color: var(--ink); border-block: 2px solid var(--ink); }
+  .rp-ticker__track { display: flex; width: max-content; animation: rp-marquee 38s linear infinite; }
+  .rp-ticker__track > span { display: flex; flex-shrink: 0; }
+  .rp-ticker b { display: inline-flex; align-items: center; gap: 22px; padding: 12px 0 10px 22px; font: 400 clamp(20px, 2vw, 28px)/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+  .rp-ticker i { font-style: normal; font-size: 0.6em; color: var(--bauhaus-red); }
+  @keyframes rp-marquee { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .rp-ticker__track { animation: none; } }
+
+  /* roll the tape */
+  .rp-film { background: #0b0b0b; color: var(--cream); padding: clamp(56px, 7vw, 100px) var(--gutter); }
+  .rp-film__inner { max-width: 1200px; margin: 0 auto; }
+  .rp-film__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 12px clamp(24px, 4vw, 56px); align-items: end; margin-bottom: clamp(22px, 3vw, 36px); }
+  .rp-film__head .rp-kicker { grid-column: 1 / -1; }
+  @media (max-width: 860px) { .rp-film__head { grid-template-columns: 1fr; } }
+  .rp-kicker { margin: 0; font: 800 12px var(--font-body); letter-spacing: 0.22em; text-transform: uppercase; color: var(--bauhaus-yellow); }
+  .rp-kicker span { color: rgba(240,237,230,0.5); font-weight: 600; }
+  .rp-kicker--dark { color: var(--bauhaus-red); } .rp-kicker--dark span { color: rgba(31,41,55,0.55); }
+  .rp-film__title { margin: 0; font: 400 clamp(44px, 6.4vw, 92px)/0.9 var(--font-display); text-transform: uppercase; letter-spacing: 0.01em; }
+  .rp-film__cue { margin: 0; font-family: var(--font-body); font-size: clamp(16px, 1.4vw, 19px); line-height: 1.55; color: rgba(240,237,230,0.78); max-width: 46ch; }
+  .rp-film__cue b { color: var(--cream); }
+  .rp-film__clip { padding-right: 10px; }
+
+  /* spec grid */
+  .rp-specs { background: #F0EDE6; padding: clamp(48px, 6vw, 88px) var(--gutter) clamp(36px, 4vw, 56px); }
+  .rp-specs__inner { max-width: 1200px; margin: 0 auto; }
+  .rp-specs__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+  .rp-specs__grid li { padding: 20px 16px 22px 0; display: grid; gap: 4px; align-content: start; }
+  .rp-specs__grid li + li { padding-left: 16px; border-left: 1px solid rgba(31,41,55,0.18); }
+  .rp-specs__grid b { font: 400 clamp(56px, 6vw, 92px)/0.85 var(--font-display); color: var(--ink); }
+  .rp-specs__grid li:nth-child(3n+1) b { color: var(--bauhaus-red); } .rp-specs__grid li:nth-child(3n+2) b { color: var(--bauhaus-blue); } .rp-specs__grid li:nth-child(3n) b { color: #C98A00; }
+  .rp-specs__grid strong { font: 800 12px var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; }
+  .rp-specs__grid span { font: 400 14px/1.45 var(--font-body); color: rgba(31,41,55,0.72); }
+  @media (max-width: 1000px) { .rp-specs__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .rp-specs__grid li:nth-child(4) { padding-left: 0; border-left: 0; } .rp-specs__grid li:nth-child(n+4) { border-top: 1px solid rgba(31,41,55,0.18); } }
+  @media (max-width: 560px) { .rp-specs__grid { grid-template-columns: 1fr 1fr; } .rp-specs__grid li { padding-left: 0 !important; border-left: 0 !important; } .rp-specs__grid li:nth-child(n+3) { border-top: 1px solid rgba(31,41,55,0.18); } .rp-specs__grid li:nth-child(even) { padding-left: 14px !important; } }
+  .rp-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: clamp(22px, 3vw, 36px) 0 0; border-top: 1px solid rgba(31,41,55,0.2); }
+  .rp-meta > div { padding: 16px 16px 0 0; }
+  .rp-meta dt { font: 800 11px var(--font-body); letter-spacing: 0.2em; text-transform: uppercase; color: rgba(31,41,55,0.55); margin: 0 0 6px; }
+  .rp-meta dd { margin: 0; font: 400 15px/1.5 var(--font-body); color: var(--ink); }
+  @media (max-width: 860px) { .rp-meta { grid-template-columns: 1fr 1fr; row-gap: 8px; } }
+  @media (max-width: 500px) { .rp-meta { grid-template-columns: 1fr; } }
+
+  /* sign-off */
+  .rp-end { background: var(--bauhaus-yellow); color: var(--ink); padding: clamp(48px, 6vw, 88px) var(--gutter); }
+  .rp-end__inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: minmax(140px, 260px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+  @media (max-width: 700px) { .rp-end__inner { grid-template-columns: 1fr; } .rp-end__bot { max-width: 180px; } }
+  .rp-end__title { margin: 10px 0 12px; font: 400 clamp(48px, 7vw, 104px)/0.9 var(--font-display); text-transform: uppercase; }
+  .rp-end__p { margin: 0; max-width: 52ch; font: 400 clamp(16px, 1.4vw, 19px)/1.6 var(--font-body); }
+  .rp-end .cs-btn { border-color: var(--ink); color: var(--ink); }
+  .rp-end .cs-btn--solid { background: var(--ink); color: var(--cream); }
 
   /* feedback, shared */
   .rp a:focus-visible, .rp button:focus-visible, .rp summary:focus-visible { outline: 3px solid var(--bauhaus-blue); outline-offset: 3px; }
@@ -740,8 +880,6 @@ const RP_CSS = `
   .rp-h3--ink { color: var(--cream); }
   @media (prefers-reduced-motion: reduce) { .rp .cs-btn { transition: none; } }
 
-  .rp-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  @media (max-width: 860px) { .rp-stats { grid-template-columns: 1fr 1fr; row-gap: 22px; } .rp-stats .cs-stat:nth-child(3) { padding-left: 0; border-left: 0; } }
   .rp-split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
   @media (max-width: 900px) { .rp-split { grid-template-columns: 1fr; } }
   .rp-langs { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }

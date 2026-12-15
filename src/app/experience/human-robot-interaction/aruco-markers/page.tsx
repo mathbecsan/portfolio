@@ -6,6 +6,7 @@ import MarkerGame from "./MarkerGame";
 import PhotoHunt from "./PhotoHunt";
 import { Anatomy, HeroRoom } from "./Extras";
 import { PHOTOS } from "./data";
+import RobotScrollCompanion from "@/components/RobotScrollCompanion";
 
 /* Bit by Bit — a mini game about designing ArUco markers, from office hours with Yalcin and a photo walk round the
  * Stanford Robotics Center (SRC). Look and feel after Charcuterie (charcuterie.elastiq.ch): electric blue, thin
@@ -128,6 +129,7 @@ export default function BitByBit() {
           <a href="https://charcuterie.elastiq.ch/" target="_blank" rel="noreferrer">Charcuterie</a>.
         </p>
       </Section>
+      <RobotScrollCompanion robot="reachy" accent="#6B73FF" sections={SECTIONS} />
     </main>
   );
 }
