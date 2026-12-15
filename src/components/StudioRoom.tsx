@@ -607,7 +607,7 @@ export default function StudioRoom() {
       `}</style>
 
       <div className="studio__hud">
-        <h1 id="studio-title" className="studio__label"><span>✦</span> Interactive Studio</h1>
+        <h1 id="studio-title" className="studio__label"><span>✦</span> Playground</h1>
         {era === "past" && <p className="studio__era-tag">A look into the past</p>}
         <div className="studio__count" data-complete={roomDone || undefined}>
           <p className="studio__count-num" aria-live="polite">
