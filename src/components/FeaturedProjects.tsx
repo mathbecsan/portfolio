@@ -48,8 +48,8 @@ const fromProjects = (slug: string, o: Partial<Featured> = {}): Featured => {
 const clip = (name: string) => ({ src: `/home/${name}.mp4`, poster: `/home/${name}-poster.jpg` });
 
 export const FEATURED: Featured[] = [
-  fromProjects("connection", { clip: clip("connection"), size: "hero" }),
-  fromProjects("reachoreo", { clip: clip("reachoreo") }),
+  fromProjects("reachoreo", { clip: clip("reachoreo"), size: "hero" }),
+  fromProjects("connection", { clip: clip("connection") }),
   fromProjects("reachy-polyglot-science", {
     title: "Human-Centered Robotics",
     subtitle: "Immersive Language and STEM Learning in Extreme Environments with Interactive Embodied AI",

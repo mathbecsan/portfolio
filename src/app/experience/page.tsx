@@ -9,13 +9,14 @@ import { useReveal } from "@/components/useReveal";
 // Topics and social links are shared with the homepage contact section and /contact.
 
 
+// Real YouTube thumbnails (self-hosted, cropped to 16:9) with the title set as live text.
 const VIDEO_CARDS = [
-  { src: "/experience-screen5/link-1.svg", label: "Polyglot Science",          accent: "#FBBF24", url: "https://youtu.be/ejLeOqRVCW0" },
-  { src: "/experience-screen5/link-2.svg", label: "Quechua Transcreation",     accent: "#E31E24", url: "https://www.youtube.com/watch?v=ROownOToAvk" },
-  { src: "/experience-screen5/link-3.svg", label: "Full-ride Scholarship",     accent: "#005CAA", url: "https://www.youtube.com/watch?v=WGzLBY6mQx0" },
-  { src: "/experience-screen5/link-4.svg", label: "Entrevista Becarios",       accent: "#FBBF24", url: "https://www.youtube.com/watch?v=wlxoo4pVtw4" },
-  { src: "/experience-screen5/link-5.svg", label: "Pregrado en el Extranjero", accent: "#E31E24", url: "https://www.youtube.com/watch?v=ywOGJ8Qfo1o" },
-  { src: "/experience-screen5/link-6.svg", label: "Abundant Technologies",     accent: "#005CAA", url: "https://www.youtube.com/watch?v=1FEWTn7qaqk" },
+  { thumb: "/experience-screen5/thumb-polyglot.webp",    kind: "Talk",      title: "Scientist? Polyglot? Why not both?",                     venue: "Polyglot Science × TEDx Barrios Altos",   accent: "#FBBF24", url: "https://youtu.be/ejLeOqRVCW0" },
+  { thumb: "/experience-screen5/thumb-quechua.webp",     kind: "Talk",      title: "Quechua and community-led transcreation",                venue: "Unicode Technology Workshop 2025",        accent: "#E63329", url: "https://www.youtube.com/watch?v=ROownOToAvk" },
+  { thumb: "/experience-screen5/thumb-scholarship.webp", kind: "Interview", title: "Full-ride scholarship to Stanford",                      venue: "Peruvian-North American Cultural Center", accent: "#005CAA", url: "https://www.youtube.com/watch?v=WGzLBY6mQx0" },
+  { thumb: "/experience-screen5/thumb-becarios.webp",    kind: "Interview", title: "Entrevista entre becarios peruanos de Stanford",         venue: "Leslie, Mathias y Valentina",             accent: "#FBBF24", url: "https://www.youtube.com/watch?v=wlxoo4pVtw4" },
+  { thumb: "/experience-screen5/thumb-extranjero.webp",  kind: "Panel",     title: "¿Cómo obtener un pregrado, posgrado o estancia en el extranjero?", venue: "Science Clubs International", accent: "#E63329", url: "https://www.youtube.com/watch?v=ywOGJ8Qfo1o" },
+  { thumb: "/experience-screen5/thumb-inclusion.webp",   kind: "Talk",      title: "Redefining digital inclusion from Peru to the world",    venue: "Abundant Intelligences",                  accent: "#005CAA", url: "https://www.youtube.com/watch?v=1FEWTn7qaqk" },
 ];
 
 export default function ExperiencePage() {
@@ -53,7 +54,7 @@ export default function ExperiencePage() {
         flexDirection: "column",
       }}
     >
-      <BauhausScrollOrnament />
+      <BauhausScrollOrnament hideOnMobile />
 
       <SiteNav current="Experience" />
 
@@ -188,28 +189,38 @@ export default function ExperiencePage() {
 
       {/* ── Screen 5: Video Interviews & Presentations ── */}
       <style>{`
-        .video-card { position: relative; overflow: hidden; cursor: pointer; border-radius: 4px; }
-        .video-card img { width: 100%; height: auto; display: block; transition: transform 0.3s ease; }
-        .video-card:hover img { transform: scale(1.03); }
-        .video-card .vc-overlay {
-          position: absolute; inset: 0;
-          background: rgba(0,0,0,0);
-          transition: background 0.3s ease;
-          pointer-events: none;
-        }
-        .video-card:hover .vc-overlay { background: rgba(0,0,0,0.18); }
-        /* fluid motion: lift with a Bauhaus offset shadow in the card's colour, Watch chip slides in */
-        .video-card { transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), box-shadow 0.35s cubic-bezier(0.22,1,0.36,1); }
+        .vc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+        @media (max-width: 960px) { .vc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 600px) { .vc-grid { grid-template-columns: minmax(0, 1fr); } }
+        .video-card { position: relative; display: flex; flex-direction: column; text-decoration: none; color: var(--ink);
+          background: #fff; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden;
+          transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), box-shadow 0.35s cubic-bezier(0.22,1,0.36,1); }
+        .vc-thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); border-bottom: 2px solid var(--ink); }
+        .vc-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+          transition: transform 0.6s cubic-bezier(0.22,1,0.36,1), filter 0.4s; }
+        .vc-thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(13,13,13,0.45), rgba(13,13,13,0) 45%);
+          opacity: 0.6; transition: opacity 0.3s; pointer-events: none; }
+        .vc-corner { position: absolute; top: 0; left: 0; width: 18px; height: 18px; background: var(--accent); z-index: 1;
+          transition: width 0.4s cubic-bezier(0.22,1,0.36,1), height 0.4s cubic-bezier(0.22,1,0.36,1); }
+        .vc-kind { position: absolute; top: 10px; right: 10px; z-index: 1; padding: 4px 9px; border-radius: 999px; background: rgba(13,13,13,0.78);
+          color: #fff; font: 700 10px var(--font-geist-mono, monospace); letter-spacing: 0.14em; text-transform: uppercase; }
+        .vc-play { position: absolute; left: 12px; bottom: 12px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px 7px 10px; border-radius: 999px;
+          background: var(--accent); color: var(--ink); font: 800 12px var(--font-body); letter-spacing: 0.14em; text-transform: uppercase;
+          opacity: 0; transform: translateY(12px); transition: opacity 0.3s, transform 0.4s cubic-bezier(0.34,1.56,0.64,1); pointer-events: none; }
+        .vc-play[data-dark] { color: #fff; }
+        .vc-play svg { width: 14px; height: 14px; }
+        .vc-body { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; flex: 1; }
+        .vc-venue { margin: 0; font: 600 11px var(--font-geist-mono, monospace); letter-spacing: 0.1em; text-transform: uppercase; color: rgba(13,13,13,0.6); }
+        .vc-title { margin: 0; font: 700 clamp(16px, 1.35vw, 19px)/1.25 var(--font-body); color: var(--ink); text-wrap: balance; }
+        /* fluid motion: lift with a Bauhaus offset shadow in the card's colour, corner square grows, Watch chip slides in */
         .video-card:hover, .video-card:focus-visible { transform: translate(-4px, -4px); box-shadow: 8px 8px 0 var(--accent); }
         .video-card:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--accent); transition-duration: 0.1s; }
-        .video-card img { transition: transform 0.6s cubic-bezier(0.22,1,0.36,1); }
-        .video-card:hover img { transform: scale(1.06); }
-        .vc-play { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px 7px 10px; border-radius: 999px;
-          background: var(--accent); color: #fff; font: 800 12px var(--font-body); letter-spacing: 0.14em; text-transform: uppercase;
-          opacity: 0; transform: translateY(12px); transition: opacity 0.3s, transform 0.4s cubic-bezier(0.34,1.56,0.64,1); pointer-events: none; }
-        .vc-play svg { width: 14px; height: 14px; }
+        .video-card:hover .vc-thumb img, .video-card:focus-visible .vc-thumb img { transform: scale(1.06); }
+        .video-card:hover .vc-thumb::after, .video-card:focus-visible .vc-thumb::after { opacity: 1; }
+        .video-card:hover .vc-corner, .video-card:focus-visible .vc-corner { width: 34px; height: 34px; }
         .video-card:hover .vc-play, .video-card:focus-visible .vc-play { opacity: 1; transform: none; }
         .video-card:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+        @media (hover: none) { .vc-play { opacity: 1; transform: none; } }
 
         .xp-strip-in { animation: xp-strip 1.1s cubic-bezier(0.22,1,0.36,1) 0.1s backwards; }
         @keyframes xp-strip { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
@@ -222,7 +233,7 @@ export default function ExperiencePage() {
         @keyframes xp-grow { from { transform: scale(0); } }
         @keyframes xp-eye { 0%, 100% { transform: translate(-50%, -50%) rotate(0); } 50% { transform: translate(-46%, -54%) rotate(18deg); } }
         @media (prefers-reduced-motion: reduce) {
-          .video-card, .video-card img, .vc-play { transition: none; }
+          .video-card, .vc-thumb img, .vc-corner, .vc-play { transition: none; }
           .xp-strip-in, .xp-arrow, .xp-arrow:hover, .xp-quarter, .xp-eye { animation: none; }
         }
       `}</style>
@@ -236,16 +247,26 @@ export default function ExperiencePage() {
         </div>
 
         {/* 3×2 grid of video cards */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "clamp(12px, 2vw, 24px)" }}>
+        <div className="vc-grid">
           {VIDEO_CARDS.map((card, i) => (
             <a key={card.url} href={card.url} target="_blank" rel="noopener noreferrer"
               className="video-card"
+              aria-label={`${card.kind}: ${card.title}, ${card.venue} (YouTube, opens in a new tab)`}
               data-rv="up" data-rv-d={String((i % 3) + Math.floor(i / 3))}
-              style={{ display: "block", textDecoration: "none", "--accent": card.accent } as CSSProperties}
+              style={{ "--accent": card.accent } as CSSProperties}
             >
-              <img loading="lazy" decoding="async" src={card.src} alt={card.label} />
-              <div className="vc-overlay" />
-              <span className="vc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>Watch</span>
+              <div className="vc-thumb">
+                <img loading="lazy" decoding="async" src={card.thumb} alt="" width={960} height={540} />
+                <span className="vc-corner" aria-hidden="true" />
+                <span className="vc-kind" aria-hidden="true">{card.kind}</span>
+                <span className="vc-play" aria-hidden="true" data-dark={card.accent === "#FBBF24" ? undefined : ""}>
+                  <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>Watch
+                </span>
+              </div>
+              <div className="vc-body" aria-hidden="true">
+                <p className="vc-venue">{card.venue}</p>
+                <h3 className="vc-title">{card.title}</h3>
+              </div>
             </a>
           ))}
         </div>
