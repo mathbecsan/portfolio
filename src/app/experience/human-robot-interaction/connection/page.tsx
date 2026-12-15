@@ -13,7 +13,7 @@ import RobotScrollCompanion from "@/components/RobotScrollCompanion";
 
 export const metadata: Metadata = {
   title: "Connection — Mathias Becerra",
-  description: "From a motion-captured duet to TinyPilot, a Claude-made particle film and Blender animation via MCP: how two strangers finding a shared rhythm became movement data, and then a story.",
+  description: "Teaching humanoid robots Latin dance starts with data: a motion-captured salsa duet, turned into skeletons in TinyPilot and 3D animation with Claude and Blender via MCP, set against earlier attempts to make robots dance.",
 };
 
 const M = "/case-studies/connection";
@@ -22,6 +22,7 @@ const YOUTUBE_ID = "ZT0ZMpkVznA"; // "Final Video – CS344" (4:47)
 const SECTIONS = [
   { id: "overview", label: "Overview" },
   { id: "inspiration", label: "Inspiration" },
+  { id: "precedents", label: "Precedents" },
   { id: "dance", label: "1 · Dance" },
   { id: "data", label: "2 · Mocap data" },
   { id: "tinypilot", label: "3 · TinyPilot" },
@@ -39,6 +40,26 @@ const STAGES = [
   { n: 5, id: "blender", t: "Blender + MCP", c: "var(--cream)" },
 ];
 
+const PRECEDENTS = [
+  { year: "2003", title: "HRP-2 learns a folk dance by watching", c: "var(--bauhaus-red)", href: "https://robogaku.jp/en/history/integration/I-2005-3.html",
+    what: "Motion capture of a dance master became key poses and step primitives, adjusted to the robot's limits: the first biped to reproduce a whole-body human dance, legs included.",
+    take: "Mocap can teach a robot a cultural dance, if you keep what makes it that dance." },
+  { year: "2011", title: "A NAO robot learns samba to the beat", c: "var(--bauhaus-yellow)", href: "https://link.springer.com/chapter/10.1007/978-3-642-24769-9_29",
+    what: "Samba dancers were captured and their movement mapped onto the musical meter, then retargeted onto a small humanoid (Sousa, Oliveira, Reis & Gouyon, University of Porto).",
+    take: "Latin dance lives in its rhythm: tie the moves to the beat, not only to the poses." },
+  { year: "2020", title: "Boston Dynamics: “Do You Love Me?”", c: "var(--ink)", href: "https://www.youtube.com/watch?v=fn3KWM1kuAw",
+    what: "The most watched robot dance ever, programmed move by move rather than learned from people.",
+    take: "The hardware can dance. Learning the dance from humans is the open part." },
+  { year: "2023", title: "Expressive salsa arms for human-robot dancing", c: "#F472B6", href: "https://dataspace.princeton.edu/handle/88435/dsp01cn69m743f",
+    what: "A Princeton thesis builds salsa arm movements from motion primitives, toward a robot that dances salsa with a person.",
+    take: "Partner dance needs a vocabulary the robot can read and combine." },
+  { year: "2024", title: "ExBody: humanoids that move expressively", c: "var(--bauhaus-blue)", href: "https://expressive-humanoid.github.io/",
+    what: "UC San Diego trained a Unitree H1 to imitate human mocap clips, dance included, while its legs keep it balanced; ExBody2 extends it to the G1.",
+    take: "Learned policies can dance from data, but they inherit whatever the dataset holds." },
+  { year: "2025", title: "CoMPAS3D: salsa as a nonverbal language", c: "var(--bauhaus-red)", href: "https://rosielab.github.io/compas3d/",
+    what: "Over three hours of improvised salsa from nine couples, captured for humanoid AI and human-robot partner dancing (Rosie Lab, Simon Fraser University).",
+    take: "Lead and follow is communication. That is what our duet is about." },
+];
 const ARC = [
   { t: "Distance",          d: "One person sits at the edge of the space, unsure whether to join in.", c: "var(--charcoal)" },
   { t: "First contact",     d: "The other reaches out.", c: "var(--bauhaus-red)" },
@@ -110,14 +131,16 @@ export default function ConnectionCaseStudy() {
             { label: "Human-Robot Interaction", href: "/experience/human-robot-interaction" },
             { label: "Connection" },
           ]} />
-          <p className="cs-hero__eyebrow">Case study · 2026 · Chapter 1 of the robot work</p>
+          <p className="cs-hero__eyebrow">Case study · 2026 · Humanoid robots × Latin dance</p>
           <h1>Connection</h1>
           <p className="cs-lede">
-            Two strangers finding a shared rhythm. We danced a short scene in a motion-capture studio, then followed the
-            data through TinyPilot, a particle film made with Claude, and Blender animation driven through MCP.
+            Humanoid robots learn to dance from human movement data, and almost none of it is Latin dance. So we made some:
+            a salsa duet danced in a motion-capture studio, turned into skeletons in TinyPilot and 3D animation with
+            Claude and Blender through MCP. It is the first step toward teaching a humanoid robot salsa.
           </p>
           <dl className="cs-meta">
-            <div><dt>Role</dt><dd>Co-creator &amp; performer: concept, choreography, motion capture, film &amp; 3D prototypes</dd></div>
+            <div><dt>Role</dt><dd>Co-creator &amp; performer: concept, choreography, motion capture, 3D animation &amp; film</dd></div>
+            <div><dt>Goal</dt><dd>Latin dance movement data a humanoid robot can learn from</dd></div>
             <div><dt>Team</dt><dd>Mathias Becerra, Stephanie Zhao, with mocap support from Cayden (Movement Lab)</dd></div>
             <div><dt>Timeline</dt><dd>October 2026 · Stanford course group project</dd></div>
             <div><dt>Tools</dt><dd>Optical motion capture, BVH, TinyPilot, Claude, Blender + MCP, Filmora</dd></div>
@@ -138,15 +161,18 @@ export default function ConnectionCaseStudy() {
       <SectionNav items={SECTIONS} />
 
       {/* ── 01 Overview ───────────────────────────────────────────────── */}
-      <Section id="overview" n={1} label="Overview" title="From a slightly ridiculous ambition to a story about belonging">
+      <Section id="overview" n={1} label="Overview" title="Teaching a humanoid robot salsa, starting with our own bodies">
         <p className="cs-p">
-          I came into this project wanting to teach a humanoid robot a few Latin American dance steps. Underneath that
-          ambition was something more personal: reconnecting with my culture, and with movement, through dance.
+          I came into this project wanting to teach a humanoid robot a few Latin American dance steps: a salsa basic, a
+          turn, the way partners lead and follow. Underneath that ambition was something more personal: reconnecting
+          with my culture, and with movement, through dance.
         </p>
         <p className="cs-p">
-          Robots learn to move from data, so the first job was to make some. With Stephanie Zhao, I danced a short scene
-          in a motion-capture studio. Then we kept asking what the same movement could become. Each stage below
-          answered one question and raised the next.
+          Humanoid robots learn to move from motion-capture data, and the libraries they learn from are full of walking,
+          waving and pop choreography, not salsa. So the first job was to make the data. With Stephanie Zhao, I danced a
+          salsa duet in a motion-capture studio, then turned it into animated skeletons and 3D characters, the same
+          form of movement that robot-learning pipelines retarget onto a humanoid&apos;s joints. Each stage below answered
+          one question and raised the next.
         </p>
         <ol className="cn-path" aria-label="The five stages">
           {STAGES.map((s) => (
@@ -178,17 +204,51 @@ export default function ConnectionCaseStudy() {
           </div>
         </div>
         <p className="cs-p" style={{ marginTop: "clamp(28px, 4vw, 44px)" }}>
-          There was also a question underneath: how much Latin American dance actually appears in the data used to train
-          humanoid robots? Examples of robots dancing rumba or salsa are rare.
+          There was also a research question underneath: how much Latin American dance actually appears in the data used
+          to train humanoid robots? Very little. Robots have danced Japanese folk dance, samba and pop routines, but
+          examples of a humanoid dancing salsa or rumba, let alone with a partner, are rare. The next section shows what
+          has been tried.
         </p>
         <div className="cs-hmw">
           <small>How might we</small>
-          <p>…translate the rhythms I grew up with into movement data, and into a story people can feel about finding belonging?</p>
+          <p>…turn the salsa I grew up with into movement data a humanoid robot could learn from, and into a story people can feel about finding a shared rhythm?</p>
+        </div>
+      </Section>
+
+      {/* ── Precedents ────────────────────────────────────────────────── */}
+      <Section id="precedents" n={3} label="Precedents" title="Robots have danced before. Salsa, rarely.">
+        <p className="cs-p">
+          Teaching robots to dance from human movement is a twenty-year-old idea. Looking at how it has been done showed
+          us where Latin dance, and partner dance, are still missing.
+        </p>
+        <div className="cn-grid cn-grid--2">
+          <Figure caption="HRP-2 performs Aizu-bandaisan, a Japanese folk dance learned from a dance master's motion capture (AIST / University of Tokyo).">
+            <YouTubeFacade id="tnegMm7GiaM" title="HRP-2 dance: Aizu-bandaisan odori" poster="https://i.ytimg.com/vi/tnegMm7GiaM/hqdefault.jpg" />
+          </Figure>
+          <Figure caption="Boston Dynamics' “Do You Love Me?” (2020): Atlas, Spot and Handle dance, but every move was choreographed by hand.">
+            <YouTubeFacade id="fn3KWM1kuAw" title="Boston Dynamics: Do You Love Me?" poster="https://i.ytimg.com/vi/fn3KWM1kuAw/hqdefault.jpg" />
+          </Figure>
+        </div>
+        <ol className="cn-prec">
+          {PRECEDENTS.map((p) => (
+            <li key={p.title} style={{ "--c": p.c } as CSSProperties}>
+              <span className="cn-prec__year">{p.year}</span>
+              <div>
+                <h3><a href={p.href} target="_blank" rel="noopener noreferrer">{p.title} <span aria-hidden="true">↗</span></a></h3>
+                <p className="cn-prec__what">{p.what}</p>
+                <p className="cn-prec__take"><b>For us:</b> {p.take}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div className="cs-hmw">
+          <small>Where Connection fits</small>
+          <p>Folk dance, samba and pop have been tried; salsa mostly lives in one recent dataset, and almost no one has put it on a robot. We add a Latin duet with the part robots miss most: two people finding a shared rhythm.</p>
         </div>
       </Section>
 
       {/* ── Stage 1 · Dance ───────────────────────────────────────────── */}
-      <Section id="dance" n={3} label="Stage 1 · Dance" title="Dancing a scene to make the data">
+      <Section id="dance" n={4} label="Stage 1 · Dance" title="Dancing a scene to make the data">
         <StageTag n={1} />
         <p className="cs-p">
           It was our first time with a motion-capture system. Before anyone could dance, we spent a long time placing
@@ -229,7 +289,7 @@ export default function ConnectionCaseStudy() {
       </Section>
 
       {/* ── Stage 2 · Mocap data ──────────────────────────────────────── */}
-      <Section id="data" n={4} label="Stage 2 · Mocap data" title="What the cameras actually recorded" tone="ink">
+      <Section id="data" n={5} label="Stage 2 · Mocap data" title="What the cameras actually recorded" tone="ink">
         <StageTag n={2} />
         <p className="cs-p">
           Cameras around the room track the reflective markers; the software turns them into a skeleton for each of us,
@@ -265,7 +325,7 @@ export default function ConnectionCaseStudy() {
       </Section>
 
       {/* ── Stage 3 · TinyPilot ───────────────────────────────────────── */}
-      <Section id="tinypilot" n={5} label="Stage 3 · TinyPilot" title="Watching our skeletons dance">
+      <Section id="tinypilot" n={6} label="Stage 3 · TinyPilot" title="Watching our skeletons dance">
         <StageTag n={3} />
         <p className="cs-p">
           Seeing our figures move in TinyPilot for the first time felt magical, like having our own avatars in a digital
@@ -284,7 +344,7 @@ export default function ConnectionCaseStudy() {
       </Section>
 
       {/* ── Stage 4 · Claude ──────────────────────────────────────────── */}
-      <Section id="claude" n={6} label="Stage 4 · Claude" title="From a five-act play to a particle film" tone="cream">
+      <Section id="claude" n={7} label="Stage 4 · Claude" title="From a five-act play to a particle film" tone="cream">
         <StageTag n={4} />
         <p className="cs-p">
           We turned the take into a script, <em>The Circle: how strangers become us</em>. Each act places the same two bodies
@@ -315,7 +375,7 @@ export default function ConnectionCaseStudy() {
       </Section>
 
       {/* ── Stage 5 · Blender via MCP ─────────────────────────────────── */}
-      <Section id="blender" n={7} label="Stage 5 · Blender + MCP" title="Modeling our movement in Blender, through MCP" tone="ink">
+      <Section id="blender" n={8} label="Stage 5 · Blender + MCP" title="Modeling our movement in Blender, through MCP" tone="ink">
         <StageTag n={5} />
         <p className="cs-p">
           With the Model Context Protocol (MCP), Claude can operate Blender directly: import a BVH file, rig it to a
@@ -351,7 +411,7 @@ export default function ConnectionCaseStudy() {
       </Section>
 
       {/* ── Final video ───────────────────────────────────────────────── */}
-      <Section id="final" n={8} label="Final video" title="Everything in one edit">
+      <Section id="final" n={9} label="Final video" title="Everything in one edit">
         <div className="cn-split cn-split--wide">
           <YouTubeFacade id={YOUTUBE_ID} title="Final Video – CS344" poster={`${M}/film-poster-3004d5f5.jpg`} />
           <div>
@@ -371,7 +431,7 @@ export default function ConnectionCaseStudy() {
       </Section>
 
       {/* ── Reflection ────────────────────────────────────────────────── */}
-      <Section id="reflection" n={9} label="Reflection" title="Finding a shared rhythm" tone="cream">
+      <Section id="reflection" n={10} label="Reflection" title="Finding a shared rhythm" tone="cream">
         <ul className="cs-list" style={{ "--c": "var(--bauhaus-blue)" } as CSSProperties}>
           <li><b>A script gives you something to return to.</b> Our performance was largely improvised. That spontaneity felt good, but it also showed where we needed a clearer storyline.</li>
           <li><b>An idea can stay trapped in your own head.</b> I could feel the connection we wanted to portray; showing it through coordinated movement, with a partner, was much harder.</li>
@@ -387,8 +447,10 @@ export default function ConnectionCaseStudy() {
             <small>Where this led</small>
             <h3 className="cs-h3">From animated bodies to a robot in the room</h3>
             <p className="cs-p">
-              Connection kept the movement on screen. The question that started it is still open: could the rhythms I
-              grew up with become movement a robot can use? Next, I put a real robot, Reachy Mini, in front of people:
+              Connection kept the movement on screen. The question that started it is still open: could the salsa I grew
+              up with become movement a humanoid robot can use? The natural next step is retargeting our ten BVH takes onto
+              a simulated humanoid, the way ExBody retargets mocap clips, and seeing which parts of a salsa basic survive the
+              robot&apos;s joints. In parallel, I put a real robot, Reachy Mini, in front of people:
               it talks in their language, moves its head and antennas as it answers, reacts to a heartbeat and even talks
               to a second robot. That work is in the next case study, ending with what we explored and what we&apos;ll build next.
             </p>
@@ -419,6 +481,20 @@ export default function ConnectionCaseStudy() {
 }
 
 const CN_CSS = `
+  .cn-prec { list-style: none; padding: 0; margin: clamp(28px, 4vw, 44px) 0; display: grid; gap: 0; border-top: 2px solid var(--ink); }
+  .cn-prec li { display: grid; grid-template-columns: 92px 1fr; gap: clamp(14px, 2vw, 28px); padding: clamp(16px, 2vw, 22px) 0; border-bottom: 2px solid var(--ink);
+    position: relative; isolation: isolate; }
+  .cn-prec li::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--c); opacity: 0.12; transform: scaleX(0); transform-origin: left; transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1); }
+  .cn-prec li:hover::before { transform: scaleX(1); }
+  .cn-prec__year { font-family: var(--font-display); font-size: clamp(30px, 3.4vw, 44px); line-height: 1; color: var(--c); -webkit-text-stroke: 1px var(--ink); }
+  .cn-prec h3 { margin: 0 0 6px; font-family: var(--font-body); font-size: clamp(17px, 1.5vw, 20px); font-weight: 800; }
+  .cn-prec h3 a { color: var(--ink); text-decoration: none; background: linear-gradient(var(--bauhaus-yellow), var(--bauhaus-yellow)) 0 100% / 0 3px no-repeat; transition: background-size 0.3s; }
+  .cn-prec h3 a:hover { background-size: 100% 3px; }
+  .cn-prec__what { margin: 0 0 6px; font-family: var(--font-body); font-size: 16px; line-height: 1.55; color: var(--charcoal); }
+  .cn-prec__take { margin: 0; font-family: var(--font-body); font-size: 15px; line-height: 1.5; color: var(--charcoal); }
+  .cn-prec__take b { color: var(--bauhaus-red); }
+  @media (max-width: 560px) { .cn-prec li { grid-template-columns: 1fr; gap: 6px; } }
+  @media (prefers-reduced-motion: reduce) { .cn-prec li::before, .cn-prec h3 a { transition: none; } }
   .cn-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   @media (max-width: 860px) { .cn-stats { grid-template-columns: 1fr 1fr; row-gap: 22px; } .cn-stats .cs-stat:nth-child(3) { padding-left: 0; border-left: 0; } }
   .cn-h3 { margin-top: clamp(36px, 5vw, 56px); }
