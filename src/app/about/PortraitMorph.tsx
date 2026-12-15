@@ -67,7 +67,7 @@ export default function PortraitMorph() {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <button type="button" className={s.pmStage} onClick={next} aria-label={`Portrait of Mathias holding a Reachy Mini robot, shown as ${style.label}. Click for the next style.`}>
+      <button type="button" className={s.pmStage} onClick={next} aria-label={`Portrait of Mathias on the Stanford Main Quad, shown as ${style.label}. Click for the next style.`}>
         {STYLES.map((st, i) => (
           <img
             key={st.key}

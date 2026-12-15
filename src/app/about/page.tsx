@@ -21,13 +21,15 @@ function A({ href, children }: { href: string; children: ReactNode }) {
 
 const HELLO = "HOLA, I'M MATHIAS";
 
-const STATS = [
-  { n: "167",    label: "students reached by Polyglot Science", c: "var(--bauhaus-red)" },
-  { n: "18",     label: "countries",                            c: "var(--bauhaus-yellow)" },
-  { n: "8",      label: "languages",                            c: "var(--bauhaus-blue)" },
-  { n: "200+",   label: "scientific terms in Southern Quechua", c: "var(--cream)" },
-  { n: "1,000+", label: "Quechua organizations mapped",         c: "var(--bauhaus-red)" },
-  { n: "~$400K", label: "in scholarships for students I mentored", c: "var(--bauhaus-yellow)" },
+/* One-liners under the bio (email is the one already shown on /contact). */
+const REACH = [
+  { label: "Email",              href: "mailto:mathbecsan@gmail.com" },
+  { label: "LinkedIn",           href: "https://linkedin.com/in/mathiasbecerrasanchez" },
+  { label: "GitHub",             href: "https://github.com/mathbecsan" },
+  { label: "Instagram",          href: "https://instagram.com/mathbecsan" },
+  { label: "Behance",            href: "https://www.behance.net/mathiasbecerra" },
+  { label: "Stanford research profile", href: "https://undergradresearch.stanford.edu/people/mathias-becerra-sanchez" },
+  { label: "More about my work", href: "/projects" },
 ];
 
 const ROUTE = [
@@ -66,8 +68,8 @@ export default function AboutPage() {
           <div className={s.collageSticky}>
             <div className={s.cMain}><PortraitMorph /></div>
             <figure className={`${s.snap} ${s.cHead}`}>
-              <img src="/about/headshot.webp" alt="Mathias on the Stanford Main Quad" width={1600} height={1065} />
-              <figcaption>Stanford, today</figcaption>
+              <img src="/about/reachy-side.webp" alt="Mathias holding a Reachy Mini robot" width={900} height={1125} />
+              <figcaption>With Reachy Mini</figcaption>
             </figure>
             <figure className={`${s.snap} ${s.cDraw}`}>
               <img src="/about/illustrated.webp" alt="An illustrated portrait of Mathias" width={900} height={893} />
@@ -159,6 +161,17 @@ export default function AboutPage() {
             </p>
           </div>
 
+          <p className={s.reach}>Please reach out at mathbecsan (at) gmail (dot) com</p>
+          <ul className={s.reachList} aria-label="Links">
+            {REACH.map((r) => (
+              <li key={r.label}>
+                {r.href.startsWith("/")
+                  ? <Link href={r.href}>{r.label}<i aria-hidden="true">↗</i></Link>
+                  : <a href={r.href} {...(r.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{r.label}<i aria-hidden="true">↗</i></a>}
+              </li>
+            ))}
+          </ul>
+
           <div className={s.ctas}>
             <Link href="/experience" className={s.ctaMain}>See my experience →</Link>
             <Link href="/contact" className={s.ctaGhost}>Say hola</Link>
@@ -183,21 +196,6 @@ export default function AboutPage() {
         </ol>
       </section>
 
-      {/* ── By the numbers ───────────────────────────────────────────── */}
-      <section className={s.stats} aria-labelledby="stats-title">
-        <div className={s.secHead}>
-          <p className={s.eyebrow}>By the numbers</p>
-          <h2 id="stats-title" className={s.secTitle}>Access, in many languages</h2>
-        </div>
-        <ul className={s.statGrid}>
-          {STATS.map((st, i) => (
-            <li key={st.label} style={{ "--c": st.c, "--i": i } as CSSProperties}>
-              <span className={s.statN}>{st.n}</span>
-              <span className={s.statL}>{st.label}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
 
       {/* ── Postcards gallery ────────────────────────────────────────── */}
       <Postcards />

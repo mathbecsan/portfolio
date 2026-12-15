@@ -203,7 +203,22 @@ export default function SpeakIoCaseStudy() {
                 <Link className="cs-btn cs-btn--solid" href="/experience/app-development/metrics">Impact metrics →</Link>
                 <a className="cs-btn" href={REPORT_URL} target="_blank" rel="noopener noreferrer">Final project report ↗</a>
               </div>
-              <p className="sp-award"><span aria-hidden="true">★</span>Best Generative Research Award &amp; Best Project in Class (triple tie), judged by an industry panel from Google, Inflection AI and the d.school</p>
+              <ul className="sp-honors" aria-label="Honors">
+                <li className="sp-award">
+                  <span className="sp-award__icon" aria-hidden="true">★</span>
+                  <span>
+                    <small className="sp-award__tag">CS377U · Understanding Users · Spring 2026</small>
+                    Best Generative Research Award &amp; Best Project in Class (triple tie), judged by an industry panel from Google, Inflection AI and the d.school
+                  </span>
+                </li>
+                <li className="sp-award sp-award--grant">
+                  <img className="sp-award__logo" src="/app-dev/stanford-accelerator-for-learning.webp" alt="Stanford Accelerator for Learning" width={800} height={275} loading="lazy" decoding="async" />
+                  <span>
+                    <small className="sp-award__tag">Grant · Summer 2026</small>
+                    Learning Futures grant from the Stanford Accelerator for Learning
+                  </span>
+                </li>
+              </ul>
             </div>
             <div className="sp-hero__phones" aria-hidden="true">
               <img className="sp-hero__phone sp-hero__phone--l" src={`${A}/tutors.webp`} alt="" />
@@ -452,7 +467,7 @@ export default function SpeakIoCaseStudy() {
           <div className="cs-credits">
             <div><h3>Team</h3><p>Shuman Wang · curriculum &amp; workflow design<br />Zikun Zhu · backend development<br />Mathias Becerra · UX research &amp; front-end</p></div>
             <div><h3>Course</h3><p>CS377U: Understanding Users<br />Stanford University · Spring 2026</p></div>
-            <div><h3>Recognition</h3><p>Best Generative Research Award<br />Best Project in Class (triple tie)</p></div>
+            <div><h3>Recognition</h3><p>Best Generative Research Award<br />Best Project in Class (triple tie)<br />Learning Futures grant, Stanford Accelerator for Learning</p></div>
           </div>
           <div className="cs-next">
             <Link href="/projects" className="cs-btn" transitionTypes={["nav-back"]}>← All projects</Link>
@@ -490,8 +505,19 @@ const SP_CSS = `
   .sp .cs-btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--sp-red); }
   .sp .cs-sec--ink .cs-btn, .sp-credits .cs-btn { border-color: var(--cream); color: var(--cream); }
   .sp .cs-sec--ink .cs-btn--solid, .sp-credits .cs-btn--solid { background: var(--sp-red); border-color: var(--sp-red); color: #fff; }
-  .sp-award { display: flex; gap: 10px; align-items: flex-start; margin: clamp(18px, 2.4vw, 28px) 0 0; max-width: 52ch; padding: 12px 14px; background: #fff; border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--sp-yellow); font: 600 14px/1.45 var(--font-body); }
-  .sp-award span { color: var(--sp-red); font-size: 18px; line-height: 1; }
+  .sp-honors { list-style: none; margin: clamp(18px, 2.4vw, 28px) 0 0; padding: 0; display: grid; gap: 14px; max-width: 58ch; }
+  .sp-award { display: flex; gap: 14px; align-items: center; padding: 12px 16px; background: #fff; border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--sp-yellow);
+    font: 600 14px/1.45 var(--font-body); transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), box-shadow 0.25s cubic-bezier(0.22,1,0.36,1);
+    animation: sp-honor 0.7s cubic-bezier(0.22,1,0.36,1) 0.35s backwards; }
+  .sp-award--grant { box-shadow: 5px 5px 0 var(--sp-red); animation-delay: 0.5s; }
+  .sp-award:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--sp-yellow); }
+  .sp-award--grant:hover { box-shadow: 8px 8px 0 var(--sp-red); }
+  .sp-award__icon { flex: none; color: var(--sp-red); font-size: 22px; line-height: 1; width: 28px; text-align: center; }
+  .sp-award__logo { flex: none; width: clamp(96px, 9vw, 128px); height: auto; display: block; }
+  .sp-award__tag { display: block; margin-bottom: 3px; font: 700 11px var(--font-geist-mono), monospace; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(31,41,55,0.6); }
+  @keyframes sp-honor { from { opacity: 0; transform: translateY(14px); } }
+  @media (max-width: 480px) { .sp-award--grant { flex-direction: column; align-items: flex-start; } }
+  @media (prefers-reduced-motion: reduce) { .sp-award { animation: none; transition: none; } }
   .sp-hero__phones { position: relative; height: clamp(380px, 42vw, 560px); }
   .sp-hero__phone { position: absolute; top: 50%; height: 92%; width: auto; border-radius: 28px; border: 6px solid #141414; background: #141414; box-shadow: 0 24px 50px rgba(0,0,0,0.25); animation: sp-float 7s ease-in-out infinite; }
   .sp-hero__phone--c { left: 50%; translate: -50% -50%; z-index: 2; height: 100%; }
