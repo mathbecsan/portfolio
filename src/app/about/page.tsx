@@ -48,7 +48,7 @@ const LABS = [
   { name: "McCoy Center",                full: "Family Center for Ethics in Society", href: "https://ethicsinsociety.stanford.edu/" },
   { name: "CTL",                         full: "Center for Teaching and Learning", href: "https://ctl.stanford.edu/" },
   { name: "UNESCO IDIL GTF",             full: "Global Task Force, ad hoc member", href: "https://unesdoc.unesco.org/ark:/48223/pf0000389644" },
-  { name: "Stanford Peru",               full: "Technology & Professional Development Chair", href: "https://cardinalengage.stanford.edu/events?group_ids=44746" },
+  { name: "Stanford Peru",               full: "Technology & Professional Development Chair", href: "https://www.instagram.com/stanfordperu/" },
 ];
 
 const CLIPS = [
@@ -153,7 +153,7 @@ export default function AboutPage() {
             </p>
             <p>
               Outside of research, Mathias serves as Technology and Professional Development Chair of{" "}
-              <A href="https://cardinalengage.stanford.edu/events?group_ids=44746">Stanford Peru</A>, organizing
+              <A href="https://www.instagram.com/stanfordperu/">Stanford Peru</A>, organizing
               technical workshops, admissions webinars, and mentorship opportunities for students. After Stanford, he
               hopes to pursue a Ph.D. and become a professor developing human-centered AI while expanding Latino and
               Indigenous representation in academia, inspired by the communities that first shaped his belief that
