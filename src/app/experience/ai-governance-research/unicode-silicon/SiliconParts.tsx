@@ -1,5 +1,5 @@
 "use client";
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 /* Interactive pieces of the Unicode × SILICON case study.
  * Sources: the SILICON Interns 2025 weekly projects sheet (my column, hours per task),
@@ -291,6 +291,41 @@ export function DecideTerm() {
         </ul>
         <p className="us-decide__why">{x.why}</p>
       </div>
+    </div>
+  );
+}
+
+/* ── The poster: inline preview, full-screen viewer with zoom ───────── */
+export function PosterViewer({ src, full, pdf, alt }: { src: string; full: string; pdf: string; alt: string }) {
+  const dlg = useRef<HTMLDialogElement>(null);
+  const [zoom, setZoom] = useState(false);
+  useEffect(() => {
+    const d = dlg.current;
+    if (!d) return;
+    const onClose = () => setZoom(false);
+    d.addEventListener("close", onClose);
+    return () => d.removeEventListener("close", onClose);
+  }, []);
+  return (
+    <div className="us-pv">
+      <button className="us-pv__thumb" onClick={() => dlg.current?.showModal()} aria-label="Open the research poster full screen">
+        <img src={src} width={1800} height={1350} alt={alt} loading="lazy" decoding="async" />
+        <span className="us-pv__hint" aria-hidden="true">Click to read the poster ⤢</span>
+      </button>
+      <div className="us-pv__actions">
+        <button onClick={() => dlg.current?.showModal()}>Read full screen</button>
+        <a href={pdf} target="_blank" rel="noopener noreferrer">Open PDF <span aria-hidden="true">↗</span></a>
+        <a href={pdf} download="Becerra-Sanchez-AISES-research-poster.pdf">Download PDF <span aria-hidden="true">↓</span></a>
+      </div>
+      <dialog ref={dlg} className="us-pv__dlg" aria-label="Research poster" onClick={(e) => { if (e.target === dlg.current) dlg.current?.close(); }}>
+        <div className="us-pv__bar">
+          <button onClick={() => setZoom((z) => !z)}>{zoom ? "Fit to screen" : "Zoom to 100%"}</button>
+          <button onClick={() => dlg.current?.close()} aria-label="Close">✕</button>
+        </div>
+        <div className="us-pv__stage" data-zoom={zoom ? "" : undefined}>
+          <img src={full} width={3456} height={2592} alt={alt} onClick={() => setZoom((z) => !z)} />
+        </div>
+      </dialog>
     </div>
   );
 }
