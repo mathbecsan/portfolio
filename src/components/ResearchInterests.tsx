@@ -23,7 +23,7 @@ const INTERESTS: Interest[] = [
   { title: "Social robots", tag: "Robots people talk, play and make music with", project: "Beat in Sync", href: "/experience/human-robot-interaction/beat-in-sync", poster: "/case-studies/beat-in-sync/thumb-poster-97ca0eb0.jpg", video: "/case-studies/beat-in-sync/thumb-976401c1.mp4", color: Y, shape: "triangle" },
   { title: "Participatory AI", tag: "Communities shaping the AI that affects them", project: "My story", href: "/about", poster: "/about/postcards/community-market.webp", color: K, shape: "circle" },
   { title: "Accessible design", tag: "Play it seated or standing, at any ability", project: "Reachoreo", href: "/experience/human-robot-interaction/reachoreo", poster: "/home/reachoreo-poster.jpg", video: "/home/reachoreo.mp4", color: R, shape: "square" },
-  { title: "Bodies & biosignals", tag: "Heartbeats and motion as design material", project: "Connection", href: "/experience/human-robot-interaction/connection", poster: "/home/connection-poster.jpg", video: "/home/connection.mp4", color: B, shape: "triangle" },
+  { title: "Human wellbeing, connection & performance", tag: "Dance and movement that help people thrive together", project: "Connection", href: "/experience/human-robot-interaction/connection", poster: "/home/connection-poster.jpg", video: "/home/connection.mp4", color: B, shape: "triangle" },
 ];
 
 const SKILLS = [
@@ -80,87 +80,58 @@ export default function ResearchInterests() {
   useEffect(() => {
     vids.current.forEach((v, i) => {
       if (!v) return;
-      if (i === active && inView && !reduce) v.play().catch(() => {});
+      if (i === active && inView && !reduce && !narrow) v.play().catch(() => {});
       else v.pause();
     });
-  }, [active, inView, reduce]);
-
-  const cur = INTERESTS[active];
+  }, [active, inView, reduce, narrow]);
 
   return (
     <div
       ref={root}
       className="ri"
       data-in={seen ? "" : undefined}
-      style={{ "--accent": cur.color } as CSSProperties}
     >
       <div className="ri__head">
         <h2 className="ri__title">Research interests</h2>
         <Link href="/about" className="ri__story">My story <span aria-hidden="true">→</span></Link>
       </div>
 
-      <div className="ri__grid" onMouseEnter={() => setHovering(true)} onMouseLeave={() => setHovering(false)}>
-        <ol className="ri__list">
-          {INTERESTS.map((it, i) => (
+      <ol className="ri__list" onMouseEnter={() => setHovering(true)} onMouseLeave={() => setHovering(false)}>
+        {INTERESTS.map((it, i) => {
+          const on = i === active && !narrow;
+          return (
             <li
               key={it.title}
-              data-on={i === active ? "" : undefined}
+              data-on={on ? "" : undefined}
               style={{ "--c": it.color, "--ink": it.color === Y ? K : "#F5E6C0", "--i": i } as CSSProperties}
             >
-              <button
-                type="button"
+              <Link
+                href={it.href}
                 className="ri__row"
-                aria-expanded={i === active}
                 onMouseEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
-                onClick={() => setActive(i)}
+                aria-label={`${it.title}: ${it.tag}. See ${it.project}`}
               >
                 <span className={`ri__shape ri__shape--${it.shape}`} aria-hidden="true" />
                 <span className="ri__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                <span className="ri__name">{it.title}</span>
-                <span className="ri__arrow" aria-hidden="true">→</span>
-              </button>
-              {/* On small screens the preview opens under the row instead of in the stage. */}
-              <div className="ri__drawer">
-                <div>
-                  <Link href={it.href} className="ri__drawerCard" tabIndex={i === active ? 0 : -1}>
+                <span className="ri__text">
+                  <span className="ri__name">{it.title}</span>
+                  <span className="ri__tagWrap"><span className="ri__tag">{it.tag} <em>· {it.project}</em></span></span>
+                </span>
+                <span className="ri__thumb" aria-hidden="true">
+                  {it.video ? (
+                    <video ref={(v) => { vids.current[i] = v; }} src={it.video} poster={it.poster} muted loop playsInline preload="none" />
+                  ) : (
                     <img src={it.poster} alt="" loading="lazy" />
-                    <span><b>{it.tag}</b><em>See {it.project} →</em></span>
-                  </Link>
-                </div>
-              </div>
+                  )}
+                </span>
+                <span className="ri__arrow" aria-hidden="true">→</span>
+              </Link>
+              {on && autoplay && <span className="ri__timer" key={`t${active}`} aria-hidden="true" />}
             </li>
-          ))}
-        </ol>
-
-        <Link href={cur.href} className="ri__stage" aria-label={`${cur.title}: ${cur.tag}. See ${cur.project}`}>
-          <div className="ri__media">
-            {INTERESTS.map((it, i) => (
-              <div key={it.title} className="ri__m" data-on={i === active ? "" : undefined}>
-                {it.video ? (
-                  <video
-                    ref={(v) => { vids.current[i] = v; }}
-                    src={it.video}
-                    poster={it.poster}
-                    muted
-                    loop
-                    playsInline
-                    preload="none"
-                  />
-                ) : (
-                  <img src={it.poster} alt="" loading="lazy" />
-                )}
-              </div>
-            ))}
-            <span className="ri__badge" key={`b${active}`}>{String(active + 1).padStart(2, "0")} / {String(INTERESTS.length).padStart(2, "0")}</span>
-            {autoplay && <span className="ri__timer" key={`t${active}`} aria-hidden="true" />}
-          </div>
-          <div className="ri__cap" key={`c${active}`}>
-            <b>{cur.tag}</b>
-            <em>See {cur.project} <span aria-hidden="true">→</span></em>
-          </div>
-        </Link>
-      </div>
+          );
+        })}
+      </ol>
 
       <div className="ri__lower">
         <div className="ri__skills">
@@ -205,30 +176,36 @@ export default function ResearchInterests() {
         .ri__story span { display: inline-block; transition: transform .3s var(--ease); }
         .ri__story:hover span { transform: translateX(5px); }
 
-        .ri__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(18px, 2.6vw, 40px); align-items: start; }
-
-        /* ── the list ── */
+        /* ── the list: short text, a small clip that wakes up on hover ── */
         .ri__list { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid ${K}; }
-        .ri__list li { border-bottom: 1.5px solid ${K}; }
+        .ri__list li { position: relative; border-bottom: 1.5px solid ${K}; }
         .ri__row {
-          position: relative; isolation: isolate; overflow: hidden; width: 100%; display: grid;
-          grid-template-columns: 22px 30px 1fr 24px; align-items: center; gap: 12px;
-          padding: clamp(12px, 1.35vw, 17px) 14px; border: 0; background: none; cursor: pointer; text-align: left; color: ${K};
-          font: inherit;
+          position: relative; isolation: isolate; overflow: hidden; display: grid;
+          grid-template-columns: 22px 30px minmax(0, 1fr) 116px 24px; align-items: center; gap: clamp(10px, 1.4vw, 18px);
+          padding: clamp(10px, 1.1vw, 14px) 14px; color: ${K}; text-decoration: none;
         }
         .ri__row::before {
           content: ""; position: absolute; inset: 0; z-index: -1; background: var(--c);
-          transform: scaleX(0); transform-origin: left; transition: transform .55s var(--swing);
+          transform: scaleX(0); transform-origin: left; transition: transform .6s var(--swing);
         }
         .ri__list li[data-on] .ri__row::before { transform: scaleX(1); }
         .ri__list li[data-on] .ri__row { color: var(--ink); }
         .ri__row:focus-visible { outline: 3px solid ${B}; outline-offset: -3px; }
+        .ri__text { display: grid; min-width: 0; }
         .ri__name {
-          font-family: var(--font-bebas), sans-serif; font-size: clamp(24px, 2.7vw, 38px); line-height: 1; letter-spacing: .02em;
-          text-transform: uppercase; transition: transform .45s var(--ease), color .3s;
+          font-family: var(--font-bebas), sans-serif; font-size: clamp(24px, 2.6vw, 36px); line-height: 1; letter-spacing: .02em;
+          text-transform: uppercase; transition: transform .5s var(--ease);
         }
-        .ri__list li[data-on] .ri__name { transform: translateX(8px); }
-        .ri__num { font-family: var(--font-geist-mono), monospace; font-size: 11px; letter-spacing: .08em; opacity: .55; transition: color .3s; }
+        .ri__list li[data-on] .ri__name { transform: translateX(6px); }
+        .ri__tagWrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--swing); }
+        .ri__tag {
+          overflow: hidden; font-family: var(--font-geist-sans), sans-serif; font-weight: 600; font-size: clamp(13.5px, 1.1vw, 15px); line-height: 1.4;
+          opacity: 0; transform: translateY(-6px); transition: opacity .35s, transform .5s var(--ease);
+        }
+        .ri__tag em { font-style: normal; opacity: .7; }
+        .ri__list li[data-on] .ri__tagWrap { grid-template-rows: 1fr; }
+        .ri__list li[data-on] .ri__tag { opacity: 1; transform: translate(6px, 0); padding-top: 6px; transition-delay: .12s; }
+        .ri__num { font-family: var(--font-geist-mono), monospace; font-size: 11px; letter-spacing: .08em; opacity: .55; }
         .ri__arrow { font-size: 20px; opacity: 0; transform: translateX(-10px); transition: opacity .3s, transform .45s var(--ease); }
         .ri__list li[data-on] .ri__arrow { opacity: 1; transform: none; }
         .ri__shape { width: 16px; height: 16px; background: var(--c); transition: transform .6s var(--ease), background .3s; }
@@ -238,34 +215,19 @@ export default function ResearchInterests() {
         .ri__list li[data-on] .ri__shape--triangle { background: none; border-bottom-color: var(--ink); }
         .ri__row:hover .ri__shape { transform: rotate(90deg) scale(1.1); }
 
-        /* entrance */
-        .ri__list li, .ri__stage { opacity: 0; transform: translateY(26px); }
-        .ri[data-in] .ri__list li { opacity: 1; transform: none; transition: opacity .6s var(--ease) calc(var(--i) * 70ms), transform .7s var(--ease) calc(var(--i) * 70ms); }
-        .ri[data-in] .ri__stage { opacity: 1; transform: none; transition: opacity .7s var(--ease) .2s, transform .8s var(--ease) .2s; }
+        .ri__thumb {
+          position: relative; width: 116px; aspect-ratio: 16 / 10; overflow: hidden; border: 2px solid ${K}; border-radius: 8px; background: ${K};
+          filter: grayscale(1); opacity: .5; transform: scale(.9);
+          transition: filter .5s, opacity .5s, transform .6s var(--ease), box-shadow .6s var(--ease);
+        }
+        .ri__thumb img, .ri__thumb video { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.15); transition: transform 1.2s var(--ease); }
+        .ri__list li[data-on] .ri__thumb { filter: none; opacity: 1; transform: scale(1) rotate(-3deg); box-shadow: 4px 4px 0 ${K}; }
+        .ri__list li[data-on] .ri__thumb img, .ri__list li[data-on] .ri__thumb video { transform: scale(1); }
+        .ri__timer { position: absolute; left: 0; bottom: -1.5px; height: 3px; width: 100%; background: ${K}; transform-origin: left; animation: riTimer ${DWELL}ms linear both; pointer-events: none; }
 
-        /* ── the stage ── */
-        .ri__stage { position: sticky; top: calc(var(--site-nav-h, 64px) + 24px); display: block; text-decoration: none; color: ${K}; }
-        .ri__media {
-          position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: 3px solid ${K}; border-radius: 14px; background: ${K};
-          box-shadow: 8px 8px 0 var(--accent); transition: box-shadow .6s var(--ease), transform .5s var(--ease);
-        }
-        .ri__stage:hover .ri__media { transform: translate(-4px, -4px); box-shadow: 14px 14px 0 var(--accent); }
-        .ri__m { position: absolute; inset: 0; z-index: 1; clip-path: circle(0% at 0% 50%); transition: clip-path .9s var(--swing) .9s; }
-        .ri__m[data-on] { z-index: 2; clip-path: circle(150% at 0% 50%); transition-delay: 0s; }
-        .ri__m img, .ri__m video { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.14); transition: transform 1.6s var(--ease); }
-        .ri__m[data-on] img, .ri__m[data-on] video { transform: scale(1); }
-        .ri__stage:hover .ri__m[data-on] img, .ri__stage:hover .ri__m[data-on] video { transform: scale(1.04); }
-        .ri__badge {
-          position: absolute; z-index: 3; top: 12px; left: 12px; padding: 5px 9px; background: ${K}; color: #F5E6C0;
-          font-family: var(--font-geist-mono), monospace; font-size: 11px; letter-spacing: .12em; animation: riPop .5s var(--ease) both;
-        }
-        .ri__timer { position: absolute; z-index: 3; left: 0; bottom: 0; height: 4px; width: 100%; background: var(--accent); transform-origin: left; animation: riTimer ${DWELL}ms linear both; }
-        .ri__cap { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 14px; animation: riUp .55s var(--ease) both; }
-        .ri__cap b { font-family: var(--font-geist-sans), sans-serif; font-weight: 700; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.3; }
-        .ri__cap em { flex-shrink: 0; font-style: normal; font-family: var(--font-geist-sans), sans-serif; font-weight: 700; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: ${R}; }
-        .ri__cap em span { display: inline-block; transition: transform .3s var(--ease); }
-        .ri__stage:hover .ri__cap em span { transform: translateX(5px); }
-        .ri__drawer { display: none; }
+        /* entrance */
+        .ri__list li { opacity: 0; transform: translateY(24px); }
+        .ri[data-in] .ri__list li { opacity: 1; transform: none; transition: opacity .6s var(--ease) calc(var(--i) * 70ms), transform .7s var(--ease) calc(var(--i) * 70ms); }
 
         /* ── skills + now ── */
         .ri__lower { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(18px, 2.6vw, 40px); margin-top: clamp(32px, 4vw, 52px); }
@@ -307,22 +269,19 @@ export default function ResearchInterests() {
         @keyframes riPulse { from { opacity: .9; transform: scale(.6); } to { opacity: 0; transform: scale(1.8); } }
 
         @media (max-width: 820px) {
-          .ri__grid, .ri__lower { grid-template-columns: 1fr; }
-          .ri__stage { display: none; }
-          .ri__drawer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s var(--swing); }
-          .ri__drawer > div { overflow: hidden; }
-          .ri__list li[data-on] .ri__drawer { grid-template-rows: 1fr; }
-          .ri__drawerCard { display: grid; grid-template-columns: 112px 1fr; gap: 12px; align-items: center; padding: 4px 14px 14px; text-decoration: none; color: ${K}; }
-          .ri__drawerCard img { width: 112px; aspect-ratio: 4 / 3; object-fit: cover; border: 2px solid ${K}; border-radius: 8px; box-shadow: 4px 4px 0 var(--c); }
-          .ri__drawerCard b { display: block; font-family: var(--font-geist-sans), sans-serif; font-size: 14px; line-height: 1.35; }
-          .ri__drawerCard em { display: block; margin-top: 6px; font-style: normal; font-family: var(--font-geist-sans), sans-serif; font-weight: 700; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: ${R}; }
+          .ri__lower { grid-template-columns: 1fr; }
+          .ri__row { grid-template-columns: 16px minmax(0, 1fr) 76px; gap: 12px; padding: 12px 4px; }
+          .ri__num, .ri__arrow { display: none; }
+          .ri__name { font-size: 24px; }
+          .ri__tagWrap { grid-template-rows: 1fr; }
+          .ri__tag { opacity: .85; transform: none; padding-top: 4px; font-size: 13.5px; }
+          .ri__thumb { width: 76px; filter: none; opacity: 1; transform: none; }
+          .ri__thumb img, .ri__thumb video { transform: none; }
           .ri__group { grid-template-columns: 1fr; gap: 8px; }
         }
         @media (prefers-reduced-motion: reduce) {
           .ri *, .ri *::before, .ri *::after { transition: none !important; animation: none !important; }
-          .ri__list li, .ri__stage, .ri__group li, .ri__now li { opacity: 1 !important; transform: none !important; }
-          .ri__m { clip-path: none; opacity: 0; }
-          .ri__m[data-on] { opacity: 1; }
+          .ri__list li, .ri__group li, .ri__now li { opacity: 1 !important; transform: none !important; }
         }
       `}</style>
     </div>
