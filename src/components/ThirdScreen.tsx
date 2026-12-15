@@ -202,7 +202,7 @@ export default function ThirdScreen() {
               }}
             >
               {[
-                { text: "Ship early, refine later.", color: "#E63329", shape: "circle" },
+                { text: "Get started with a rough draft, refine later.", color: "#E63329", shape: "circle" },
                 { text: "Design for accessibility.", color: "#2952A3", shape: "square" },
                 { text: "Lead with kindness.", color: "#F5C500", shape: "triangle" },
                 { text: "Stay open to feedback.", color: "#0d0d0d", shape: "circle" },
