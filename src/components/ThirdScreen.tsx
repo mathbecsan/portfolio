@@ -1,28 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import type { CSSProperties } from "react";
-
-const INTERESTS = [
-  { title: "Human-Centered AI & HCI for Education", line: "AI tutors and learning tools co-designed with the students and teachers who use them.", color: "#E63329", shape: "circle" },
-  { title: "Multilingual NLP & Speech for Low-Resource Languages", line: "Speech and language technology that works in Quechua and other Indigenous languages.", color: "#2952A3", shape: "square" },
-  { title: "Social & Assistive Robotics, HRI & Embodied AI", line: "Robots that co-teach, coach and move with people, in classrooms and beyond.", color: "#F5C500", shape: "triangle" },
-  { title: "Participatory AI Governance, Fairness & Accountability", line: "Communities shaping, auditing and owning the AI systems that affect them.", color: "#0d0d0d", shape: "circle" },
-  { title: "Accessible Interface Design & UX", line: "Interfaces that work seated or standing, in any language, for every ability.", color: "#E63329", shape: "square" },
-  { title: "Human Augmentation, Flourishing & Performance", line: "Heartbeats, dance and motion capture as material for prototypes that help people thrive.", color: "#2952A3", shape: "triangle" },
-];
-
-const SKILLS = [
-  "UX research", "Product & interaction design", "Figma", "React & Next.js", "React Native & Expo",
-  "TypeScript", "Python", "Unity & C#", "Meta Quest VR", "Reachy Mini robotics", "Motion capture", "Physical computing",
-];
-
-const NOW = [
-  { what: "Reachoreo", href: "/experience/human-robot-interaction/reachoreo", detail: "A VR dance game with Reachy Mini robots, playable seated or standing.", color: "#38BDF8" },
-  { what: "Human-Centered Robotics", href: "/experience/human-robot-interaction/reachy-polyglot-science", detail: "Preparing Reachy Mini science workshops for rural schools in Junín, Peru.", color: "#F5C500" },
-  { what: "Speak.io", href: "/experience/app-development/speakio", detail: "Taking the AI language app further with a Learning Futures grant.", color: "#E63329" },
-  { what: "Stanford Department of Psychology", detail: "Quality Assurance Specialist.", color: "#2952A3" },
-];
+import ResearchInterests from "./ResearchInterests";
 
 export default function ThirdScreen() {
   return (
@@ -288,114 +266,8 @@ export default function ThirdScreen() {
           </div>
         </div>
       </div>
-      {/* Research interests, skills and what I'm doing now — the homepage's short,
-          professional take. The life story lives on /about, so nothing here repeats it. */}
-      <div className="ts-more">
-        <div className="ts-more__head">
-          <p className="ts-more__title">Research interests</p>
-          <Link href="/about" className="ts-more__link">My story <span aria-hidden="true">→</span></Link>
-        </div>
-        <ol className="ts-int">
-          {INTERESTS.map((it, i) => (
-            <li key={it.title} style={{ "--c": it.color, "--i": i } as CSSProperties}>
-              <span className={`ts-int__shape ts-int__shape--${it.shape}`} aria-hidden="true" />
-              <span className="ts-int__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-              <h3>{it.title}</h3>
-              <p>{it.line}</p>
-            </li>
-          ))}
-        </ol>
-
-        <div className="ts-more__row">
-          <div>
-            <p className="ts-more__sub">Skills</p>
-            <ul className="ts-skills">
-              {SKILLS.map((sk) => <li key={sk}>{sk}</li>)}
-            </ul>
-          </div>
-          <div>
-            <p className="ts-more__sub">Currently</p>
-            <ul className="ts-now">
-              {NOW.map((n) => (
-                <li key={n.what}>
-                  <span className="ts-now__dot" style={{ background: n.color }} aria-hidden="true" />
-                  <span>
-                    {n.href ? <Link href={n.href}>{n.what}</Link> : <b>{n.what}</b>}
-                    <em>{n.detail}</em>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-      <style>{`
-        .ts-more { max-width: 1100px; margin: 0 auto; padding: 0 clamp(20px, 3vw, 40px) clamp(40px, 5vw, 68px); }
-        .ts-more__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 12px; }
-        .ts-more__title, .ts-more__sub {
-          font-family: var(--font-bebas), sans-serif; font-weight: 400; letter-spacing: 0.04em;
-          text-transform: uppercase; color: #0d0d0d; margin: 0;
-        }
-        .ts-more__title { font-size: clamp(20px, 2.6vw, 32px); }
-        .ts-more__sub { font-size: clamp(18px, 2vw, 24px); margin-bottom: 12px; }
-        .ts-more__link {
-          font-family: var(--font-geist-sans), sans-serif; font-weight: 700; font-size: 13px;
-          letter-spacing: 0.1em; text-transform: uppercase; color: #E63329; text-decoration: none;
-        }
-        .ts-more__link span { display: inline-block; transition: transform .25s ease; }
-        .ts-more__link:hover span { transform: translateX(4px); }
-
-        .ts-int {
-          list-style: none; margin: 0; padding: 0;
-          display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 16px);
-        }
-        .ts-int li {
-          position: relative; display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-content: start;
-          border: 1px solid #0d0d0d; border-radius: 10px; padding: clamp(12px, 1.3vw, 16px);
-          background: rgba(13,13,13,0.03);
-          transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s cubic-bezier(.22,1,.36,1), background .3s;
-        }
-        .ts-int li:hover { transform: translate(-3px, -3px); box-shadow: 5px 5px 0 var(--c); background: rgba(255,255,255,0.45); }
-        .ts-int__shape { grid-row: 1; width: 14px; height: 14px; background: var(--c); align-self: center; }
-        .ts-int__shape--circle { border-radius: 50%; }
-        .ts-int__shape--triangle { background: none; width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 14px solid var(--c); }
-        .ts-int__num { grid-row: 1; justify-self: end; font-family: var(--font-geist-mono), monospace; font-size: 11px; color: rgba(13,13,13,0.45); letter-spacing: 0.08em; align-self: center; }
-        .ts-int h3 {
-          grid-column: 1 / -1; margin: 10px 0 4px;
-          font-family: var(--font-geist-sans), sans-serif; font-weight: 700; font-size: clamp(14px, 1.15vw, 16px);
-          line-height: 1.3; color: #0d0d0d;
-        }
-        .ts-int p { grid-column: 1 / -1; margin: 0; font-family: var(--font-geist-sans), sans-serif; font-size: clamp(13px, 1.02vw, 14.5px); line-height: 1.5; color: #364153; }
-
-        .ts-more__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); margin-top: clamp(24px, 3vw, 40px); }
-        .ts-skills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-        .ts-skills li {
-          font-family: var(--font-geist-sans), sans-serif; font-weight: 600; font-size: clamp(12.5px, 1vw, 14px);
-          color: #364153; border: 1px solid #0d0d0d; border-radius: 999px; padding: 6px 12px;
-          transition: background .2s, color .2s, transform .2s;
-        }
-        .ts-skills li:hover { background: #0d0d0d; color: #F5E6C0; transform: translateY(-2px); }
-        .ts-now { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-        .ts-now li { display: grid; grid-template-columns: 12px 1fr; gap: 12px; align-items: start; }
-        .ts-now__dot { width: 12px; height: 12px; border-radius: 50%; margin-top: 5px; }
-        .ts-now b, .ts-now a {
-          display: block; font-family: var(--font-geist-sans), sans-serif; font-weight: 700; font-size: clamp(14px, 1.1vw, 15.5px);
-          color: #0d0d0d; text-decoration: none; line-height: 1.35;
-        }
-        .ts-now a { width: fit-content; background: linear-gradient(#F5C500, #F5C500) 0 100% / 0 2px no-repeat; transition: background-size .3s ease; }
-        .ts-now a:hover, .ts-now a:focus-visible { background-size: 100% 2px; }
-        .ts-now em { display: block; font-style: normal; font-family: var(--font-geist-sans), sans-serif; font-size: clamp(13px, 1vw, 14px); color: #364153; line-height: 1.45; }
-
-        @media (max-width: 900px) { .ts-int { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-        @media (max-width: 640px) {
-          .ts-int { grid-template-columns: 1fr; }
-          .ts-more__row { grid-template-columns: 1fr; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .ts-int li, .ts-skills li, .ts-more__link span, .ts-now a { transition: none; }
-          .ts-int li:hover, .ts-skills li:hover { transform: none; }
-        }
-      `}</style>
+      {/* Research interests, skills and what I'm on now — interactive */}
+      <ResearchInterests />
       {/* Bottom Bauhaus strip */}
       <div
         style={{
