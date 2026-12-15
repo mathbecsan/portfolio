@@ -2,15 +2,18 @@
 import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { PROJECTS, FIELD_NAMES } from "@/data/projects";
+import { RIPPLE, SPHERE_FPS, SWELL } from "@/app/experience/music-production/parola-paradoxa/sphereData";
 
 /* ── Featured projects (homepage "Selected Work") ──────────────────────
- * Six cards in an editorial grid: wide+narrow, narrow+wide, wide+narrow.
- * Each card plays a short silent clip while it is on screen and shows its
- * title, field and summary on hover (always shown on touch screens).
+ * Seven cards in a six-column bento: a lead card two rows tall with two
+ * narrow cards beside it, then narrow+wide and wide+narrow. Give each card a
+ * `size` ("hero" | "wide" | "narrow", default narrow). Cards play a short
+ * silent clip (or draw art) while on screen, reveal in a stagger as the grid
+ * scrolls in, and show title, field and summary on hover (always on touch).
  *
  * To feature a project from src/data/projects.ts, use fromProjects(slug) and
  * give it a 6-second clip in /public/home/<name>.mp4 + <name>-poster.jpg
- * (1280×720, ~7 s, no audio). Cards without a clip can draw `art` instead. */
+ * (1280×720, ~7 s, no audio). Cards without a clip can show an `image` or draw `art`. */
 
 type Featured = {
   title: string;
@@ -24,8 +27,10 @@ type Featured = {
   href?: string;
   accent: string;
   clip?: { src: string; poster: string };
-  art?: "speakio" | "music";
+  image?: string;
+  art?: "speakio" | "sphere";
   tag?: string;
+  size?: "hero" | "wide" | "narrow";
 };
 
 const fromProjects = (slug: string, o: Partial<Featured> = {}): Featured => {
@@ -43,7 +48,7 @@ const fromProjects = (slug: string, o: Partial<Featured> = {}): Featured => {
 const clip = (name: string) => ({ src: `/home/${name}.mp4`, poster: `/home/${name}-poster.jpg` });
 
 export const FEATURED: Featured[] = [
-  fromProjects("connection", { clip: clip("connection") }),
+  fromProjects("connection", { clip: clip("connection"), size: "hero" }),
   fromProjects("reachoreo", { clip: clip("reachoreo") }),
   fromProjects("reachy-polyglot-science", {
     title: "Human-Centered Robotics",
@@ -51,6 +56,10 @@ export const FEATURED: Featured[] = [
     meta: "2026 · Honor Thesis",
     summary: "",
     clip: clip("polyglot"),
+  }),
+  fromProjects("unicode-silicon", {
+    summary: "A summer with Stanford SILICON and Unicode: fieldwork in Peru on how language communities decide new words, and a research poster at AISES.",
+    image: "/case-studies/unicode-silicon/field-lamas.webp",
   }),
   {
     title: "Speak.io",
@@ -60,6 +69,7 @@ export const FEATURED: Featured[] = [
     href: "/experience/app-development/speakio",
     accent: "#F0B100",
     art: "speakio",
+    size: "wide",
   },
   {
     title: "Playback",
@@ -69,16 +79,13 @@ export const FEATURED: Featured[] = [
     href: "/experience/filmmaking/playback",
     accent: "#FF6B5E",
     clip: clip("playback"),
+    size: "wide",
   },
-  {
-    title: "Music project",
-    kicker: "Music Production",
-    meta: "In progress",
-    summary: "A music project in the works. Details coming soon.",
-    accent: "#E63329",
-    art: "music",
-    tag: "Coming soon",
-  },
+  fromProjects("parola-paradoxa", {
+    meta: "2025 · Arts Intensive",
+    summary: "An original soundtrack made of voices in 13 languages, mixed for headphones in REAPER and shown as a 3D audio visualization.",
+    art: "sphere",
+  }),
 ];
 
 const R = "var(--bauhaus-red)", Y = "var(--bauhaus-yellow)", B = "var(--bauhaus-blue)", C = "var(--cream)", K = "var(--ink)";
@@ -132,23 +139,108 @@ function SpeakioArt() {
   );
 }
 
-/* Music: a Bauhaus record that turns slowly. */
-function MusicArt() {
+/* Pʰår̃ølâ p̚ar̃ádøxá: the visualiser's wireframe sphere, breathing with the real swell and
+ * ripple of the track's opening (see sphereData.ts), with the swell traced along the bottom. */
+const SW_N = SWELL.length, SW_DUR = SW_N / SPHERE_FPS;
+const SPARK = SWELL.map((v, i) => `${i ? "L" : "M"}${((i / (SW_N - 1)) * 300).toFixed(1)},${(36 - (v / 14) * 30).toFixed(1)}`).join("");
+function sphereFrame(t: number) {
+  const f = (t % SW_DUR) * SPHERE_FPS, i = Math.floor(f) % SW_N, j = (i + 1) % SW_N, k = f - Math.floor(f);
+  const sw = SWELL[i] + (SWELL[j] - SWELL[i]) * k, rp = RIPPLE[i] + (RIPPLE[j] - RIPPLE[i]) * k;
+  const R = 20 + sw, pts: string[] = [];
+  for (let n = 0; n < 96; n++) {
+    const a = (n / 96) * Math.PI * 2;
+    const w = 0.5 * Math.sin(3 * a + t * 1.3) + 0.3 * Math.sin(5 * a - t * 0.7) + 0.2 * Math.sin(7 * a + t * 2.1);
+    const r = R + w * 10 * rp;
+    pts.push(`${(Math.cos(a) * r).toFixed(2)},${(Math.sin(a) * r).toFixed(2)}`);
+  }
+  const spin = t * 0.35;
+  return {
+    R, pts: pts.join(" "),
+    mer: [0, 1, 2, 3].map((m) => R * Math.abs(Math.cos(spin + (m * Math.PI) / 4))),
+    head: ((t % SW_DUR) / SW_DUR) * 300,
+  };
+}
+const SPHERE_STILL = sphereFrame(14.6);
+const LATS = [-0.5, 0, 0.5];
+
+function SphereArt() {
+  const root = useRef<HTMLDivElement>(null);
+  const edge = useRef<SVGPolygonElement>(null);
+  const mer = useRef<(SVGEllipseElement | null)[]>([]);
+  const lat = useRef<(SVGEllipseElement | null)[]>([]);
+  const head = useRef<SVGLineElement>(null);
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    let reduce = false;
+    try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch {}
+    if (reduce) return;
+    let raf = 0, on = false;
+    const t0 = performance.now() - 14600;
+    const draw = (now: number) => {
+      const fr = sphereFrame((now - t0) / 1000);
+      edge.current?.setAttribute("points", fr.pts);
+      fr.mer.forEach((rx, m) => { const e = mer.current[m]; if (e) { e.setAttribute("rx", rx.toFixed(2)); e.setAttribute("ry", fr.R.toFixed(2)); } });
+      LATS.forEach((h, m) => {
+        const e = lat.current[m]; if (!e) return;
+        const rx = fr.R * Math.sqrt(1 - h * h);
+        e.setAttribute("cy", (h * fr.R).toFixed(2)); e.setAttribute("rx", rx.toFixed(2)); e.setAttribute("ry", (rx * 0.28).toFixed(2));
+      });
+      head.current?.setAttribute("x1", fr.head.toFixed(1));
+      head.current?.setAttribute("x2", fr.head.toFixed(1));
+      if (on) raf = requestAnimationFrame(draw);
+    };
+    const obs = new IntersectionObserver(([e]) => {
+      on = e.isIntersecting;
+      cancelAnimationFrame(raf);
+      if (on) raf = requestAnimationFrame(draw);
+    }, { rootMargin: "100px 0px" });
+    obs.observe(el);
+    return () => { obs.disconnect(); cancelAnimationFrame(raf); };
+  }, []);
+  const S = SPHERE_STILL;
   return (
-    <div className="fc-mu" aria-hidden="true">
-      <svg className="fc-mu__disc" viewBox="0 0 200 200">
-        <circle cx="100" cy="100" r="98" fill="#0d0d0d" />
-        {[88, 78, 68, 58, 48].map((r) => <circle key={r} cx="100" cy="100" r={r} fill="none" stroke="rgba(240,237,230,0.1)" strokeWidth="1" />)}
-        <circle cx="100" cy="100" r="34" fill={R} />
-        <path d="M100 66a34 34 0 0 1 34 34h-34z" fill={Y} />
-        <circle cx="100" cy="100" r="4" fill={C} />
+    <div ref={root} className="fc-sph" aria-hidden="true">
+      <span className="fc-sph__sun" /><span className="fc-sph__sq" />
+      <svg className="fc-sph__ball" viewBox="-45 -45 90 90">
+        {S.mer.map((rx, m) => <ellipse key={m} ref={(e) => { mer.current[m] = e; }} rx={rx.toFixed(2)} ry={S.R.toFixed(2)} className="fc-sph__wire" />)}
+        {LATS.map((h, m) => {
+          const rx = S.R * Math.sqrt(1 - h * h);
+          return <ellipse key={h} ref={(e) => { lat.current[m] = e; }} cy={(h * S.R).toFixed(2)} rx={rx.toFixed(2)} ry={(rx * 0.28).toFixed(2)} className="fc-sph__wire" />;
+        })}
+        <polygon ref={edge} points={S.pts} className="fc-sph__edge" />
       </svg>
-      <span className="fc-mu__bar fc-mu__bar--1" /><span className="fc-mu__bar fc-mu__bar--2" /><span className="fc-mu__bar fc-mu__bar--3" /><span className="fc-mu__bar fc-mu__bar--4" />
+      <svg className="fc-sph__spark" viewBox="0 0 300 40" preserveAspectRatio="none">
+        <path d={SPARK} />
+        <line ref={head} x1={S.head} x2={S.head} y1="0" y2="40" />
+      </svg>
     </div>
   );
 }
 
 export default function FeaturedProjects() {
+  const grid = useRef<HTMLDivElement>(null);
+  /* Arm the reveal only if the grid starts below the fold, so nothing is ever hidden
+   * that the visitor is already looking at (or when motion is reduced). */
+  useEffect(() => {
+    const el = grid.current;
+    if (!el) return;
+    let reduce = false;
+    try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch {}
+    if (reduce || el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+    el.classList.add("is-armed");
+    const obs = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      el.classList.add("is-in");
+      el.classList.remove("is-armed");
+      obs.disconnect();
+      /* drop the reveal styles once done, so the clip-path never trims focus outlines */
+      done = window.setTimeout(() => el.classList.remove("is-in"), 1800);
+    }, { threshold: 0.12 });
+    let done = 0;
+    obs.observe(el);
+    return () => { obs.disconnect(); window.clearTimeout(done); };
+  }, []);
   return (
     <section id="work" className="featured" aria-labelledby="featured-title">
       <style>{`
@@ -164,18 +256,30 @@ export default function FeaturedProjects() {
         @media (hover: none) { .featured__hint { display: none; } }
 
         .featured__grid {
-          display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-          grid-auto-rows: clamp(250px, 25vw, 380px); gap: clamp(12px, 1.4vw, 20px);
+          display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+          grid-auto-rows: clamp(230px, 22vw, 340px); gap: clamp(12px, 1.4vw, 20px);
         }
-        .fc--wide { grid-column: span 2; }
+        .fc--narrow { grid-column: span 2; }
+        .fc--wide { grid-column: span 4; }
+        .fc--hero { grid-column: span 4; grid-row: span 2; }
+        .fc--hero .fc__title { font-size: clamp(40px, 4.6vw, 72px); }
+        .fc--hero .fc__summary { font-size: 16px; -webkit-line-clamp: 3; }
         @media (max-width: 1023px) {
           .featured__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(240px, 38vw, 340px); }
-          .fc--wide { grid-column: span 1; }
-          .featured__grid > :first-child, .featured__grid > :last-child { grid-column: span 2; }
+          .fc--narrow, .fc--wide { grid-column: span 1; }
+          .fc--hero { grid-column: span 2; grid-row: span 1; }
         }
         @media (max-width: 639px) {
           .featured__grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 320px; }
-          .featured__grid > :first-child, .featured__grid > :last-child { grid-column: span 1; }
+          .fc--narrow, .fc--wide, .fc--hero { grid-column: span 1; }
+        }
+
+        /* Reveal: cards rise in, one after another, the first time the grid scrolls into view. */
+        .featured__grid.is-armed .fc { opacity: 0; transform: translateY(28px); clip-path: inset(10% 0 0 0 round 6px); }
+        .featured__grid.is-in .fc {
+          opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 6px);
+          transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.22,1,0.36,1), clip-path 0.9s cubic-bezier(0.22,1,0.36,1);
+          transition-delay: calc(var(--i) * 80ms);
         }
 
         .fc {
@@ -184,7 +288,9 @@ export default function FeaturedProjects() {
           box-shadow: inset 0 0 0 1px rgba(240,237,230,0.08);
         }
         .fc__media { position: absolute; inset: 0; z-index: 0; transition: transform 0.9s cubic-bezier(0.22,1,0.36,1); }
-        .fc__media > svg, .fc__video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .fc__media > svg, .fc__video, .fc__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .fc__img { animation: fcKen 22s ease-in-out infinite alternate; transform-origin: 40% 45%; }
+        @keyframes fcKen { from { transform: scale(1.02); } to { transform: scale(1.14) translate(-1.5%, -1%); } }
         .fc:hover .fc__media, .fc:focus-visible .fc__media { transform: scale(1.045); }
 
         .fc__shade {
@@ -251,17 +357,19 @@ export default function FeaturedProjects() {
         .fc-sp__phone--r { right: 18%; top: 18%; height: 96%; rotate: 8deg; animation-delay: -5s; }
         @keyframes fcFloat { 50% { translate: 0 -12px; } }
 
-        /* Music art */
-        .fc-mu { position: absolute; inset: 0; background: #1a1a1a; display: grid; place-items: center; overflow: hidden; }
-        .fc-mu__disc { width: min(58%, 280px); height: auto; animation: fcSpin 9s linear infinite; }
-        @keyframes fcSpin { to { transform: rotate(360deg); } }
-        .fc-mu__bar { position: absolute; bottom: 0; width: 7%; background: var(--bauhaus-blue); transform-origin: bottom; animation: fcEq 1.4s ease-in-out infinite alternate; }
-        .fc-mu__bar--1 { left: 6%; height: 34%; } .fc-mu__bar--2 { left: 15%; height: 22%; background: var(--bauhaus-yellow); animation-delay: -0.4s; }
-        .fc-mu__bar--3 { right: 15%; height: 28%; background: var(--bauhaus-red); animation-delay: -0.8s; } .fc-mu__bar--4 { right: 6%; height: 18%; animation-delay: -1.1s; }
-        @keyframes fcEq { to { transform: scaleY(0.35); } }
+        /* Sphere art (Pʰår̃ølâ p̚ar̃ádøxá) */
+        .fc-sph { position: absolute; inset: 0; background: #161616; display: grid; place-items: center; overflow: hidden; }
+        .fc-sph__sun { position: absolute; width: 46%; aspect-ratio: 1; border-radius: 50%; background: var(--bauhaus-red); left: -14%; top: -16%; opacity: 0.9; }
+        .fc-sph__sq { position: absolute; width: 11%; aspect-ratio: 1; background: var(--bauhaus-yellow); right: 9%; top: 14%; }
+        .fc-sph__ball { position: relative; width: min(74%, 320px); height: auto; overflow: visible; }
+        .fc-sph__wire { fill: none; stroke: rgba(240,237,230,0.32); stroke-width: 0.45; }
+        .fc-sph__edge { fill: rgba(22,22,22,0.35); stroke: var(--cream); stroke-width: 1; stroke-linejoin: round; }
+        .fc-sph__spark { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 18%; }
+        .fc-sph__spark path { fill: none; stroke: var(--bauhaus-blue); stroke-width: 2; vector-effect: non-scaling-stroke; }
+        .fc-sph__spark line { stroke: var(--bauhaus-yellow); stroke-width: 2; vector-effect: non-scaling-stroke; }
 
         @media (prefers-reduced-motion: reduce) {
-          .fc-sp__phone, .fc-mu__disc, .fc-mu__bar, .fc__live::before { animation: none; }
+          .fc-sp__phone, .fc__img, .fc__live::before { animation: none; }
           .fc__media, .fc__body, .fc::after { transition: none; }
         }
 
@@ -285,15 +393,15 @@ export default function FeaturedProjects() {
           <p className="featured__hint" aria-hidden="true">Hover a project to see it</p>
         </div>
 
-        <div className="featured__grid">
-          {FEATURED.slice(0, 6).map((p, i) => {
-            const wide = i === 0 || i === 3 || i === 4;
+        <div ref={grid} className="featured__grid">
+          {FEATURED.map((p, i) => {
             const body = (
               <>
                 <div className="fc__media">
                   {p.clip ? <CardClip {...p.clip} />
+                    : p.image ? <img className="fc__img" src={p.image} alt="" loading="lazy" decoding="async" />
                     : p.art === "speakio" ? <SpeakioArt />
-                    : p.art === "music" ? <MusicArt />
+                    : p.art === "sphere" ? <SphereArt />
                     : <PlaceholderArt n={i} />}
                 </div>
                 <div className="fc__shade" />
@@ -310,8 +418,8 @@ export default function FeaturedProjects() {
                 </div>
               </>
             );
-            const cls = `fc${wide ? " fc--wide" : ""}`;
-            const style = { "--c": p.accent } as CSSProperties;
+            const cls = `fc fc--${p.size ?? "narrow"}`;
+            const style = { "--c": p.accent, "--i": i } as CSSProperties;
             return p.href
               ? <Link key={p.title} href={p.href} className={cls} style={style}>{body}</Link>
               : <div key={p.title} className={cls} style={style} tabIndex={0}>{body}</div>;

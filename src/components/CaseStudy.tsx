@@ -32,7 +32,7 @@ export function LoopVideo({ src, poster, label, style }: { src: string; poster: 
 }
 
 /* YouTube embed that only loads YouTube when the visitor presses play. */
-export function YouTubeFacade({ id, title, poster }: { id: string; title: string; poster: string }) {
+export function YouTubeFacade({ id, title, poster, cta = "Watch the short film" }: { id: string; title: string; poster: string; cta?: string }) {
   const [on, setOn] = useState(false);
   return (
     <div className="cs-yt">
@@ -49,7 +49,7 @@ export function YouTubeFacade({ id, title, poster }: { id: string; title: string
           <span className="cs-yt__play" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
           </span>
-          <span className="cs-yt__label">Watch the short film</span>
+          <span className="cs-yt__label">{cta}</span>
         </button>
       )}
     </div>
@@ -193,7 +193,7 @@ export function CaseStudyStyles() {
       .cs-fig__media { border: 2px solid var(--ink); background: #000; overflow: hidden; }
       .cs-fig__media img { width: 100%; height: auto; display: block; }
       .cs-fig figcaption { margin-top: 10px; font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: rgba(31,41,55,0.72); }
-      .cs-sec--ink .cs-fig figcaption { color: rgba(240,237,230,0.7); }
+      .cs-sec--ink .cs-fig figcaption, .cs-hero .cs-fig figcaption { color: rgba(240,237,230,0.7); }
       .cs-sec--ink .cs-fig__media { border-color: rgba(240,237,230,0.25); }
       .cs-portrait .cs-video { aspect-ratio: 9 / 16; }
       .cs-landscape .cs-video { aspect-ratio: 16 / 9; }
