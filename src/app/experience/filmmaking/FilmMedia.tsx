@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import styles from "./film.module.css";
 
 /* Silent looping preview. Autoplays when on screen (unless the viewer prefers
@@ -35,35 +34,11 @@ export function LoopVideo({ src, poster, alt }: { src: string; poster: string; a
   );
 }
 
-/* YouTube player that only loads the iframe after the viewer clicks play. */
-export function FilmPlayer({ youtubeId, poster, title }: { youtubeId: string; poster: string; title: string }) {
-  const [on, setOn] = useState(false);
-  return (
-    <div className={styles.player}>
-      {on ? (
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`}
-          title={`${title} (full film)`}
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowFullScreen
-        />
-      ) : (
-        <button type="button" className={styles.playerCover} onClick={() => setOn(true)} aria-label={`Play ${title}`}>
-          <img src={poster} alt="" />
-          <span className={styles.playBtn} aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
-          </span>
-          <span className={styles.playLabel}>Watch the film</span>
-        </button>
-      )}
-    </div>
-  );
-}
-
 type Clip = { src: string; poster: string; caption: string };
 
 /* Outtakes: muted previews play on hover; clicking opens the clip with sound. */
 export function Outtakes({ clips }: { clips: Clip[] }) {
+  const single = clips.length === 1;
   const [open, setOpen] = useState<number | null>(null);
   useEffect(() => {
     if (open === null) return;
@@ -78,7 +53,7 @@ export function Outtakes({ clips }: { clips: Clip[] }) {
 
   return (
     <>
-      <ul className={styles.outtakes}>
+      <ul className={single ? styles.outtakesSingle : styles.outtakes}>
         {clips.map((c, i) => (
           <li key={c.src}>
             <button
@@ -112,21 +87,47 @@ export function Outtakes({ clips }: { clips: Clip[] }) {
   );
 }
 
-/* Mosaic tile for the Filmmaking index: a silent loop that reveals the film's
- * title on hover/focus and links to the film's page. */
-export function MosaicTile({ href, src, poster, title, label, className, style, cta = "View film →", noun = "film page" }: {
-  href: string; src: string; poster: string; title: string; label: string;
-  className?: string; style?: React.CSSProperties; cta?: string; noun?: string;
-}) {
+/* Stills: a 3 × 2 grid of frames; click one to see it large, arrow keys step through. */
+export function StillsGallery({ stills }: { stills: { src: string; caption: string }[] }) {
+  const [open, setOpen] = useState<number | null>(null);
+  useEffect(() => {
+    if (open === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(null);
+      if (e.key === "ArrowRight") setOpen((i) => (i === null ? i : (i + 1) % stills.length));
+      if (e.key === "ArrowLeft") setOpen((i) => (i === null ? i : (i - 1 + stills.length) % stills.length));
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, stills.length]);
   return (
-    <Link href={href} className={`${styles.tile} ${className ?? ""}`} style={style}
-      aria-label={`${title}: ${label}. Open the ${noun}`}>
-      <LoopVideo src={src} poster={poster} alt="" />
-      <span className={styles.tileVeil} aria-hidden="true">
-        <span className={styles.tileLabel}>{label}</span>
-        <span className={styles.tileTitle}>{title}</span>
-        <span className={styles.tileGo}>{cta}</span>
-      </span>
-    </Link>
+    <>
+      <ul className={styles.stills}>
+        {stills.map((s, i) => (
+          <li key={s.src}>
+            <button type="button" className={styles.still} onClick={() => setOpen(i)} aria-label={`View still: ${s.caption}`}>
+              <img src={s.src} alt="" loading="lazy" decoding="async" />
+              <span className={styles.stillNum} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            </button>
+            <p className={styles.stillCap}>{s.caption}</p>
+          </li>
+        ))}
+      </ul>
+      {open !== null && (
+        <div className={styles.lightbox} role="dialog" aria-modal="true" aria-label={stills[open].caption} onClick={() => setOpen(null)}>
+          <figure onClick={(e) => e.stopPropagation()}>
+            <img src={stills[open].src} alt={stills[open].caption} />
+            <figcaption>
+              <span>{String(open + 1).padStart(2, "0")} / {String(stills.length).padStart(2, "0")} · {stills[open].caption}</span>
+              <span className={styles.lbNav}>
+                <button type="button" onClick={() => setOpen((open - 1 + stills.length) % stills.length)} aria-label="Previous still">←</button>
+                <button type="button" onClick={() => setOpen((open + 1) % stills.length)} aria-label="Next still">→</button>
+                <button type="button" onClick={() => setOpen(null)}>Close ✕</button>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      )}
+    </>
   );
 }
