@@ -11,8 +11,8 @@ import type { CSSProperties } from "react";
 export const SITE_LINKS = [
   { label: "Experience",         href: "/experience", cta: true },
   { label: "Projects",           href: "/projects" },
-  { label: "Interactive Studio", href: "/playground" },
-  { label: "Blog",               href: "/blog" },
+  { label: "Playground",         href: "/playground" },
+  // Blog is hidden for now: /blog still builds but isn't linked. Re-add { label: "Blog", href: "/blog" } here to bring it back.
   { label: "News",               href: "/news" },
   { label: "Contact",            href: "/contact" },
 ] as const;

@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Blog — Mathias Becerra" };
 export default function BlogPage() {
   return (
     <main style={{ background: "#FFF3DE", minHeight: "100vh" }}>
-      <SiteNav current="Blog" />
+      <SiteNav />
       <PageHero
         eyebrow="Writing"
         title="Blog"
