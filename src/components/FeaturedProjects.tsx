@@ -70,15 +70,11 @@ export const FEATURED: Featured[] = [
     accent: "#FF6B5E",
     clip: clip("playback"),
   },
-  {
-    title: "Music project",
-    kicker: "Music Production",
-    meta: "In progress",
-    summary: "A music project in the works. Details coming soon.",
-    accent: "#E63329",
+  fromProjects("parola-paradoxa", {
+    meta: "2025 · Arts Intensive",
+    summary: "An original soundtrack made of voices in 13 languages, mixed for headphones in REAPER and shown as a 3D audio visualization.",
     art: "music",
-    tag: "Coming soon",
-  },
+  }),
 ];
 
 const R = "var(--bauhaus-red)", Y = "var(--bauhaus-yellow)", B = "var(--bauhaus-blue)", C = "var(--cream)", K = "var(--ink)";

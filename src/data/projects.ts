@@ -51,6 +51,19 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    slug: "parola-paradoxa",
+    title: "Pʰår̃ølâ p̚ar̃ádøxá",
+    href: "/experience/music-production/parola-paradoxa",
+    categories: ["music-production", "data-visualization"],
+    meta: "2025 · Spatial audio · Data visualization",
+    summary: "An original soundtrack made of voices in 13 languages, mixed for headphones in REAPER and shown as a 3D audio visualization.",
+    blurb: "My final project for MUSIC 19AX in Stanford’s Arts Intensive: speech from native speakers, Stanford students and the internet, cut and placed around the listener in a binaural REAPER mix, then played through a credited 3D audio visualizer whose sphere I chart second by second.",
+    accent: "#E63329",
+    image: "/case-studies/parola-paradoxa/thumb-poster.jpg",
+    video: "/case-studies/parola-paradoxa/thumb.mp4",
+    date: "2025-09",
+  },
+  {
     slug: "unicode-silicon",
     title: "Unicode × SILICON",
     href: "/experience/ai-governance-research/unicode-silicon",
