@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useReveal } from "./useReveal";
 import { CategoriesGrid, DISCIPLINES, FIELDS, ProjectsGrid, TileStyles, type Discipline, type Field } from "./ExperienceGallery";
 import { PlaceholderArt } from "./FeaturedProjects";
 import { FIELD_NAMES, formatMonth, latestProject } from "@/data/projects";
@@ -40,6 +41,8 @@ export default function ProjectsExplorer() {
   const [query, setQuery] = useState("");
   const [discipline, setDiscipline] = useState<Discipline | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
+  const root = useRef<HTMLDivElement>(null);
+  useReveal(root);
 
   // ⌘K / Ctrl+K or "/" focuses search
   useEffect(() => {
@@ -64,7 +67,7 @@ export default function ProjectsExplorer() {
   const counts = useMemo(() => Object.fromEntries(DISCIPLINES.map((d) => [d, FIELDS.filter((f) => f.disciplines.includes(d)).length])) as Record<Discipline, number>, []);
 
   return (
-    <>
+    <div ref={root}>
       <style>{`
         .px-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
         @media (max-width: 900px) { .px-hero { grid-template-columns: 1fr; } }
@@ -126,6 +129,25 @@ export default function ProjectsExplorer() {
           .px-search kbd { display: none; }
           .px-search input { padding-right: 14px; }
         }
+        /* motion */
+        .px-strip { transform-origin: left; animation: rv-grow 0.8s var(--rv-ease) calc(var(--i) * 90ms + 350ms) backwards; }
+        .px-word { display: inline-block; animation: px-word 0.9s cubic-bezier(0.22,1,0.36,1) calc(var(--w) * 110ms + 80ms) backwards; }
+        @keyframes px-word { from { opacity: 0; transform: translateY(0.45em) rotate(2deg); filter: blur(6px); } }
+        .px-latest { transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), box-shadow 0.35s cubic-bezier(0.22,1,0.36,1), border-color 0.3s; }
+        a.px-latest:hover, a.px-latest:focus-visible { transform: translate(-4px, -4px); box-shadow: 8px 8px 0 var(--bauhaus-red); border-color: rgba(240,237,230,0.3); }
+        .px-latest__cta span { display: inline-block; transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+        a.px-latest:hover .px-latest__cta span { transform: translateX(6px); }
+        .px-chip { transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s; }
+        .px-chip:active { transform: scale(0.95); }
+        .px-chip i { transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+        .px-chip:hover i, .px-chip[aria-pressed="true"] i { transform: rotate(45deg) scale(1.15); }
+        .px-status b { display: inline-block; }
+        .px-status b[data-k] { animation: px-tick 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+        @keyframes px-tick { from { transform: translateY(-6px); opacity: 0; } }
+        @media (prefers-reduced-motion: reduce) {
+          .px-word, .px-strip, .px-status b[data-k] { animation: none; }
+          .px-latest, .px-chip, .px-chip i, .px-latest__cta span { transition: none; }
+        }
         .px-empty { text-align: center; padding: 18px var(--gutter) 0; font-family: var(--font-body); color: rgba(240,237,230,0.7); }
       `}</style>
 
@@ -134,19 +156,23 @@ export default function ProjectsExplorer() {
         <div className="page-hero" style={{ "--accent": "var(--bauhaus-red)" } as CSSProperties}>
           <div className="px-hero">
             <div>
-              <p className="page-hero__eyebrow">Portfolio</p>
-              <h1 className="page-hero__title">Building <em>across</em> disciplines</h1>
-              <p className="page-hero__intro">
+              <p className="page-hero__eyebrow" data-rv="left">Portfolio</p>
+              <h1 className="page-hero__title px-title" aria-label="Building across disciplines">
+                {["Building", "across", "disciplines"].map((w, i) => (
+                  <span key={w} className="px-word" style={{ "--w": i } as CSSProperties} aria-hidden="true">{i === 1 ? <em>{w}</em> : w}{" "}</span>
+                ))}
+              </h1>
+              <p className="page-hero__intro" data-rv="up" data-rv-d="3">
                 From concept to prototype — design, engineering, research and storytelling, organized by field.
                 Filter by discipline or search, then open a field to see its work.
               </p>
-              <div className="px-stats">
+              <div className="px-stats" data-rv="up" data-rv-d="4">
                 <div className="px-stat" style={{ "--c": "var(--bauhaus-red)" } as CSSProperties}><b>{PROJECT_COUNT}</b><span>Projects</span></div>
                 <div className="px-stat" style={{ "--c": "var(--bauhaus-blue)" } as CSSProperties}><b>{FIELDS.length}</b><span>Fields</span></div>
               </div>
             </div>
 
-            <div>
+            <div data-rv="right" data-rv-d="2">
               <p className="px-latest__eyebrow">Latest project</p>
               {(() => {
                 const body = (
@@ -174,7 +200,7 @@ export default function ProjectsExplorer() {
             </div>
           </div>
           <div className="page-hero__strip" aria-hidden="true">
-            {STRIP.map((c) => <i key={c} style={{ background: c }} />)}
+            {STRIP.map((c, i) => <i key={c} className="px-strip" style={{ background: c, "--i": i } as CSSProperties} />)}
           </div>
         </div>
       </header>
@@ -202,7 +228,7 @@ export default function ProjectsExplorer() {
           </div>
         </div>
         <p id="px-status" className="px-status" aria-live="polite">
-          <span>Showing <b>{shown}</b> of <b>{FIELDS.length}</b> fields</span>
+          <span>Showing <b key={shown} data-k="">{shown}</b> of <b>{FIELDS.length}</b> fields</span>
           {filtering && <button type="button" className="px-clear" onClick={() => { setQuery(""); setDiscipline(null); }}>Clear filters</button>}
         </p>
       </div>
@@ -213,6 +239,6 @@ export default function ProjectsExplorer() {
       <TileStyles />
       <ProjectsGrid isMatch={filtering ? isMatch : undefined} />
       <CategoriesGrid isMatch={filtering ? isMatch : undefined} style={{ paddingTop: 3 }} />
-    </>
+    </div>
   );
 }

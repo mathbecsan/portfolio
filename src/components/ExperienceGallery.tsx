@@ -82,7 +82,14 @@ export const FIELDS: Field[] = [
   { slug: "community-education", label: "Community-Centered Education Prototypes", src: `${S4}/community-education-ced63005.webp`, grid: "categories", col: "3", row: "3", disciplines: ["Research", "Design"] },
 ];
 
-function Tile({ field, dim = false }: { field: Field; dim?: boolean }) {
+const DISC_COLOR: Record<Discipline, string> = {
+  "Engineering": "var(--bauhaus-blue)",
+  "Design": "var(--bauhaus-red)",
+  "Research": "var(--bauhaus-yellow)",
+  "Media & Storytelling": "var(--cream)",
+};
+
+function Tile({ field, dim = false, index = 0 }: { field: Field; dim?: boolean; index?: number }) {
   const { src, label, isVideo, poster, slug, col, row } = field;
   return (
     <a
@@ -90,7 +97,9 @@ function Tile({ field, dim = false }: { field: Field; dim?: boolean }) {
       aria-label={label}
       className="tile"
       data-dim={dim || undefined}
-      style={{ position: "relative", overflow: "hidden", display: "block", textDecoration: "none", cursor: "pointer", gridColumn: col, gridRow: row }}
+      data-rv="tile"
+      style={{ position: "relative", overflow: "hidden", display: "block", textDecoration: "none", cursor: "pointer", gridColumn: col, gridRow: row,
+        "--rv-d": `${(index % 4) * 80 + Math.floor(index / 4) * 60}ms`, "--tc": DISC_COLOR[field.disciplines[0]] } as CSSProperties}
     >
       {isVideo
         ? <LazyVideo src={src} poster={poster} />
@@ -99,14 +108,24 @@ function Tile({ field, dim = false }: { field: Field; dim?: boolean }) {
       }
       <div className="tile-overlay">
         <span className="tile-label">{label}</span>
+        <span className="tile-go" aria-hidden="true">Open →</span>
       </div>
+      <i className="tile-dot" aria-hidden="true" />
     </a>
   );
 }
 
 const TILE_CSS = `
-  .tile { transition: opacity 0.35s ease, filter 0.35s ease; }
-  .tile[data-dim] { opacity: 0.16; filter: grayscale(1); }
+  .tile { transition: opacity 0.45s ease, filter 0.45s ease, scale 0.5s cubic-bezier(0.22,1,0.36,1); }
+  .tile[data-dim] { opacity: 0.16; filter: grayscale(1); scale: 0.97; }
+  .tile > img, .tile > video { transition: transform 0.9s cubic-bezier(0.22,1,0.36,1); }
+  .tile:hover > img, .tile:hover > video, .tile:focus-visible > img, .tile:focus-visible > video { transform: scale(1.07); }
+  .tile:focus-visible { outline: 3px solid var(--bauhaus-yellow); outline-offset: -3px; }
+  /* a Bauhaus corner in the field's discipline colour grows in on hover */
+  .tile-dot { position: absolute; right: 0; bottom: 0; width: clamp(40px, 5vw, 72px); height: clamp(40px, 5vw, 72px); background: var(--tc);
+    border-radius: 100% 0 0 0; transform: scale(0); transform-origin: bottom right; transition: transform 0.45s cubic-bezier(0.34,1.56,0.64,1); pointer-events: none; }
+  .tile:hover .tile-dot, .tile:focus-visible .tile-dot { transform: scale(1); }
+  .tile[data-dim] .tile-dot { display: none; }
   .tile-overlay {
     position: absolute; inset: 0;
     background: rgba(0,0,0,0);
@@ -114,14 +133,22 @@ const TILE_CSS = `
     display: flex; align-items: center; justify-content: center;
     transition: background 0.3s ease, backdrop-filter 0.3s ease;
   }
-  .tile-overlay:hover { background: rgba(0,0,0,0.45); backdrop-filter: blur(6px); }
+  .tile:hover .tile-overlay, .tile:focus-visible .tile-overlay { background: rgba(0,0,0,0.45); backdrop-filter: blur(6px); }
+  .tile-overlay { flex-direction: column; gap: 10px; }
+  .tile-go { opacity: 0; transform: translateY(10px); color: var(--tc); font: 800 11px var(--font-body); letter-spacing: 0.2em; text-transform: uppercase;
+    transition: opacity 0.3s ease 0.05s, transform 0.45s cubic-bezier(0.34,1.56,0.64,1) 0.05s; }
+  .tile:hover .tile-go, .tile:focus-visible .tile-go { opacity: 1; transform: none; }
   .tile-label {
     opacity: 0; color: #fff; font-family: monospace; font-weight: 900;
     font-size: clamp(13px, 1.6vw, 22px); letter-spacing: 0.14em; line-height: 1.35; text-transform: uppercase;
     text-align: center; text-wrap: balance; max-width: 100%; padding: 0 clamp(12px, 2vw, 28px);
-    transition: opacity 0.3s ease;
+    transform: translateY(14px); transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.22,1,0.36,1);
   }
-  .tile-overlay:hover .tile-label { opacity: 1; }
+  .tile:hover .tile-label, .tile:focus-visible .tile-label { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .tile, .tile > img, .tile > video, .tile-dot, .tile-go, .tile-label { transition: none; }
+    .tile:hover > img, .tile:hover > video { transform: none; }
+  }
 `;
 
 export function TileStyles() {
@@ -134,8 +161,8 @@ function Gallery({ which, cols, rows, style, isMatch }: GridProps & { which: Fie
   return (
     <div style={{ width: "100%", background: "#000", padding: "clamp(12px, 2vw, 24px)", ...style }}>
       <div style={{ display: "grid", gridTemplateColumns: cols, gridTemplateRows: rows, gap: "3px" }}>
-        {FIELDS.filter((f) => f.grid === which).map((f) => (
-          <Tile key={f.slug} field={f} dim={isMatch ? !isMatch(f) : false} />
+        {FIELDS.filter((f) => f.grid === which).map((f, i) => (
+          <Tile key={f.slug} field={f} index={i} dim={isMatch ? !isMatch(f) : false} />
         ))}
       </div>
     </div>
