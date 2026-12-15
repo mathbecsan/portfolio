@@ -20,7 +20,7 @@ export function Collaboration() {
     <Section id="collaboration" n={6} label="Collaboration & contribution" title="Two committed visions instead of two half-committed ones" tone="paper">
       <Count label="Collaboration & contribution" tone="light" />
 
-      <Q n="6.1" q="What did you personally contribute?" />
+      <Q n="6.1" q="What I contributed" />
       <p className="cs-p">Victoria and I started as Beat in Sync. Victoria led the electronics: the heart-rate circuit, including the safety fix that kept the Arduino’s input between 0 and 5 V; expanding it to read two people at once; the pulse-wave visuals; the top-down room plan and mock-up; and the ring wearable concept. I led the robots, the interaction design, the user research and, after we split, the whole of Reachoreo.</p>
 
       <div className="rc-cards" style={css({ "--cols": 2 })}>
@@ -90,7 +90,7 @@ export function Collaboration() {
       <H shape="tri">Beyond our group</H>
       <p className="cs-p">I made the first prototype of an origami crane for the Thousand Folded Wishes group and encouraged them to pursue the idea. It grew from my family’s craft: I come from a family of ceramists, origami folders and dancers. Together with repairing other groups’ Reachys, it was one of my favorite parts of the quarter: the class worked as a studio, not as separate teams.</p>
 
-      <Q n="6.2" q="How did you personally grow over the course of this project?" />
+      <Q n="6.2" q="How I grew" />
       <div className="rc-split">
         <div>
           <p className="cs-p"><b>I learned to let evidence change my mind.</b> I came in sure that emotional conversation was the heart of human-robot connection. The Nov 17 session showed me Reachy came across as scripted and sometimes “mean,” because of latency, lost context and gestures that broke its replies. Changing course on that basis, instead of polishing the scripts, was the most important growth of the quarter.</p>
@@ -106,7 +106,7 @@ export function Collaboration() {
         </div>
       </div>
 
-      <Q n="6.3" q="How well did your established norms serve you?" />
+      <Q n="6.3" q="Team norms" />
       <p className="cs-p rc-lead">Four norms held and three strained. Here is what I did with each.</p>
       <ul className="rc-nm">
         {NORMS.map((x) => (
@@ -118,11 +118,11 @@ export function Collaboration() {
         ))}
       </ul>
 
-      <Q n="6.4" q="What disagreements or tensions arose, and how did you navigate them?" />
+      <Q n="6.4" q="Tensions and how we worked through them" />
       <p className="cs-p">The first tension was disciplinary. Victoria comes from electrical engineering and I come from language, music and interaction design. As I wrote at the mid-point, we were “still finding our own sync”: how to join electronics with the psychology of language and music in one piece.</p>
       <p className="cs-p">The main tension came at check-in 3. For the final showcase, I wanted VR glasses that simulated Reachy’s reactions from the heartbeat data. Victoria judged that too complex for the time we had. She was being realistic about scope, and I was pulled toward movement and VR. We had already written a joint proposal, Reachy as an embodied social activity coach, that held both ideas. Instead of forcing a compromise, we agreed to split: Victoria would lead Beat in Sync and carry forward the heartbeat, the room and the emotional conversation, and I would build a separate VR dance game. Two half-committed visions would make a weaker piece than two fully committed ones. It was the riskiest decision of the quarter, with only days left, but we made it openly and kept supporting each other’s work.</p>
 
-      <Q n="6.5" q="What would you do differently if you were starting again?" />
+      <Q n="6.5" q="What I’d do differently" />
       <ol className="rc-refs">
         <li style={css({ "--c": RED })}><b>Test with people in week 5, not week 8.</b><p>One early session with real participants would have shown the limits of scripted emotional conversation weeks sooner.</p></li>
         <li style={css({ "--c": YEL })}><b>Prototype the riskiest pieces first.</b><p>Latency, echo and gesture timing in the speech pipeline, and access to a developer-mode Quest headset. I lost time to both, and had to record my presentation media in the simulator.</p></li>
@@ -131,7 +131,7 @@ export function Collaboration() {
         <li style={css({ "--c": RED })}><b>Pace myself.</b><p>Fewer all-nighters, and more time to step back and recognize what to carry forward.</p></li>
       </ol>
 
-      <Q n="6.6" q="How would you evaluate your team members’ work?" />
+      <Q n="6.6" q="Working as a team" />
       <div className="rc-ev">
         <section className="rc-ev__me" aria-labelledby="ev-me">
           <p className="rc-ev__k"><b>Self-evaluation</b> Mathias, on Reachoreo</p>

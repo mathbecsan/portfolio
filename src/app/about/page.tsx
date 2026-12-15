@@ -140,7 +140,7 @@ export default function AboutPage() {
               scholarships worth roughly $400,000 over their four years.
             </p>
             <p>
-              Today, Mathias is a rising senior at <A href="https://www.stanford.edu/">Stanford University</A>, pursuing
+              Today, Mathias is a senior at <A href="https://www.stanford.edu/">Stanford University</A>, pursuing
               a B.S. in Symbolic Systems with a concentration in Human-Centered AI and minors in Digital Humanities and
               Human Rights. His work across <A href="https://vhil.stanford.edu/">VHIL</A>, <A href="https://hai.stanford.edu/">Stanford
               HAI</A>, the <A href="https://ed.stanford.edu/">Graduate School of Education</A>, the{" "}

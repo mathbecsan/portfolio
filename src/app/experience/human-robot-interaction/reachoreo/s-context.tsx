@@ -43,11 +43,11 @@ export function Context() {
     <Section id="context" n={5} label="Intellectual & artistic context" title="What if the robot didn’t pretend to understand you, and followed you instead?" tone="cream">
       <Count label="Intellectual & artistic context" tone="light" />
 
-      <Q n="5.1" q="Which course readings, artworks or research most significantly shaped your thinking?" />
+      <Q n="5.1" q="What shaped my thinking" />
       <p className="rc-hint"><span aria-hidden="true">▲</span>Pick a reading from the shelf to see what I took from it, and where it shows up in the game.</p>
       <Shelf items={READINGS} />
 
-      <Q n="5.2" q="What existing artistic, research or industry projects does your work respond to?" />
+      <Q n="5.2" q="Related work it responds to" />
       <H>Explicitly</H>
       <div className="rc-cards">
         <Card c={RED} t="Dr. Catie Cuan’s choreorobotics: Breathless and AXIS">Reachoreo does at home and in VR what those pieces do on stage: a human and robots share one choreography, and the human body is the expressive source.</Card>
@@ -66,7 +66,7 @@ export function Context() {
         <FigImg src={m("s-13-follow-me-wide")} alt="Follow me: both Reachys copy the player's head and hands" cap="Follow me: puppetry in plain sight. The Reachys move because you did." ar="16/9" />
       </div>
 
-      <Q n="5.3" q="What argument, question or provocation does your project make, and why now?" />
+      <Q n="5.3" q="Why now" />
       <div className="rc-argue">
         <small>The argument</small>
         <p>A robot doesn’t need to talk to you to connect with you. It needs to move with you. What if, instead of the robot pretending to understand you, it followed you?</p>
@@ -87,7 +87,7 @@ export function Context() {
         <Card c={BLU} n="03" t="Embodiment has become the scarce thing">In Lanier’s <i>New Yorker</i> piece (pp. 7–8), neuroscientist David Eagleman argues that touch, smell and social life keep humans wanting each other. Lanier answers that technology changes what people value. Reachoreo’s answer: use the technology to send you back into your body and toward real robots in your real room. Then take the headset off, as Lanier suggests.</Card>
       </div>
 
-      <Q n="5.4" q="How does your work engage the themes of the course, including readings, lectures and more?" />
+      <Q n="5.4" q="How it connects to the course" />
       <div className="rc-cols">
         <div>
           <H>Choreorobotics as method</H>

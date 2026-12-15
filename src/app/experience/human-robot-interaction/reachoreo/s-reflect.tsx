@@ -68,7 +68,7 @@ export function Reflection() {
         <a href="#r-74"><b>7.4</b>What’s next</a>
       </nav>
 
-      <Q n="7.1" id="r-71" q="By your own definition of success, did you succeed?" />
+      <Q n="7.1" id="r-71" q="Did it succeed?" />
       <div className="rc-vd">
         <div className="rc-vd__txt">
           <p className="rc-vd__yes">Yes, and further than I expected.</p>
@@ -95,11 +95,11 @@ export function Reflection() {
         </figure>
       </div>
 
-      <Q n="7.2" id="r-72" q="What does the project accomplish? What does it fall short of?" />
+      <Q n="7.2" id="r-72" q="What it accomplishes, and where it falls short" />
       <p className="rc-hint"><span aria-hidden="true">▲</span>Switch between what Reachoreo does well and what it still needs.</p>
       <TensionBoard groups={LEDGER} label="What Reachoreo accomplishes and where it falls short" />
 
-      <Q n="7.3" id="r-73" q="What did you learn that you couldn’t have learned any other way?" />
+      <Q n="7.3" id="r-73" q="What I learned" />
       <p className="cs-p rc-lead">How to take a project from my laptop into a room full of people: my first gallery, where I was developer, curator, set designer, technician, host and performer at once.</p>
       <ul className="rc-lc">
         {LEARNED.map((x, n) => (
@@ -110,7 +110,7 @@ export function Reflection() {
         ))}
       </ul>
 
-      <Q n="7.4" id="r-74" q="If you had another quarter, what would you build next?" />
+      <Q n="7.4" id="r-74" q="What I’d build next" />
       <div className="rc-nx">
         <div className="rc-nx__hero">
           <p className="rc-nx__k"><b>Next</b> A full live performance</p>

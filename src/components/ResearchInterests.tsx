@@ -9,7 +9,6 @@ type Interest = {
   title: string;
   tag: string;
   project: string;
-  href: string;
   poster: string;
   video?: string;
   color: string;
@@ -18,12 +17,12 @@ type Interest = {
 
 /* Short on purpose: each interest is a few words plus the project that shows it. */
 const INTERESTS: Interest[] = [
-  { title: "AI for learning", tag: "Tutors co-designed with learners", project: "Speak.io", href: "/experience/app-development/speakio", poster: "/app-dev/demo-poster.jpg", video: "/app-dev/tile.mp4", color: R, shape: "circle" },
-  { title: "Indigenous language tech", tag: "Speech and NLP for Quechua and beyond", project: "Human-Centered Robotics", href: "/experience/human-robot-interaction/reachy-polyglot-science", poster: "/home/polyglot-poster.jpg", video: "/home/polyglot.mp4", color: B, shape: "square" },
-  { title: "Social robots", tag: "Robots people talk, play and make music with", project: "Beat in Sync", href: "/experience/human-robot-interaction/beat-in-sync", poster: "/case-studies/beat-in-sync/thumb-poster-97ca0eb0.jpg", video: "/case-studies/beat-in-sync/thumb-976401c1.mp4", color: Y, shape: "triangle" },
-  { title: "Participatory AI", tag: "Communities shaping the AI that affects them", project: "My story", href: "/about", poster: "/about/postcards/community-market.webp", color: K, shape: "circle" },
-  { title: "Accessible design", tag: "Play it seated or standing, at any ability", project: "Reachoreo", href: "/experience/human-robot-interaction/reachoreo", poster: "/home/reachoreo-poster.jpg", video: "/home/reachoreo.mp4", color: R, shape: "square" },
-  { title: "Human wellbeing, connection & performance", tag: "Dance and movement that help people thrive together", project: "Connection", href: "/experience/human-robot-interaction/connection", poster: "/home/connection-poster.jpg", video: "/home/connection.mp4", color: B, shape: "triangle" },
+  { title: "AI for learning", tag: "Tutors co-designed with learners", project: "Speak.io", poster: "/app-dev/demo-poster.jpg", video: "/app-dev/tile.mp4", color: R, shape: "circle" },
+  { title: "Indigenous language tech", tag: "Speech and NLP for Quechua and beyond", project: "Human-Centered Robotics", poster: "/home/polyglot-poster.jpg", video: "/home/polyglot.mp4", color: B, shape: "square" },
+  { title: "Social robots", tag: "Robots people talk, play and make music with", project: "Beat in Sync", poster: "/case-studies/beat-in-sync/thumb-poster-97ca0eb0.jpg", video: "/case-studies/beat-in-sync/thumb-976401c1.mp4", color: Y, shape: "triangle" },
+  { title: "Participatory AI", tag: "Communities shaping the AI that affects them", project: "My story", poster: "/about/postcards/community-market.webp", color: K, shape: "circle" },
+  { title: "Accessible design", tag: "Play it seated or standing, at any ability", project: "Reachoreo", poster: "/home/reachoreo-poster.jpg", video: "/home/reachoreo.mp4", color: R, shape: "square" },
+  { title: "Human wellbeing, connection & performance", tag: "Dance and movement that help people thrive together", project: "Connection", poster: "/home/connection-poster.jpg", video: "/home/connection.mp4", color: B, shape: "triangle" },
 ];
 
 const SKILLS = [
@@ -33,9 +32,9 @@ const SKILLS = [
 ];
 
 const NOW = [
-  { what: "Reachoreo", note: "VR dance with robots", href: "/experience/human-robot-interaction/reachoreo", color: "#38BDF8" },
-  { what: "Junín workshops", note: "Reachy Mini in rural schools", href: "/experience/human-robot-interaction/reachy-polyglot-science", color: Y },
-  { what: "Speak.io", note: "Learning Futures grant", href: "/experience/app-development/speakio", color: R },
+  { what: "Reachoreo", note: "VR dance with robots", color: "#38BDF8" },
+  { what: "Junín workshops", note: "Reachy Mini in rural schools", color: Y },
+  { what: "Speak.io", note: "Learning Futures grant", color: R },
 ];
 
 const DWELL = 4200;
@@ -105,13 +104,7 @@ export default function ResearchInterests() {
               data-on={on ? "" : undefined}
               style={{ "--c": it.color, "--ink": it.color === Y ? K : "#F5E6C0", "--i": i } as CSSProperties}
             >
-              <Link
-                href={it.href}
-                className="ri__row"
-                onMouseEnter={() => setActive(i)}
-                onFocus={() => setActive(i)}
-                aria-label={`${it.title}: ${it.tag}. See ${it.project}`}
-              >
+              <div className="ri__row" onMouseEnter={() => setActive(i)}>
                 <span className={`ri__shape ri__shape--${it.shape}`} aria-hidden="true" />
                 <span className="ri__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                 <span className="ri__text">
@@ -125,8 +118,7 @@ export default function ResearchInterests() {
                     <img src={it.poster} alt="" loading="lazy" />
                   )}
                 </span>
-                <span className="ri__arrow" aria-hidden="true">→</span>
-              </Link>
+              </div>
               {on && autoplay && <span className="ri__timer" key={`t${active}`} aria-hidden="true" />}
             </li>
           );
@@ -153,12 +145,11 @@ export default function ResearchInterests() {
           <ul>
             {NOW.map((n, i) => (
               <li key={n.what} style={{ "--c": n.color, "--d": i } as CSSProperties}>
-                <Link href={n.href}>
+                <div className="ri__item">
                   <span className="ri__live" aria-hidden="true" />
                   <b>{n.what}</b>
                   <em>{n.note}</em>
-                  <span className="ri__go" aria-hidden="true">→</span>
-                </Link>
+                </div>
               </li>
             ))}
           </ul>
@@ -181,7 +172,7 @@ export default function ResearchInterests() {
         .ri__list li { position: relative; border-bottom: 1.5px solid ${K}; }
         .ri__row {
           position: relative; isolation: isolate; overflow: hidden; display: grid;
-          grid-template-columns: 22px 30px minmax(0, 1fr) 116px 24px; align-items: center; gap: clamp(10px, 1.4vw, 18px);
+          grid-template-columns: 22px 30px minmax(0, 1fr) 116px; align-items: center; gap: clamp(10px, 1.4vw, 18px);
           padding: clamp(10px, 1.1vw, 14px) 14px; color: ${K}; text-decoration: none;
         }
         .ri__row::before {
@@ -190,7 +181,6 @@ export default function ResearchInterests() {
         }
         .ri__list li[data-on] .ri__row::before { transform: scaleX(1); }
         .ri__list li[data-on] .ri__row { color: var(--ink); }
-        .ri__row:focus-visible { outline: 3px solid ${B}; outline-offset: -3px; }
         .ri__text { display: grid; min-width: 0; }
         .ri__name {
           font-family: var(--font-bebas), sans-serif; font-size: clamp(24px, 2.6vw, 36px); line-height: 1; letter-spacing: .02em;
@@ -206,8 +196,6 @@ export default function ResearchInterests() {
         .ri__list li[data-on] .ri__tagWrap { grid-template-rows: 1fr; }
         .ri__list li[data-on] .ri__tag { opacity: 1; transform: translate(6px, 0); padding-top: 6px; transition-delay: .12s; }
         .ri__num { font-family: var(--font-geist-mono), monospace; font-size: 11px; letter-spacing: .08em; opacity: .55; }
-        .ri__arrow { font-size: 20px; opacity: 0; transform: translateX(-10px); transition: opacity .3s, transform .45s var(--ease); }
-        .ri__list li[data-on] .ri__arrow { opacity: 1; transform: none; }
         .ri__shape { width: 16px; height: 16px; background: var(--c); transition: transform .6s var(--ease), background .3s; }
         .ri__shape--circle { border-radius: 50%; }
         .ri__shape--triangle { width: 0; height: 0; background: none; border-left: 9px solid transparent; border-right: 9px solid transparent; border-bottom: 16px solid var(--c); }
@@ -248,18 +236,15 @@ export default function ResearchInterests() {
         .ri__now ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
         .ri__now li { opacity: 0; transform: translateX(20px); }
         .ri[data-in] .ri__now li { opacity: 1; transform: none; transition: opacity .5s var(--ease) calc(.5s + var(--d) * 90ms), transform .6s var(--ease) calc(.5s + var(--d) * 90ms); }
-        .ri__now a {
-          position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 14px auto 1fr 20px; align-items: center; gap: 12px;
+        .ri__now .ri__item {
+          position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 14px auto 1fr; align-items: center; gap: 12px;
           padding: 13px 16px; border: 1.5px solid ${K}; border-radius: 12px; text-decoration: none; color: ${K};
           transition: transform .4s var(--ease), box-shadow .4s var(--ease);
         }
-        .ri__now a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--c); opacity: .18; transform: translateX(-101%); transition: transform .5s var(--swing); }
-        .ri__now a:hover { transform: translate(-3px, -3px); box-shadow: 4px 4px 0 ${K}; }
-        .ri__now a:hover::before { transform: none; }
+        .ri__now .ri__item::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--c); opacity: .18; transform: translateX(-101%); transition: transform .5s var(--swing); }
+        .ri__now .ri__item:hover::before { transform: none; }
         .ri__now b { font-family: var(--font-geist-sans), sans-serif; font-weight: 800; font-size: 15px; white-space: nowrap; }
         .ri__now em { font-style: normal; font-family: var(--font-geist-sans), sans-serif; font-size: 14px; color: #364153; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .ri__go { transition: transform .35s var(--ease); }
-        .ri__now a:hover .ri__go { transform: translateX(4px); }
         .ri__live { position: relative; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
         .ri__live::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--c); animation: riPulse 1.8s ease-out infinite; }
 
@@ -271,7 +256,7 @@ export default function ResearchInterests() {
         @media (max-width: 820px) {
           .ri__lower { grid-template-columns: 1fr; }
           .ri__row { grid-template-columns: 16px minmax(0, 1fr) 76px; gap: 12px; padding: 12px 4px; }
-          .ri__num, .ri__arrow { display: none; }
+          .ri__num { display: none; }
           .ri__name { font-size: 24px; }
           .ri__tagWrap { grid-template-rows: 1fr; }
           .ri__tag { opacity: .85; transform: none; padding-top: 4px; font-size: 13.5px; }

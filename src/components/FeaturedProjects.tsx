@@ -24,6 +24,8 @@ type Featured = {
   href?: string;
   accent: string;
   clip?: { src: string; poster: string };
+  /** a still photo, for projects without a clip */
+  image?: string;
   art?: "speakio" | "music";
   tag?: string;
 };
@@ -43,8 +45,6 @@ const fromProjects = (slug: string, o: Partial<Featured> = {}): Featured => {
 const clip = (name: string) => ({ src: `/home/${name}.mp4`, poster: `/home/${name}-poster.jpg` });
 
 export const FEATURED: Featured[] = [
-  fromProjects("connection", { clip: clip("connection") }),
-  fromProjects("reachoreo", { clip: clip("reachoreo") }),
   fromProjects("reachy-polyglot-science", {
     title: "Human-Centered Robotics",
     subtitle: "Immersive Language and STEM Learning in Extreme Environments with Interactive Embodied AI",
@@ -52,6 +52,7 @@ export const FEATURED: Featured[] = [
     summary: "",
     clip: clip("polyglot"),
   }),
+  fromProjects("reachoreo", { clip: clip("reachoreo") }),
   {
     title: "Speak.io",
     kicker: "App Development",
@@ -61,24 +62,11 @@ export const FEATURED: Featured[] = [
     accent: "#F0B100",
     art: "speakio",
   },
-  {
-    title: "Playback",
-    kicker: "Filmmaking",
-    meta: "2025 · Short film",
-    summary: "A short film: in a world of AI-made media, one disc might hold the last human story.",
-    href: "/experience/filmmaking/playback",
-    accent: "#FF6B5E",
-    clip: clip("playback"),
-  },
-  {
-    title: "Music project",
-    kicker: "Music Production",
-    meta: "In progress",
-    summary: "A music project in the works. Details coming soon.",
-    accent: "#E63329",
-    art: "music",
-    tag: "Coming soon",
-  },
+  fromProjects("aruco-markers", { image: "/case-studies/aruco-markers/thumb-8dfb90da.jpg" }),
+  fromProjects("beat-in-sync", {
+    clip: { src: "/case-studies/beat-in-sync/thumb-976401c1.mp4", poster: "/case-studies/beat-in-sync/thumb-poster-97ca0eb0.jpg" },
+  }),
+  fromProjects("connection", { clip: clip("connection") }),
 ];
 
 const R = "var(--bauhaus-red)", Y = "var(--bauhaus-yellow)", B = "var(--bauhaus-blue)", C = "var(--cream)", K = "var(--ink)";
@@ -274,13 +262,19 @@ export default function FeaturedProjects() {
         .featured__more:hover { background: var(--cream); color: var(--ink); border-color: var(--cream); }
         .featured__more span { transition: transform 0.2s; }
         .featured__more:hover span { transform: translateX(4px); }
+        .featured__links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(36px, 4.5vw, 56px); }
+        .featured__links .featured__more { margin-top: 0; }
+        .featured__more--ml { background: var(--bauhaus-red); border-color: var(--bauhaus-red); }
+        .featured__more--ml:hover { background: var(--cream); border-color: var(--cream); }
+        .fc__still { transform: scale(1.04); transition: transform 1.2s cubic-bezier(.22,1,.36,1); }
+        .fc:hover .fc__still, .fc:focus-visible .fc__still { transform: scale(1.12); }
       `}</style>
 
       <div className="featured__inner">
         <div className="featured__head">
           <div>
             <h2 id="featured-title" className="featured__title">Selected Work</h2>
-            <p className="featured__intro">A few of the projects I&apos;m most proud of.</p>
+            <p className="featured__intro">Start here: the case studies behind my research.</p>
           </div>
           <p className="featured__hint" aria-hidden="true">Hover a project to see it</p>
         </div>
@@ -292,6 +286,7 @@ export default function FeaturedProjects() {
               <>
                 <div className="fc__media">
                   {p.clip ? <CardClip {...p.clip} />
+                    : p.image ? <img className="fc__video fc__still" src={p.image} alt="" loading="lazy" decoding="async" />
                     : p.art === "speakio" ? <SpeakioArt />
                     : p.art === "music" ? <MusicArt />
                     : <PlaceholderArt n={i} />}
@@ -318,7 +313,10 @@ export default function FeaturedProjects() {
           })}
         </div>
 
-        <Link href="/projects" className="featured__more">All projects <span aria-hidden="true">→</span></Link>
+        <div className="featured__links">
+          <Link href="/media-lab" className="featured__more featured__more--ml">Portfolio for the MIT Media Lab <span aria-hidden="true">→</span></Link>
+          <Link href="/projects" className="featured__more">All projects <span aria-hidden="true">→</span></Link>
+        </div>
       </div>
     </section>
   );

@@ -145,7 +145,7 @@ export function Technical() {
     <Section id="technical" n={4} label="Technical & artistic choices" title="Every limit became a choreographic decision" tone="ink">
       <Count label="Technical & artistic choices" />
 
-      <Q n="4.1" q="What tools, technologies and platforms did you use, and why?" />
+      <Q n="4.1" q="Tools and why" />
       <p className="cs-p rc-lead">Every tool had one job: get from an idea about dance to something a person could play, fast enough to finish alone.</p>
       <ToolBoard groups={TOOLS} />
 
@@ -193,7 +193,7 @@ export function Technical() {
         ]}
       />
 
-      <Q n="4.2" q="What constraints did you work within or against?" />
+      <Q n="4.2" q="Constraints" />
       <div className="rc-cards" style={css({ "--cols": 3 })}>
         <Card c={RED} n="Time" t="Four days">I built the playable game in the four days before the December 2 showcase, on prototypes from November 10–11. That meant constant choices about what mattered most. Arms-only scoring, for example, was both an accessibility decision and a way to make scoring reliable in the time I had.</Card>
         <Card c={YEL} n="Equipment" t="A borrowed headset">The Quest I developed on belonged to a specific lab that wanted it back, so for much of the project I didn’t have a secure headset to build and test on. Zen helped me get the headset I finally developed the game with. At the showcase the projector didn’t work at first, and the TV had trouble switching channels and sometimes dropped the player’s view.</Card>
@@ -244,11 +244,11 @@ export function Technical() {
         </section>
       </div>
 
-      <Q n="4.3" q="What risks did you take? What was the cost and reward of each?" />
+      <Q n="4.3" q="Risks taken" />
       <p className="rc-hint"><span aria-hidden="true">▲</span>Pick a risk to see what it cost and what it gave back.</p>
       <RiskBoard items={RISKS} />
 
-      <Q n="4.4" q="How did technical and artistic concerns interact? Were there moments of tension?" />
+      <Q n="4.4" q="Where tech and art pulled apart" />
       <p className="cs-p rc-lead">They were rarely separate: almost every artistic choice had a technical cause, and almost every technical limit became an artistic decision.</p>
       <TensionBoard groups={TENSION}
         close="The tension didn’t weaken the work; it shaped it. Reachy’s body, the four days, the borrowed headset, the last-minute room and my own body all argue the same thing: you can dance fully with the body you have." />

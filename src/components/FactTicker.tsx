@@ -3,15 +3,14 @@
 import { useEffect, useRef } from "react";
 
 const FACTS = [
-  "Rising Senior @ Stanford University",
-  "Symbolic Systems · HCI / HAI",
-  "UX/UI Engineer and Product Designer",
+  "Senior @ Stanford University",
+  "Symbolic Systems · HCI",
+  "Human-Centered AI & Robotics",
   "From Lambayeque, Peru",
-  "AI Enthusiast & Builder",
-  "10+ Products Shipped",
-  "Open for 2026 Opportunities",
-  "Human-Centered Design",
-  "Always Seeking Impact",
+  "Embodied AI for Learning",
+  "Indigenous Language Tech",
+  "Founder, Polyglot Science",
+  "Built with Communities",
 ];
 
 /* A tilted yellow band of quick facts. It drifts on its own and speeds up

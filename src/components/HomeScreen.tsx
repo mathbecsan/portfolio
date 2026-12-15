@@ -34,7 +34,7 @@ const ROLES = [
   { src: "/first-screen/role-product.svg", label: "Product Designer" },
 ];
 
-const WORDS = ["design", "build", "program"];
+const WORDS = ["design", "build", "study"];
 
 // ── Build CatmullRom brain curves from data ────────────────────
 function buildBrainCurves(): THREE.CatmullRomCurve3[] {
@@ -795,7 +795,7 @@ export default function HomeScreen({ visible }: { visible: boolean }) {
               {WORDS[wordIdx]}
             </span>
             {
-              " products with meticulous attention to detail to create accessible user experiences for social good"
+              " human-centered AI and robots that help people learn, move and connect, together with the communities who use them"
             }
           </p>
         </div>

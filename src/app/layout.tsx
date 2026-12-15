@@ -20,11 +20,11 @@ const bebasNeue = Bebas_Neue({
 });
 
 export const metadata: Metadata = {
-  title: "Mathias Becerra — UX/UI Engineer and Product Designer",
-  description: "Portfolio of Mathias Becerra, UX/UI Engineer and Product Designer.",
+  title: "Mathias Becerra — Human-centered AI, robots & learning",
+  description: "Mathias Becerra designs and studies human-centered AI and social robots for learning and connection, built with communities in Peru and at Stanford.",
   openGraph: {
-    title: "Mathias Becerra — UX/UI Engineer and Product Designer",
-    description: "Portfolio of Mathias Becerra, UX/UI Engineer and Product Designer.",
+    title: "Mathias Becerra — Human-centered AI, robots & learning",
+    description: "Mathias Becerra designs and studies human-centered AI and social robots for learning and connection, built with communities in Peru and at Stanford.",
   },
 };
 
