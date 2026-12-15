@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0D0D0D"/>
+  <!-- The "M" from the MATHBECSAN wordmark: two cream posts, a cream V, the red triangle -->
+  <rect x="10" y="14" width="10" height="36" fill="#F0EDE6"/>
+  <rect x="44" y="14" width="10" height="36" fill="#F0EDE6"/>
+  <polygon points="10,14 54,14 32,42" fill="#F0EDE6"/>
+  <polygon points="20,14 44,14 32,32" fill="#E63329"/>
+  <rect x="10" y="54" width="20" height="4" fill="#1F4FBF"/>
+  <circle cx="49" cy="56" r="3" fill="#FBBF24"/>
+</svg>

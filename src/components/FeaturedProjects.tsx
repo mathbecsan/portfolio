@@ -10,10 +10,12 @@ import { PROJECTS, FIELD_NAMES } from "@/data/projects";
  *
  * To feature a project from src/data/projects.ts, use fromProjects(slug) and
  * give it a 6-second clip in /public/home/<name>.mp4 + <name>-poster.jpg
- * (960×540, no audio). Cards without a clip can draw `art` instead. */
+ * (1280×720, ~7 s, no audio). Cards without a clip can draw `art` instead. */
 
 type Featured = {
   title: string;
+  /** optional line under the title, e.g. a thesis title */
+  subtitle?: string;
   /** short line above the title, e.g. the field */
   kicker: string;
   /** year and kind of project */
@@ -43,13 +45,19 @@ const clip = (name: string) => ({ src: `/home/${name}.mp4`, poster: `/home/${nam
 export const FEATURED: Featured[] = [
   fromProjects("connection", { clip: clip("connection") }),
   fromProjects("reachoreo", { clip: clip("reachoreo") }),
-  fromProjects("reachy-polyglot-science", { clip: clip("polyglot") }),
+  fromProjects("reachy-polyglot-science", {
+    title: "Polyglot",
+    subtitle: "Human-Centered Robotics for Immersive Language Learning in Extreme Environments",
+    meta: "2026 · Honor Thesis",
+    summary: "",
+    clip: clip("polyglot"),
+  }),
   {
     title: "Speak.io",
     kicker: "App Development",
     meta: "2026 · AI language learning",
     summary: "An AI language-learning app you talk to. I led UX research and front-end, and it won Best Generative Research in CS377U.",
-    href: "/experience/app-development",
+    href: "/experience/app-development/speakio",
     accent: "#F0B100",
     art: "speakio",
   },
@@ -213,6 +221,7 @@ export default function FeaturedProjects() {
         .fc__kicker { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin: 0 0 8px; font-family: var(--font-body); font-size: 11px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--c); }
         .fc__kicker span { color: rgba(240,237,230,0.65); font-weight: 600; letter-spacing: 0.08em; }
         .fc__title { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.03em; font-size: clamp(30px, 3vw, 46px); line-height: 0.95; margin: 0; color: #fff; }
+        .fc__sub { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.35; color: rgba(255,255,255,0.92); margin: 8px 0 0; max-width: 40ch; }
         .fc__summary {
           font-family: var(--font-body); font-size: 14.5px; line-height: 1.5; color: rgba(240,237,230,0.82); margin: 10px 0 0; max-width: 56ch;
           display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
@@ -295,7 +304,8 @@ export default function FeaturedProjects() {
                 <div className="fc__body">
                   <p className="fc__kicker">{p.kicker}<span>{p.meta}</span></p>
                   <h3 className="fc__title">{p.title}</h3>
-                  <p className="fc__summary">{p.summary}</p>
+                  {p.subtitle && <p className="fc__sub">{p.subtitle}</p>}
+                  {p.summary && <p className="fc__summary">{p.summary}</p>}
                   {p.href && <span className="fc__go">View case study <b aria-hidden="true">→</b></span>}
                 </div>
               </>

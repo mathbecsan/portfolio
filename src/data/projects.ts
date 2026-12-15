@@ -122,6 +122,19 @@ export const PROJECTS: Project[] = [
     accent: "#6B73FF",
     image: "/case-studies/aruco-markers/thumb-8dfb90da.jpg",
   },
+  {
+    slug: "speakio",
+    title: "Speak.io",
+    href: "/experience/app-development/speakio",
+    categories: ["app-development", "uxui"],
+    meta: "2026 · AI language learning · iOS",
+    summary: "An AI language-learning app you talk to. I led UX research and front-end, and it won Best Generative Research in CS377U.",
+    blurb: "An AI language-learning app you talk to: AI tutors, real-life scenes, human teachers and a multilingual community in one place. I led UX research and front-end in React Native, and we tested it with 62 learners over 14 days. Best Generative Research Award in Stanford's CS377U.",
+    accent: "#F0B100",
+    image: "/app-dev/demo-poster.jpg",
+    video: "/app-dev/tile.mp4",
+    date: "2026-06",
+  },
 ];
 
 /** The most recently shipped project (latest `date`), shown as "Latest project" on /projects. */

@@ -1,20 +1,17 @@
 import type { Metadata } from "next";
-import SiteNav, { PageHero } from "@/components/SiteNav";
-import NewsTimeline from "@/components/NewsTimeline";
+import SiteNav from "@/components/SiteNav";
+import NewsFeed from "@/components/NewsFeed";
 
-export const metadata: Metadata = { title: "News — Mathias Becerra" };
+export const metadata: Metadata = {
+  title: "News — Mathias Becerra",
+  description: "Awards, fellowships, programs and milestones from Mathias Becerra.",
+};
 
 export default function NewsPage() {
   return (
-    <main style={{ background: "#F5F1E8", minHeight: "100vh" }}>
+    <main style={{ background: "#0b0b0b", minHeight: "100vh" }}>
       <SiteNav current="News" />
-      <PageHero
-        eyebrow="News & updates"
-        title="News"
-        intro="Awards, fellowships, programs, and milestones."
-        accent="#FBBF24"
-      />
-      <NewsTimeline />
+      <NewsFeed />
     </main>
   );
 }
