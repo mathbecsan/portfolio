@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BauhausScrollOrnament from "@/components/BauhausScrollOrnament";
 import SiteNav from "@/components/SiteNav";
 import BlogMarquee from "@/components/BlogMarquee";
 
@@ -11,6 +12,7 @@ export default function BlogPage() {
       <div className="below-site-nav">
         <BlogMarquee />
       </div>
+      <BauhausScrollOrnament showAfter={0} hideOnMobile />
     </main>
   );
 }

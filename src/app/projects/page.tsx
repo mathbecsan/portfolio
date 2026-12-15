@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BauhausScrollOrnament from "@/components/BauhausScrollOrnament";
 import SiteNav from "@/components/SiteNav";
 import ProjectsExplorer from "@/components/ProjectsExplorer";
 
@@ -12,6 +13,7 @@ export default function ProjectsPage() {
     <main style={{ background: "#000", minHeight: "100vh" }}>
       <SiteNav current="Projects" />
       <ProjectsExplorer />
+      <BauhausScrollOrnament hideOnMobile />
     </main>
   );
 }

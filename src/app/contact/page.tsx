@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import SiteNav, { PageHero } from "@/components/SiteNav";
+import BauhausScrollOrnament from "@/components/BauhausScrollOrnament";
+import SiteNav from "@/components/SiteNav";
+import ContactHero from "@/components/ContactHero";
 import ContactPostcard from "@/components/ContactPostcard";
 
 export const metadata: Metadata = {
@@ -11,13 +13,9 @@ export default function ContactPage() {
   return (
     <main style={{ background: "var(--paper)", minHeight: "100vh" }}>
       <SiteNav current="Contact" />
-      <PageHero
-        eyebrow="Contact"
-        title="Let's talk"
-        intro="Have a project in mind, a question, or just want to say hello? Write me a postcard below, or pick another way to reach me."
-        accent="var(--bauhaus-red)"
-      />
+      <ContactHero />
       <ContactPostcard />
+      <BauhausScrollOrnament hideOnMobile />
     </main>
   );
 }
