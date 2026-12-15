@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PROJECTS } from "@/data/projects";
 
 /* ── Featured projects (homepage "Selected Work") ──────────────────────
  * Up to 6 of the most relevant projects, plus a button to /projects.
@@ -9,15 +10,35 @@ import Link from "next/link";
  * Entries without `image` show a Bauhaus placeholder; entries without
  * `href` aren't clickable. */
 
-type Featured = { title: string; summary: string; image?: string; href?: string; tag?: string };
+type Featured = {
+  title: string; summary: string; image?: string; href?: string; tag?: string;
+  /** "contain" shows the whole image (e.g. a logo) on `bg` instead of cropping it to fill */
+  fit?: "cover" | "contain"; bg?: string;
+};
+
+const byslug = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
+const fromProjects = (slug: string, title?: string): Featured => {
+  const p = byslug(slug);
+  return { title: title ?? p.title, summary: p.summary, image: p.image, href: p.href };
+};
 
 export const FEATURED: Featured[] = [
-  { title: "Featured project 01", summary: "Case study in progress — details coming soon.", tag: "Coming soon" },
-  { title: "Featured project 02", summary: "Case study in progress — details coming soon.", tag: "Coming soon" },
-  { title: "Featured project 03", summary: "Case study in progress — details coming soon.", tag: "Coming soon" },
-  { title: "Featured project 04", summary: "Case study in progress — details coming soon.", tag: "Coming soon" },
-  { title: "Featured project 05", summary: "Case study in progress — details coming soon.", tag: "Coming soon" },
-  { title: "Featured project 06", summary: "Case study in progress — details coming soon.", tag: "Coming soon" },
+  fromProjects("connection"),
+  fromProjects("reachoreo", "Reachoreo"),
+  fromProjects("reachy-polyglot-science"),
+  {
+    title: "Speak.io",
+    summary: "An AI language-learning app you talk to. I led UX research and front-end, and it won Best Generative Research in CS377U.",
+    image: "/app-dev/logo.svg", fit: "contain", bg: "#F0B100",
+    href: "/experience/app-development",
+  },
+  {
+    title: "Playback",
+    summary: "A short film: in a world of AI-made media, one disc might hold the last human story.",
+    image: "/films/playback/poster.jpg",
+    href: "/experience/filmmaking/playback",
+  },
+  { title: "Music project", summary: "A music project in the works. Details coming soon.", tag: "Coming soon" },
 ];
 
 const R = "var(--bauhaus-red)", Y = "var(--bauhaus-yellow)", B = "var(--bauhaus-blue)", C = "var(--cream)", K = "var(--ink)";
@@ -91,9 +112,10 @@ export default function FeaturedProjects() {
           {FEATURED.slice(0, 6).map((p, i) => {
             const body = (
               <>
-                <div className="fcard__media">
+                <div className="fcard__media" style={p.bg ? { background: p.bg } : undefined}>
                   {p.image
-                    ? <img src={p.image} alt="" loading="lazy" decoding="async" />
+                    ? <img src={p.image} alt="" loading="lazy" decoding="async"
+                        style={p.fit === "contain" ? { objectFit: "contain", padding: "12%" } : undefined} />
                     : <PlaceholderArt n={i} />}
                   {p.tag && <span className="fcard__tag">{p.tag}</span>}
                 </div>

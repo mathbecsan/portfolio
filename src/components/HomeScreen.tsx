@@ -4,12 +4,8 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
 import { data } from "../brain-data";
 import ThirdScreen from "./ThirdScreen";
-import WhyWorkWithMe from "./WhyWorkWithMe";
-import FifthScreen from "./FifthScreen";
 import FeaturedProjects from "./FeaturedProjects";
-import BlogPreview from "./BlogPreview";
 import SeventhScreen from "./SeventhScreen";
-import EighthScreen from "./EighthScreen";
 import ScrollReveal from "./ScrollReveal";
 import BauhausScrollOrnament from "./BauhausScrollOrnament";
 import SiteNav from "./SiteNav";
@@ -895,18 +891,10 @@ export default function HomeScreen({ visible }: { visible: boolean }) {
 
       <ScrollReveal from="bottom"><ThirdScreen /></ScrollReveal>
 
-      {/* ── Why people work with me (edit REASONS in WhyWorkWithMe.tsx) ── */}
-      <ScrollReveal from="bottom" delay={60}><WhyWorkWithMe /></ScrollReveal>
-
       {/* ── Selected Work: up to 6 featured projects (edit FEATURED in FeaturedProjects.tsx) ── */}
       <ScrollReveal from="bottom" delay={60}><FeaturedProjects /></ScrollReveal>
 
-      {/* ── From the blog: 3 latest posts (edit RECENT_POSTS in BlogPreview.tsx) ── */}
-      <ScrollReveal from="bottom" delay={60}><BlogPreview /></ScrollReveal>
-
-      <ScrollReveal from="bottom" delay={60}><FifthScreen /></ScrollReveal>
       <ScrollReveal from="bottom" delay={60}><SeventhScreen /></ScrollReveal>
-      <ScrollReveal from="bottom" delay={60}><EighthScreen /></ScrollReveal>
 
       {/* ── Floating Bauhaus ornament (fixed, follows scroll) ── */}
       <BauhausScrollOrnament />
