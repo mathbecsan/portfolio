@@ -14,7 +14,6 @@ export const SITE_LINKS = [
   { label: "About",              href: "/about" },
   { label: "Projects",           href: "/projects" },
   { label: "Playground",         href: "/playground" },
-  { label: "Blog",               href: "/blog" },
   { label: "News",               href: "/news" },
   { label: "Contact",            href: "/contact" },
 ] as const;

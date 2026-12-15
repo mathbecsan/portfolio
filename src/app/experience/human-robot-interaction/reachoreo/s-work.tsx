@@ -187,7 +187,7 @@ export function Work() {
       <Count label="The work" />
 
       {/* 2.1 */}
-      <Q n="2.1" q="What did you make? What form did it take?" />
+      <Q n="2.1" q="What I made" />
       <div className="rc-split">
         <div>
           <p className="cs-p">Reachoreo is two things at once: <b>a VR dance game and an installation built around it.</b></p>
@@ -208,7 +208,7 @@ export function Work() {
       <Card c={SKY} n="Before the game" t="The companion web app">It plays a song, drives two real Reachy Minis on the beat, and scores a dancer through a laptop camera. This duet with real robots proved the idea worked. It also showed that the experience needed a space of its own, and that space became VR. (More in 3.2.)</Card>
 
       {/* 2.2 */}
-      <Q n="2.2" id="visit" q="How does an audience encounter the work, from first contact to exit?" />
+      <Q n="2.2" id="visit" q="How visitors experience it" />
       <p className="rc-hint"><span aria-hidden="true">▲</span>Six steps of a visit. On a wide screen the picture follows as you scroll.</p>
       <Scrolly steps={VISIT} label="A visit, from the glass wall to the results screen" />
 
@@ -285,7 +285,7 @@ export function Work() {
       </div>
 
       {/* 2.5 */}
-      <Q n="2.5" q="Your project is not neutral: what argument does it make?" />
+      <Q n="2.5" q="The argument it makes" />
       <div className="rc-argue">
         <small>Main argument</small>
         <p>Everyone deserves to dance. Movement and joy should not depend on having a fully able body, a dance studio or the ability to leave home. Robots and VR should bring people back into their bodies, not out of them.</p>

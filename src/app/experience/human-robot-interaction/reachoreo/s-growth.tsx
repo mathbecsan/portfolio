@@ -50,7 +50,7 @@ export function Growth() {
         <a href="#g-82"><b>8.2</b>Did the work change with me?</a>
       </nav>
 
-      <Q n="8.1" id="g-81" q="Have you changed since the beginning of this class? Since the beginning of this project?" />
+      <Q n="8.1" id="g-81" q="How I changed" />
       <div className="rc-gw">
         <div className="rc-gw__ba">
           <div>
@@ -93,7 +93,7 @@ export function Growth() {
         </ul>
       </div>
 
-      <Q n="8.2" id="g-82" q="Jaron Lanier said that as you approach your vision and build your work, you change, so your work changes. Was this true for you?" />
+      <Q n="8.2" id="g-82" q="Changing with the work" />
       <p className="rc-title">Completely. Once I changed, the old vision no longer fit me, so the work changed too.</p>
       <ol className="rc-gl" aria-label="How the vision changed">
         {LOOP.map((l, i) => (

@@ -121,7 +121,7 @@ export function Process() {
       <Count label="Process & evolution" tone="light" />
       <p className="cs-p rc-lead">Over the quarter, my project moved from a robot that listens to your pulse and talks to you, to a robot that dances with you and follows your movements. That journey, from <Link href="/experience/human-robot-interaction/beat-in-sync">Beat in Sync</Link> to Reachoreo, is the story of how I found what I actually believed about human-robot connection, and of my first VR headset game.</p>
 
-      <Q n="3.1" q="How did your initial guiding inquiry shape the project? What stayed the same? What changed?" />
+      <Q n="3.1" q="How the guiding question shaped it" />
       <div className="rc-split">
         <div>
           <p className="cs-p">The project began as Beat in Sync, which I proposed with Victoria. Our guiding question was whether a robot could sense a person’s inner state and reflect it back in a way that creates connection.</p>
@@ -143,7 +143,7 @@ export function Process() {
           ["My role", "From researcher on a two-person team to sole designer and developer."]].map(([a, b], i) => <Card key={a} c={[RED, YEL, BLU, RED, YEL][i]} t={a}>{b}</Card>)}
       </div>
 
-      <Q n="3.2" q="What were the most significant pivots, surprises or failures?" />
+      <Q n="3.2" q="Pivots, surprises and failures" />
       <p className="cs-p">The biggest pivot was going from a heartbeat read by sensors to a VR dancing game. It happened across three check-ins and a final four days.</p>
       <Rail>
         <ol className="rc-time">
@@ -281,7 +281,7 @@ export function Process() {
       </div>
       <p className="cs-p" style={{ marginTop: 18 }}>These failures didn’t change the reaction I saw most: friends, families and grandparents dancing, laughing and taking turns. But they taught me that an installation is a live system. The display, cables, robot link and room all have to work together, and each needs a backup.</p>
 
-      <Q n="3.3" q="How did weekly experimentation and iteration inform the final work?" />
+      <Q n="3.3" q="Weekly experiments that shaped it" />
       <p className="cs-p">Almost every element of the final game traces back to a specific experiment.</p>
       <table className="rc-trace">
         <thead><tr><th scope="col">Experiment</th><th scope="col">What it became in Reachoreo</th></tr></thead>
@@ -293,7 +293,7 @@ export function Process() {
         <FigImg src={m("s-20-stretch-3-dancing-with-the-player-hoover-tower")} alt="Stretch 3 dancing with the player at Hoover Tower" cap="Check-in 1’s Stretch became a dance partner." ar="16/9" />
       </div>
 
-      <Q n="3.4" q="What did you try that did not make it into the final project? Why did you omit it?" />
+      <Q n="3.4" q="What didn’t make it, and why" />
       <div className="rc-cards">
         {LEFT.map(([t, d], i) => <Card key={t} c={[RED, YEL, BLU, SKY][i % 4]} n={`Left out · ${String(i + 1).padStart(2, "0")}`} t={t}>{d}</Card>)}
       </div>

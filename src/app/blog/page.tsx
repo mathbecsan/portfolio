@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Blog — Mathias Becerra" };
 export default function BlogPage() {
   return (
     <main style={{ background: "#fff", minHeight: "100vh" }}>
-      <SiteNav current="Blog" />
+      <SiteNav />
       <div className="below-site-nav">
         <BlogMarquee />
       </div>

@@ -248,7 +248,6 @@ export default function NewsFeed() {
       <footer className="nf-end">
         <p className="nf-end__t">That&apos;s the latest.<br /><em>More on the way.</em></p>
         <div className="nf-end__links">
-          <Link href="/blog" className="nf-btn">Read the blog →</Link>
           <Link href="/contact" className="nf-btn nf-btn--solid">Get in touch →</Link>
         </div>
       </footer>
