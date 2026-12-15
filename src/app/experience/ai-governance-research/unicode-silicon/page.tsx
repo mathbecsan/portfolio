@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import SiteNav, { Breadcrumbs } from "@/components/SiteNav";
 import { CaseStudyStyles, Figure, Section, SectionNav } from "@/components/CaseStudy";
-import { DecideTerm, DivideChart, ShareBar, TermTable, WeekExplorer } from "./SiliconParts";
+import { DecideTerm, DivideChart, PosterViewer, ShareBar, TermTable, WeekExplorer } from "./SiliconParts";
 
 /* Unicode × SILICON — case study of the 2025 SILICON-Unicode summer internship and the
  * AISES research poster that came out of it. Sources: the weekly projects sheet (my hours),
@@ -257,6 +257,12 @@ export default function UnicodeSiliconPage() {
       </Section>
 
       <Section id="poster" n={8} label="Poster & recognition" title="From the lab to AISES" tone="ink">
+        <p className="cs-p">
+          The full poster, as presented at the AISES conference: introduction, the digital language divide, methods,
+          interviews, terminology tables, results, discussion and references.
+        </p>
+        <PosterViewer src={`${M}/poster.webp`} full={`${M}/poster-full.webp`} pdf={`${M}/research-poster.pdf`}
+          alt="Research poster: Empowering Digitally Disadvantaged Languages: Community-Led Terminology, Data Extraction, & Policy Research for Inclusive Digital Standards" />
         <div className="us-poster">
           <Figure caption="Presenting the poster at the AISES conference.">
             <img src="/studio/stories/picture-2-wall-4264c8f5.webp" width={900} height={1200} alt="Mathias next to his research poster at the AISES conference" loading="lazy" decoding="async" />
@@ -420,6 +426,31 @@ const US_CSS = `
   .us-links { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid rgba(240,237,230,0.2); }
   .us-links a { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(240,237,230,0.2); color: var(--cream); text-decoration: none; font-family: var(--font-body); font-size: 16px; font-weight: 600; transition: padding .3s cubic-bezier(.22,1,.36,1), color .2s; }
   .us-links a:hover { padding-left: 10px; color: var(--bauhaus-yellow); }
+
+  /* poster viewer */
+  .us-pv { margin: clamp(20px, 3vw, 32px) 0 clamp(40px, 5vw, 64px); }
+  .us-pv__thumb { position: relative; display: block; width: 100%; padding: 0; border: 2px solid rgba(240,237,230,0.25); background: #fff; cursor: zoom-in; overflow: hidden;
+    box-shadow: 10px 10px 0 var(--bauhaus-yellow); transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s cubic-bezier(.22,1,.36,1); }
+  .us-pv__thumb:hover { transform: translate(-3px, -3px); box-shadow: 14px 14px 0 var(--bauhaus-yellow); }
+  .us-pv__thumb img { display: block; width: 100%; height: auto; }
+  .us-pv__hint { position: absolute; right: 14px; bottom: 14px; padding: 8px 12px; background: var(--ink); color: var(--cream); font-family: var(--font-body); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+    opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; }
+  .us-pv__thumb:hover .us-pv__hint, .us-pv__thumb:focus-visible .us-pv__hint { opacity: 1; transform: none; }
+  .us-pv__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .us-pv__actions a, .us-pv__actions button { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border: 1.5px solid rgba(240,237,230,0.45); background: transparent; color: var(--cream); text-decoration: none; cursor: pointer;
+    font-family: var(--font-body); font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; transition: background .2s, color .2s, border-color .2s; }
+  .us-pv__actions a:hover, .us-pv__actions button:hover { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+  .us-pv__actions button { background: var(--bauhaus-red); border-color: var(--bauhaus-red); }
+  .us-pv__dlg { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(13,13,13,0.96); color: var(--cream); }
+  .us-pv__dlg::backdrop { background: rgba(0,0,0,0.6); }
+  .us-pv__dlg[open] { display: flex; flex-direction: column; animation: usIn .35s cubic-bezier(.22,1,.36,1); }
+  .us-pv__bar { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; }
+  .us-pv__bar button { padding: 9px 14px; border: 1.5px solid rgba(240,237,230,0.4); background: transparent; color: var(--cream); cursor: pointer; font-family: var(--font-body); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  .us-pv__bar button:hover { background: var(--cream); color: var(--ink); }
+  .us-pv__stage { flex: 1; min-height: 0; overflow: auto; display: grid; place-items: center; padding: 0 16px 16px; }
+  .us-pv__stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; cursor: zoom-in; background: #fff; }
+  .us-pv__stage[data-zoom] { place-items: start; }
+  .us-pv__stage[data-zoom] img { max-width: none; max-height: none; width: 3456px; cursor: zoom-out; }
 
   /* references */
   .us-refs { margin-top: 28px; max-width: 860px; font-family: var(--font-body); }
