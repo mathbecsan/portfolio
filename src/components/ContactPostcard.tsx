@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { SOCIALS, TOPICS } from "./EighthScreen";
 
 /* ── /contact — "Send me a postcard" ───────────────────────────────────
@@ -46,6 +46,20 @@ export default function ContactPostcard() {
   const [stage, setStage] = useState<"write" | "posting" | "sent">("write");
   const [copied, setCopied] = useState(false);
   const [today, setToday] = useState("");
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // Scroll entrance: the postcard drops in and the side cards stagger up, once.
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    try { if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch {}
+    el.setAttribute("data-armed", "");
+    const obs = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { el.setAttribute("data-in", ""); obs.disconnect(); }
+    }, { threshold: 0.15 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   // Postmark date, set on the client so the prerendered page never shows a stale date.
   useEffect(() => {
@@ -71,7 +85,7 @@ export default function ContactPostcard() {
   };
 
   return (
-    <section className="cp" aria-label="Write me a postcard">
+    <section className="cp" id="postcard" ref={sectionRef} aria-label="Write me a postcard">
       <style>{`
         .cp { background: var(--paper); color: var(--charcoal); padding: clamp(40px, 6vw, 88px) var(--gutter) clamp(64px, 8vw, 112px); }
         .cp__grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
@@ -172,7 +186,29 @@ export default function ContactPostcard() {
         .cp-socials a { width: 48px; height: 48px; display: grid; place-items: center; border: 2px solid var(--ink); background: #FFFDF7; color: var(--ink); transition: background 0.15s, color 0.15s; }
         .cp-socials a:hover { background: var(--ink); color: var(--cream); }
         .cp-socials svg { width: 20px; height: 20px; fill: currentColor; }
-        @media (prefers-reduced-motion: reduce) { .pc, .pc__stamp svg, .cp__sent svg { transition: none; animation: none; } }
+        /* ── scroll entrance + motion ── */
+        .cp { scroll-margin-top: var(--site-nav-h); }
+        .cp[data-armed]:not([data-in]) .pc-wrap, .cp[data-armed]:not([data-in]) .cp-side > *, .cp[data-armed]:not([data-in]) .stamp-btn { opacity: 0; }
+        .cp[data-in] .pc-wrap { animation: pcDrop 1.1s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+        .cp[data-in] .cp-side > * { animation: pcRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+        .cp[data-in] .cp-side > *:nth-child(2) { animation-delay: 0.15s; } .cp[data-in] .cp-side > *:nth-child(3) { animation-delay: 0.25s; }
+        .cp[data-in] .cp-side > *:nth-child(4) { animation-delay: 0.35s; } .cp[data-in] .cp-side > *:nth-child(5) { animation-delay: 0.45s; } .cp[data-in] .cp-side > *:nth-child(6) { animation-delay: 0.55s; }
+        .cp[data-in] .stamp-btn { animation: pcPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+        .cp[data-in] .stamp-btn:nth-child(3) { animation-delay: 0.5s; } .cp[data-in] .stamp-btn:nth-child(4) { animation-delay: 0.58s; } .cp[data-in] .stamp-btn:nth-child(5) { animation-delay: 0.66s; }
+        .cp[data-in] .stamp-btn:nth-child(6) { animation-delay: 0.74s; } .cp[data-in] .stamp-btn:nth-child(7) { animation-delay: 0.82s; }
+        @keyframes pcDrop { from { opacity: 0; transform: translateY(-80px) rotate(-6deg) scale(0.96); } 70% { transform: translateY(6px) rotate(0.6deg); } }
+        @keyframes pcRise { from { opacity: 0; transform: translateY(40px); } }
+        @keyframes pcPop { from { opacity: 0; transform: scale(0.6) rotate(-8deg); } }
+        .stamp-btn:hover svg { animation: stampWiggle 0.5s ease; }
+        @keyframes stampWiggle { 25% { transform: rotate(-14deg) scale(1.15); } 60% { transform: rotate(10deg) scale(1.1); } }
+        .pc__stamp { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .pc__stamp:hover { transform: rotate(6deg) scale(1.06); }
+        .cp-link i { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), border-radius 0.4s; }
+        .cp-link:hover i { transform: rotate(45deg) scale(1.3); border-radius: 50%; }
+        .cp-link em { transition: transform 0.25s; } .cp-link:hover em { transform: translateX(5px); }
+        .cp-socials a { transition: background 0.15s, color 0.15s, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .cp-socials a:hover { transform: translateY(-4px) rotate(-6deg); }
+        @media (prefers-reduced-motion: reduce) { .pc, .pc__stamp svg, .cp__sent svg, .stamp-btn svg { transition: none; animation: none; } }
       `}</style>
 
       <div className="cp__grid">

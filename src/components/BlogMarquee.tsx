@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 
 /* Blog placeholder: two giant rows of type sliding in opposite directions.
  * Words alternate colour, light up under the cursor, and the rows lean with
@@ -47,6 +47,7 @@ export default function BlogMarquee() {
   }, []);
 
   return (
+    <>
     <section className="bm" ref={ref} aria-label="The blog is coming soon">
       <style>{BM_CSS}</style>
       <h2 className="bm__sr">Coming soon. I promise.</h2>
@@ -60,8 +61,29 @@ export default function BlogMarquee() {
         <a className="bm__link" href="/news">Meanwhile, read the news →</a>
       </div>
     </section>
+    <section className="bd" aria-labelledby="bd-title">
+      <h2 id="bd-title" className="bd__title">On the desk</h2>
+      <p className="bd__lede">What the first posts will be about.</p>
+      <ul className="bd__grid">
+        {DESK.map((d) => (
+          <li key={d.t} className="bd__tile" style={{ "--c": d.c } as CSSProperties}>
+            <span className={`bd__shape bd__shape--${d.s}`} aria-hidden="true" />
+            <b>{d.t}</b>
+            <span>{d.d}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+    </>
   );
 }
+
+const DESK = [
+  { t: "Design", d: "How the work takes shape, from rough draft to the details.", c: "var(--bauhaus-red)", s: "circle" },
+  { t: "Research", d: "What people told us, and what changed because of it.", c: "var(--bauhaus-blue)", s: "square" },
+  { t: "Robots", d: "Reachy, Gita and friends: building things people talk to.", c: "var(--bauhaus-yellow)", s: "triangle" },
+  { t: "Stories", d: "The people, places and films behind each project.", c: "var(--ink)", s: "half" },
+];
 
 const BM_CSS = `
 .bm { position: relative; overflow: hidden; background: #fff; color: var(--ink);
@@ -101,4 +123,28 @@ const BM_CSS = `
   .bm__row { transform: none; }
   .bm__dot { animation: none; }
 }
+.bd { background: #fff; color: var(--ink); padding: clamp(56px, 8vw, 120px) var(--gutter) clamp(72px, 9vw, 140px); border-top: 3px solid var(--ink); }
+.bd__title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(56px, 9vw, 140px); line-height: 0.9; text-transform: uppercase; }
+.bd__lede { margin: 10px 0 clamp(28px, 4vw, 48px); font-family: var(--font-body); font-size: clamp(15px, 1.3vw, 18px); color: rgba(31,41,55,0.7); }
+.bd__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); }
+@media (max-width: 900px) { .bd__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .bd__grid { grid-template-columns: 1fr; } }
+.bd__tile { position: relative; overflow: hidden; min-height: 260px; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px;
+  border: 2px solid var(--ink); background: #FFFDF7; box-shadow: 6px 6px 0 var(--ink); transition: transform 0.25s, box-shadow 0.25s; }
+.bd__tile:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); }
+.bd__tile b { position: relative; font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 3.2vw, 48px); line-height: 1; text-transform: uppercase; }
+.bd__tile > span:not(.bd__shape) { position: relative; font-family: var(--font-body); font-size: 15px; line-height: 1.5; color: rgba(31,41,55,0.75); }
+.bd__shape { position: absolute; right: -14%; top: -14%; width: 62%; aspect-ratio: 1; background: var(--c); transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.bd__shape--circle { border-radius: 50%; }
+.bd__shape--triangle { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.bd__shape--half { border-radius: 999px 999px 0 0; aspect-ratio: 2 / 1; top: 0; }
+.bd__tile:hover .bd__shape { transform: rotate(90deg) scale(1.12); }
+@supports (animation-timeline: view()) {
+  .bd__tile { animation: bd-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+  .bd__tile:nth-child(2) { animation-range: entry 8% cover 40%; }
+  .bd__tile:nth-child(3) { animation-range: entry 16% cover 45%; }
+  .bd__tile:nth-child(4) { animation-range: entry 24% cover 50%; }
+  @keyframes bd-rise { from { opacity: 0; translate: 0 80px; rotate: -3deg; } }
+}
+@media (prefers-reduced-motion: reduce) { .bd__tile { animation: none !important; } }
 `;

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BauhausScrollOrnament from "@/components/BauhausScrollOrnament";
 import SiteNav from "@/components/SiteNav";
 import NewsFeed from "@/components/NewsFeed";
 
@@ -12,6 +13,7 @@ export default function NewsPage() {
     <main style={{ background: "#0b0b0b", minHeight: "100vh" }}>
       <SiteNav current="News" />
       <NewsFeed />
+      <BauhausScrollOrnament hideOnMobile />
     </main>
   );
 }

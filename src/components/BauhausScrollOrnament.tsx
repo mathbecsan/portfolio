@@ -1,152 +1,104 @@
 "use client";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef } from "react";
 
-export default function BauhausScrollOrnament() {
-  const [scrollY, setScrollY] = useState(0);
-  const [visible, setVisible] = useState(false);
-  const rafRef = useRef<number | null>(null);
-  const targetRef = useRef(0);
+/* ── Bauhaus scroll ornament ────────────────────────────────────────────
+ * Shapes pinned to the left and right edges that drift, breathe, orbit and
+ * morph with scroll. Some ride down the page as you scroll down; others rise
+ * from the bottom and wrap around, so long pages always have shapes moving.
+ * Scrolling back up plays everything in reverse.
+ *
+ * Used on the homepage, /experience, /projects, /blog, /news and /contact.
+ *   showAfter    → px of scroll before the shapes fade in
+ *   hideOnMobile → hide below 640px (inner pages, where the edges hold text)
+ * Styles are written straight to the elements each frame (no React re-render). */
+
+export default function BauhausScrollOrnament({ showAfter = 200, hideOnMobile = false }: { showAfter?: number; hideOnMobile?: boolean }) {
+  const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => { targetRef.current = window.scrollY; };
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const el = root.current;
+    if (!el) return;
+    const q = (k: string) => el.querySelector<HTMLElement>(`[data-k="${k}"]`)!;
+    const n = {
+      redCircle: q("redCircle"), yellowSat: q("yellowSat"), blueQuarter: q("blueQuarter"),
+      blueBlob: q("blueBlob"), yellowDot: q("yellowDot"), redSat: q("redSat"), ring: q("ring"),
+      riseSquare: q("riseSquare"), riseTri: q("riseTri"), fallHalf: q("fallHalf"), riseBars: q("riseBars"),
+    };
+    let reduce = false;
+    try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch {}
 
-    const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+    let s = window.scrollY, raf = 0;
+    const mod = (a: number, b: number) => ((a % b) + b) % b;
     const tick = () => {
-      setScrollY(prev => {
-        const next = lerp(prev, targetRef.current, 0.07);
-        return Math.abs(next - targetRef.current) < 0.5 ? targetRef.current : next;
-      });
-      setVisible(targetRef.current > 200);
-      rafRef.current = requestAnimationFrame(tick);
-    };
-    rafRef.current = requestAnimationFrame(tick);
+      const target = window.scrollY;
+      s = reduce ? target : s + (target - s) * 0.07;
+      if (Math.abs(target - s) < 0.5) s = target;
+      const vh = window.innerHeight;
 
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
-  }, []);
+      el.dataset.on = target >= showAfter ? "1" : "0";
 
-  const s = scrollY;
-  // Scroll-driven "breathing" pulse — shapes gently grow/shrink as you move through sections
-  const pulse = 1 + Math.sin(s / 220) * 0.18;
-  // Orbit angle — drives satellite shapes that swing around their anchors as you scroll
-  const orbit = s * 0.012;
-  const orbitX = Math.cos(orbit) * 26;
-  const orbitY = Math.sin(orbit) * 26;
-  // Morph factor 0..1, oscillates so shapes shift between circle/diamond
-  const morph = (Math.sin(s / 260) + 1) / 2;
+      const pulse = reduce ? 1 : 1 + Math.sin(s / 220) * 0.18;
+      const orbit = s * 0.012;
+      const ox = Math.cos(orbit) * 26, oy = Math.sin(orbit) * 26;
+      const morph = (Math.sin(s / 260) + 1) / 2;
+
+      // Left: big red circle drifts down, spins and breathes; yellow satellite orbits it.
+      n.redCircle.style.transform = `translateY(${s * 0.06}px) rotate(${s * 0.12}deg) scale(${pulse})`;
+      n.redCircle.style.borderRadius = `${50 - morph * 35}%`;
+      n.yellowSat.style.transform = `translate(${ox}px, ${s * 0.06 + oy}px)`;
+      // Left: blue quarter circle, slow drift, corner radius breathes.
+      n.blueQuarter.style.transform = `translateY(${s * 0.02}px) rotate(${-s * 0.05}deg)`;
+      n.blueQuarter.style.borderRadius = `0 ${50 + Math.sin(s / 180) * 50}% 0 0`;
+      // Right: blue blob breathes against the red circle; yellow dot morphs circle ↔ diamond.
+      n.blueBlob.style.transform = `translateY(${s * 0.05}px) scale(${2 - pulse}) rotate(${s * 0.08}deg)`;
+      n.yellowDot.style.transform = `translateY(${s * 0.03}px) scale(${pulse}) rotate(${morph * 45}deg)`;
+      n.yellowDot.style.borderRadius = `${50 - morph * 50}%`;
+      // Right: ring spins with scroll; red satellite orbits it.
+      n.ring.style.transform = `translateY(${s * 0.08}px) rotate(${s * 0.4}deg)`;
+      n.redSat.style.transform = `translate(${-ox}px, ${s * 0.08 + oy}px)`;
+
+      // Wrapping travellers: rise from the bottom (or fall from the top) and loop.
+      const span = vh + 220;
+      n.riseSquare.style.transform = `translateY(${vh - mod(s * 0.32, span)}px) rotate(${s * 0.22}deg)`;
+      n.riseTri.style.transform = `translateY(${vh - mod(s * 0.24 + vh * 0.55, span)}px) rotate(${-s * 0.15}deg)`;
+      n.fallHalf.style.transform = `translateY(${mod(s * 0.28 + vh * 0.35, span) - 200}px) rotate(${s * 0.18}deg)`;
+      n.riseBars.style.transform = `translateY(${vh - mod(s * 0.2 + vh * 0.15, span)}px) scaleY(${0.7 + morph * 0.6})`;
+
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [showAfter]);
 
   return (
-    <>
-      {/* ── LEFT SIDE ORNAMENTS ──────────────────────────────── */}
-      <div style={{
-        position: "fixed", left: 0, top: 0, width: "clamp(60px, 8vw, 110px)",
-        height: "100vh", pointerEvents: "none", zIndex: 35,
-        opacity: visible ? 1 : 0, transition: "opacity 0.8s ease",
-        overflow: "hidden",
-      }}>
-        {/* Large red circle — drifts down, breathes, and spins as you scroll */}
-        <div style={{
-          position: "absolute",
-          left: "-30%",
-          top: `calc(15% + ${s * 0.06}px)`,
-          width: "clamp(80px, 10vw, 140px)",
-          height: "clamp(80px, 10vw, 140px)",
-          borderRadius: `${50 - morph * 35}%`,
-          background: "#E7000B",
-          opacity: 0.82,
-          transform: `rotate(${s * 0.12}deg) scale(${pulse})`,
-          transition: "transform 0.3s ease-out, border-radius 0.4s ease-out",
-        }} />
-
-        {/* Yellow satellite — orbits around the red circle as you scroll */}
-        <div style={{
-          position: "absolute",
-          left: `calc(-30% + clamp(40px,5vw,70px) + ${orbitX}px)`,
-          top: `calc(15% + ${s * 0.06}px + clamp(40px,5vw,70px) + ${orbitY}px)`,
-          width: "clamp(18px, 2.4vw, 32px)",
-          height: "clamp(18px, 2.4vw, 32px)",
-          borderRadius: "50%",
-          background: "#F0B100",
-          opacity: 0.85,
-        }} />
-
-        {/* Blue quarter-circle — slow drift, morphs corner radius with scroll */}
-        <div style={{
-          position: "absolute",
-          left: "-40%",
-          top: `calc(68% + ${s * 0.02}px)`,
-          width: "clamp(90px, 12vw, 160px)",
-          height: "clamp(90px, 12vw, 160px)",
-          borderRadius: `0 ${50 + Math.sin(s / 180) * 50}% 0 0`,
-          background: "#155DFC",
-          opacity: 0.65,
-          transform: `rotate(${-s * 0.05}deg)`,
-          transition: "border-radius 0.4s ease-out, transform 0.3s ease-out",
-        }} />
+    <div ref={root} className={`bso${hideOnMobile ? " bso--hm" : ""}`} data-on="0" aria-hidden="true">
+      <style>{BSO_CSS}</style>
+      <div className="bso__side bso__side--l">
+        <i data-k="redCircle" className="bso__s" style={{ left: "-30%", top: "15%", width: "clamp(80px, 10vw, 140px)", aspectRatio: "1", background: "#E7000B", opacity: 0.82 }} />
+        <i data-k="yellowSat" className="bso__s" style={{ left: "calc(-30% + clamp(40px,5vw,70px))", top: "calc(15% + clamp(40px,5vw,70px))", width: "clamp(18px, 2.4vw, 32px)", aspectRatio: "1", borderRadius: "50%", background: "#F0B100", opacity: 0.85 }} />
+        <i data-k="blueQuarter" className="bso__s" style={{ left: "-40%", top: "68%", width: "clamp(90px, 12vw, 160px)", aspectRatio: "1", background: "#155DFC", opacity: 0.65 }} />
+        <i data-k="riseSquare" className="bso__s" style={{ left: "18%", top: 0, width: "clamp(22px, 2.6vw, 36px)", aspectRatio: "1", border: "3px solid #E7000B", opacity: 0.6 }} />
+        <i data-k="fallHalf" className="bso__s" style={{ left: "-12%", top: 0, width: "clamp(50px, 6vw, 84px)", aspectRatio: "2 / 1", borderRadius: "999px 999px 0 0", background: "#F0B100", opacity: 0.7 }} />
       </div>
-
-      {/* ── RIGHT SIDE ORNAMENTS ─────────────────────────────── */}
-      <div style={{
-        position: "fixed", right: 0, top: 0, width: "clamp(60px, 8vw, 110px)",
-        height: "100vh", pointerEvents: "none", zIndex: 35,
-        opacity: visible ? 1 : 0, transition: "opacity 0.8s ease",
-        overflow: "hidden",
-      }}>
-        {/* Blue morphing blob — drifts down, breathes opposite the left circle */}
-        <div className="b-morph" style={{
-          position: "absolute",
-          right: "-20%",
-          top: `calc(10% + ${s * 0.05}px)`,
-          width: "clamp(70px, 9vw, 120px)",
-          height: "clamp(70px, 9vw, 120px)",
-          background: "#155DFC",
-          opacity: 0.78,
-          transform: `scale(${2 - pulse}) rotate(${s * 0.08}deg)`,
-          transition: "transform 0.3s ease-out",
-        }} />
-
-        {/* Yellow circle — bobs + drifts + morphs between circle and diamond as you scroll */}
-        <div className="b-bob" style={{
-          position: "absolute",
-          right: "-15%",
-          top: `calc(62% + ${s * 0.03}px)`,
-          width: "clamp(60px, 8vw, 110px)",
-          height: "clamp(60px, 8vw, 110px)",
-          borderRadius: `${50 - morph * 50}%`,
-          background: "#F0B100",
-          opacity: 0.72,
-          transform: `scale(${pulse}) rotate(${morph * 45}deg)`,
-          transition: "transform 0.3s ease-out, border-radius 0.4s ease-out",
-        }} />
-
-        {/* Red satellite — orbits the spinning ring as you scroll */}
-        <div style={{
-          position: "absolute",
-          right: `calc(8% + ${-orbitX}px)`,
-          top: `calc(22% + ${s * 0.08}px + ${orbitY}px)`,
-          width: "clamp(14px, 1.8vw, 24px)",
-          height: "clamp(14px, 1.8vw, 24px)",
-          borderRadius: "50%",
-          background: "#E7000B",
-          opacity: 0.8,
-        }} />
-
-        {/* Spinning ring — speed tied to scroll velocity */}
-        <div className="b-spin" style={{
-          position: "absolute",
-          right: "8%",
-          top: `calc(22% + ${s * 0.08}px)`,
-          width: "clamp(28px, 3.5vw, 48px)",
-          height: "clamp(28px, 3.5vw, 48px)",
-          borderRadius: "50%",
-          border: "3px solid #155DFC",
-          opacity: 0.55,
-          transform: `rotate(${s * 0.4}deg)`,
-        }} />
+      <div className="bso__side bso__side--r">
+        <i data-k="blueBlob" className="bso__s b-morph" style={{ right: "-20%", top: "10%", width: "clamp(70px, 9vw, 120px)", aspectRatio: "1", background: "#155DFC", opacity: 0.78 }} />
+        <i data-k="yellowDot" className="bso__s" style={{ right: "-15%", top: "62%", width: "clamp(60px, 8vw, 110px)", aspectRatio: "1", background: "#F0B100", opacity: 0.72 }} />
+        <i data-k="redSat" className="bso__s" style={{ right: "8%", top: "22%", width: "clamp(14px, 1.8vw, 24px)", aspectRatio: "1", borderRadius: "50%", background: "#E7000B", opacity: 0.8 }} />
+        <i data-k="ring" className="bso__s" style={{ right: "8%", top: "22%", width: "clamp(28px, 3.5vw, 48px)", aspectRatio: "1", borderRadius: "50%", border: "3px solid #155DFC", opacity: 0.55 }} />
+        <i data-k="riseTri" className="bso__s" style={{ right: "22%", top: 0, width: "clamp(30px, 3.6vw, 52px)", aspectRatio: "1", background: "#E7000B", clipPath: "polygon(50% 0, 100% 100%, 0 100%)", opacity: 0.75 }} />
+        <i data-k="riseBars" className="bso__s bso__bars" style={{ right: "-6%", top: 0, width: "clamp(36px, 4.4vw, 60px)", height: "clamp(40px, 5vw, 70px)", opacity: 0.6 }} />
       </div>
-    </>
+    </div>
   );
 }
+
+const BSO_CSS = `
+.bso { position: fixed; inset: 0; pointer-events: none; z-index: 35; opacity: 0; transition: opacity 0.8s ease; }
+.bso[data-on="1"] { opacity: 1; }
+.bso__side { position: absolute; top: 0; height: 100vh; width: clamp(60px, 8vw, 110px); overflow: hidden; }
+.bso__side--l { left: 0; }
+.bso__side--r { right: 0; }
+.bso__s { position: absolute; display: block; will-change: transform; }
+.bso__bars { background: linear-gradient(90deg, #155DFC 0 26%, transparent 26% 37%, #F0B100 37% 63%, transparent 63% 74%, #155DFC 74%); transform-origin: bottom; }
+@media (max-width: 639px) { .bso--hm { display: none; } }
+`;
