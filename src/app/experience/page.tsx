@@ -1,8 +1,9 @@
 "use client";
-import { useState, type MouseEvent } from "react";
+import { useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import BauhausScrollOrnament from "@/components/BauhausScrollOrnament";
 import SiteNav from "@/components/SiteNav";
 import { SOCIALS, TOPICS } from "@/components/EighthScreen";
+import { useReveal } from "@/components/useReveal";
 
 
 // Topics and social links are shared with the homepage contact section and /contact.
@@ -23,6 +24,8 @@ export default function ExperiencePage() {
   const [email,   setEmail]   = useState("");
   const [message, setMessage] = useState("");
   const [sent,    setSent]    = useState(false);
+  const root = useRef<HTMLElement>(null);
+  useReveal(root);
 
   const send = (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,6 +43,8 @@ export default function ExperiencePage() {
 
   return (
     <main
+      ref={root}
+      className="xp"
       style={{
         background: "#FFF3DE",
         minHeight: "100vh",
@@ -59,7 +64,7 @@ export default function ExperiencePage() {
         onMouseEnter={e => { (e.currentTarget as HTMLElement).style.filter = "brightness(1.08) saturate(1.15)"; (e.currentTarget as HTMLElement).style.transform = "scaleY(1.04)"; }}
         onMouseLeave={e => { (e.currentTarget as HTMLElement).style.filter = ""; (e.currentTarget as HTMLElement).style.transform = ""; }}
       >
-        <img loading="lazy" decoding="async" src="/experience-screen1/group-4.svg" alt="" style={{ width: "100%", height: "120px", objectFit: "cover", objectPosition: "top", display: "block" }} />
+        <img decoding="async" src="/experience-screen1/group-4.svg" alt="" className="xp-strip-in" style={{ width: "100%", height: "120px", objectFit: "cover", objectPosition: "top", display: "block" }} />
       </div>
 
       {/* ── Center Content ── */}
@@ -84,6 +89,7 @@ export default function ExperiencePage() {
           <img loading="lazy" decoding="async"
             src="/experience-screen1/download-resume.svg"
             alt="Download My Resume"
+            data-rv="pop"
             style={{ width: "100%", height: "auto", display: "block" }}
           />
         </button>
@@ -99,21 +105,19 @@ export default function ExperiencePage() {
             <img loading="lazy" decoding="async"
               src="/experience-screen1/hire-me.svg"
               alt="Hire Me!"
+              data-rv="up" data-rv-d="2"
               style={{ width: "100%", height: "auto", display: "block" }}
             />
           </a>
-          <img loading="lazy" decoding="async"
-            src="/experience-screen1/arrow-circle.svg"
-            alt=""
-            style={{ width: 80, height: 80, display: "block", cursor: "pointer", transition: "transform 0.25s ease, filter 0.25s ease" }}
-            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = "rotate(-20deg) scale(1.15)"; (e.currentTarget as HTMLElement).style.filter = "drop-shadow(0 4px 12px rgba(31,41,55,0.25))"; }}
-            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = ""; (e.currentTarget as HTMLElement).style.filter = ""; }}
-          />
+          <span data-rv="pop" data-rv-d="4" style={{ display: "block", lineHeight: 0 }}>
+            <img loading="lazy" decoding="async" src="/experience-screen1/arrow-circle.svg" alt="" className="xp-arrow" />
+          </span>
         </div>
       </div>
 
       {/* ── Bottom Bauhaus Strip ── */}
       <div
+        className="rv-drift"
         style={{
           width: "100%",
           overflow: "hidden",
@@ -147,12 +151,13 @@ export default function ExperiencePage() {
         <img loading="lazy" decoding="async"
           src="/experience-interim/work-experience-timeline.svg"
           alt="Work Experience Timeline"
+          data-rv="draw"
           style={{ width: "78%", height: "auto", display: "block" }}
         />
       </div>
 
       {/* ── Screen 2: Top Bauhaus Strips ── */}
-      <div style={{ width: "100%", overflow: "hidden", lineHeight: 0 }}>
+      <div className="rv-drift rv-drift--rev" style={{ width: "100%", overflow: "hidden", lineHeight: 0 }}>
         <img loading="lazy" decoding="async"
           src="/experience-screen2/group-4.svg"
           alt=""
@@ -165,18 +170,19 @@ export default function ExperiencePage() {
         <img loading="lazy" decoding="async"
           src="/experience-screen2/timeline-4e99a868.svg"
           alt="Work Experience Timeline"
+          data-rv="draw"
           style={{ width: "135%", minWidth: 1100, height: "auto", display: "block", marginLeft: "3%" }}
         />
       </div>
 
       {/* ── Interim 4–5: Media Releases ── */}
-      <div style={{ width: "100%", overflow: "hidden", lineHeight: 0 }}>
+      <div className="rv-drift" style={{ width: "100%", overflow: "hidden", lineHeight: 0 }}>
         <img loading="lazy" decoding="async" src="/experience-interim45/group.svg" alt="" style={{ width: "100%", height: "auto", display: "block" }} />
       </div>
       <div style={{ width: "100%", background: "#FFF3DE", padding: "clamp(32px, 5vw, 60px) 0", display: "flex", justifyContent: "flex-start" }}>
-        <img loading="lazy" decoding="async" src="/experience-interim45/media-releases.svg" alt="Media Releases" style={{ width: "55%", height: "auto", display: "block" }} />
+        <img loading="lazy" decoding="async" src="/experience-interim45/media-releases.svg" alt="Media Releases" data-rv="left" style={{ width: "55%", height: "auto", display: "block" }} />
       </div>
-      <div style={{ width: "100%", overflow: "hidden", lineHeight: 0, transform: "scaleY(-1)" }}>
+      <div className="rv-drift rv-drift--rev" style={{ width: "100%", overflow: "hidden", lineHeight: 0, transform: "scaleY(-1)" }}>
         <img loading="lazy" decoding="async" src="/experience-interim45/group-1.svg" alt="" style={{ width: "100%", height: "auto", display: "block" }} />
       </div>
 
@@ -192,25 +198,54 @@ export default function ExperiencePage() {
           pointer-events: none;
         }
         .video-card:hover .vc-overlay { background: rgba(0,0,0,0.18); }
+        /* fluid motion: lift with a Bauhaus offset shadow in the card's colour, Watch chip slides in */
+        .video-card { transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), box-shadow 0.35s cubic-bezier(0.22,1,0.36,1); }
+        .video-card:hover, .video-card:focus-visible { transform: translate(-4px, -4px); box-shadow: 8px 8px 0 var(--accent); }
+        .video-card:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--accent); transition-duration: 0.1s; }
+        .video-card img { transition: transform 0.6s cubic-bezier(0.22,1,0.36,1); }
+        .video-card:hover img { transform: scale(1.06); }
+        .vc-play { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px 7px 10px; border-radius: 999px;
+          background: var(--accent); color: #fff; font: 800 12px var(--font-body); letter-spacing: 0.14em; text-transform: uppercase;
+          opacity: 0; transform: translateY(12px); transition: opacity 0.3s, transform 0.4s cubic-bezier(0.34,1.56,0.64,1); pointer-events: none; }
+        .vc-play svg { width: 14px; height: 14px; }
+        .video-card:hover .vc-play, .video-card:focus-visible .vc-play { opacity: 1; transform: none; }
+        .video-card:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+        .xp-strip-in { animation: xp-strip 1.1s cubic-bezier(0.22,1,0.36,1) 0.1s backwards; }
+        @keyframes xp-strip { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+        .xp-arrow { width: 80px; height: 80px; display: block; cursor: pointer; animation: xp-bob 3.2s ease-in-out infinite; transition: filter 0.25s; }
+        .xp-arrow:hover { animation: xp-spin 0.7s cubic-bezier(0.34,1.56,0.64,1); filter: drop-shadow(0 4px 12px rgba(31,41,55,0.25)); }
+        @keyframes xp-bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(-8deg); } }
+        @keyframes xp-spin { from { transform: rotate(0) scale(1); } 60% { transform: rotate(-320deg) scale(1.15); } to { transform: rotate(-360deg) scale(1.1); } }
+        .xp-quarter { transform-origin: top left; animation: xp-grow 1.2s cubic-bezier(0.22,1,0.36,1) backwards; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+        .xp-eye { animation: xp-eye 6s ease-in-out infinite; }
+        @keyframes xp-grow { from { transform: scale(0); } }
+        @keyframes xp-eye { 0%, 100% { transform: translate(-50%, -50%) rotate(0); } 50% { transform: translate(-46%, -54%) rotate(18deg); } }
+        @media (prefers-reduced-motion: reduce) {
+          .video-card, .video-card img, .vc-play { transition: none; }
+          .xp-strip-in, .xp-arrow, .xp-arrow:hover, .xp-quarter, .xp-eye { animation: none; }
+        }
       `}</style>
 
       <div style={{ width: "100%", background: "#FFF3DE", padding: "clamp(40px, 5vw, 72px) clamp(24px, 6vw, 80px) clamp(48px, 6vw, 80px)" }}>
 
         {/* Header */}
         <div style={{ marginBottom: "clamp(24px, 3vw, 40px)" }}>
-          <img loading="lazy" decoding="async" src="/experience-screen5/header.svg" alt="Video Interviews & Presentations"
+          <img loading="lazy" decoding="async" src="/experience-screen5/header.svg" alt="Video Interviews & Presentations" data-rv="left"
             style={{ width: "clamp(320px, 70%, 780px)", height: "auto", display: "block" }} />
         </div>
 
         {/* 3×2 grid of video cards */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "clamp(12px, 2vw, 24px)" }}>
-          {VIDEO_CARDS.map((card) => (
+          {VIDEO_CARDS.map((card, i) => (
             <a key={card.url} href={card.url} target="_blank" rel="noopener noreferrer"
               className="video-card"
-              style={{ display: "block", textDecoration: "none" }}
+              data-rv="up" data-rv-d={String((i % 3) + Math.floor(i / 3))}
+              style={{ display: "block", textDecoration: "none", "--accent": card.accent } as CSSProperties}
             >
               <img loading="lazy" decoding="async" src={card.src} alt={card.label} />
               <div className="vc-overlay" />
+              <span className="vc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>Watch</span>
             </a>
           ))}
         </div>
@@ -218,13 +253,13 @@ export default function ExperiencePage() {
       </div>
 
       {/* ── Interim 5–6: Press Features ── */}
-      <div style={{ width: "100%", overflow: "hidden", lineHeight: 0 }}>
+      <div className="rv-drift" style={{ width: "100%", overflow: "hidden", lineHeight: 0 }}>
         <img loading="lazy" decoding="async" src="/experience-interim56/group.svg" alt="" style={{ width: "100%", height: "auto", display: "block" }} />
       </div>
       <div style={{ width: "100%", background: "#FFF3DE", padding: "clamp(32px, 5vw, 60px) 0", display: "flex", justifyContent: "flex-end" }}>
-        <img loading="lazy" decoding="async" src="/experience-interim56/press-features.svg" alt="Press Features" style={{ width: "55%", height: "auto", display: "block" }} />
+        <img loading="lazy" decoding="async" src="/experience-interim56/press-features.svg" alt="Press Features" data-rv="right" style={{ width: "55%", height: "auto", display: "block" }} />
       </div>
-      <div style={{ width: "100%", overflow: "hidden", lineHeight: 0, transform: "scaleY(-1)" }}>
+      <div className="rv-drift rv-drift--rev" style={{ width: "100%", overflow: "hidden", lineHeight: 0, transform: "scaleY(-1)" }}>
         <img loading="lazy" decoding="async" src="/experience-interim56/group-1.svg" alt="" style={{ width: "100%", height: "auto", display: "block" }} />
       </div>
 
@@ -256,37 +291,37 @@ export default function ExperiencePage() {
 
           {/* Left — Website Featurings */}
           <div>
-            <img loading="lazy" decoding="async" src="/experience-screen6/websitefeaturings.svg" alt="Website Featurings" className="press-header" style={{ width: "100%", height: "auto", display: "block", marginBottom: 24 }} />
+            <img loading="lazy" decoding="async" src="/experience-screen6/websitefeaturings.svg" alt="Website Featurings" className="press-header" data-rv="wipe" style={{ width: "100%", height: "auto", display: "block", marginBottom: 24 }} />
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-              <a href="https://abundant-intelligences.net/news/redefining-digital-inclusion-from-peru-to-the-world-virtual-talk-with-mathias-becerra-sanchez/" target="_blank" rel="noopener noreferrer" className="press-card"><img loading="lazy" decoding="async" src="/experience-screen6/abundantintelligences.svg" alt="Redefining Digital Inclusion" /></a>
-              <a href="https://undergradresearch.stanford.edu/people/mathias-becerra-sanchez" target="_blank" rel="noopener noreferrer" className="press-card"><img loading="lazy" decoding="async" src="/experience-screen6/vpuefellowundergraduateresearch.svg" alt="Undergraduate Research Profile" /></a>
-              <a href="https://silicon.stanford.edu/2025-silicon-unicode-interns/" target="_blank" rel="noopener noreferrer" className="press-card"><img loading="lazy" decoding="async" src="/experience-screen6/siliconunicode.svg" alt="Silicon Unicode Interns 2025" /></a>
-              <a href="https://www.ampglobalyouth.org/global-youth-visionaries/" target="_blank" rel="noopener noreferrer" className="press-card"><img loading="lazy" decoding="async" src="/experience-screen6/globalyouthvisionares.svg" alt="Global Youth Visionaries" /></a>
+              <a href="https://abundant-intelligences.net/news/redefining-digital-inclusion-from-peru-to-the-world-virtual-talk-with-mathias-becerra-sanchez/" target="_blank" rel="noopener noreferrer" className="press-card" data-rv="up" data-rv-d="1"><img loading="lazy" decoding="async" src="/experience-screen6/abundantintelligences.svg" alt="Redefining Digital Inclusion" /></a>
+              <a href="https://undergradresearch.stanford.edu/people/mathias-becerra-sanchez" target="_blank" rel="noopener noreferrer" className="press-card" data-rv="up" data-rv-d="2"><img loading="lazy" decoding="async" src="/experience-screen6/vpuefellowundergraduateresearch.svg" alt="Undergraduate Research Profile" /></a>
+              <a href="https://silicon.stanford.edu/2025-silicon-unicode-interns/" target="_blank" rel="noopener noreferrer" className="press-card" data-rv="up" data-rv-d="3"><img loading="lazy" decoding="async" src="/experience-screen6/siliconunicode.svg" alt="Silicon Unicode Interns 2025" /></a>
+              <a href="https://www.ampglobalyouth.org/global-youth-visionaries/" target="_blank" rel="noopener noreferrer" className="press-card" data-rv="up" data-rv-d="0"><img loading="lazy" decoding="async" src="/experience-screen6/globalyouthvisionares.svg" alt="Global Youth Visionaries" /></a>
             </div>
           </div>
 
           {/* Right — Social Media Featurings */}
           <div>
-            <img loading="lazy" decoding="async" src="/experience-screen6/SocialMediaFeaturing.svg" alt="Social Media Featurings" className="press-header" style={{ width: "100%", height: "auto", display: "block", marginBottom: 24 }} />
+            <img loading="lazy" decoding="async" src="/experience-screen6/SocialMediaFeaturing.svg" alt="Social Media Featurings" className="press-header" data-rv="wipe" style={{ width: "100%", height: "auto", display: "block", marginBottom: 24 }} />
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
               {/* Instagram header + LinkedIn header */}
-              <img loading="lazy" decoding="async" src="/experience-screen6/Instagram.svg" alt="Instagram" style={{ width: "100%", height: "auto", display: "block" }} />
-              <img loading="lazy" decoding="async" src="/experience-screen6/Linkedin.svg" alt="LinkedIn" style={{ width: "100%", height: "auto", display: "block" }} />
+              <img loading="lazy" decoding="async" src="/experience-screen6/Instagram.svg" alt="Instagram" data-rv="pop" style={{ width: "100%", height: "auto", display: "block" }} />
+              <img loading="lazy" decoding="async" src="/experience-screen6/Linkedin.svg" alt="LinkedIn" data-rv="pop" data-rv-d="1" style={{ width: "100%", height: "auto", display: "block" }} />
               {/* Instagram posts */}
-              <a href="https://www.instagram.com/p/DQuISp-EREc/" target="_blank" rel="noopener noreferrer" className="press-card"><img loading="lazy" decoding="async" src="/experience-screen6/scienceclubsinternational.svg" alt="Science Clubs International" /></a>
-              <a href="https://www.linkedin.com/posts/tsmullaney_new-white-paper-over-6000-of-the-activity-7432847139535241216-dw5x" target="_blank" rel="noopener noreferrer" className="press-card"><img loading="lazy" decoding="async" src="/experience-screen6/HAIpaper.svg" alt="HAI Paper Acknowledgment" /></a>
-              <a href="https://www.instagram.com/p/DXq0wv6G6nv/" target="_blank" rel="noopener noreferrer" className="press-card"><img loading="lazy" decoding="async" src="/experience-screen6/stanfordperuVSO.svg" alt="Stanford Peru VSO" /></a>
-              <a href="https://www.linkedin.com/feed/update/urn:li:activity:7439346856062693376/" target="_blank" rel="noopener noreferrer" className="press-card"><img loading="lazy" decoding="async" src="/experience-screen6/africacenterfellows.svg" alt="Africa Center Fellows" /></a>
-              <a href="https://www.instagram.com/abundantintelligences/" target="_blank" rel="noopener noreferrer" className="press-card"><img loading="lazy" decoding="async" src="/experience-screen6/abundanttechnologies.svg" alt="Abundant Technologies" /></a>
-              <a href="https://www.linkedin.com/feed/update/urn:li:activity:7439375355313844225/" target="_blank" rel="noopener noreferrer" className="press-card"><img loading="lazy" decoding="async" src="/experience-screen6/Mwirelabs.svg" alt="MWIRE Labs" /></a>
+              <a href="https://www.instagram.com/p/DQuISp-EREc/" target="_blank" rel="noopener noreferrer" className="press-card" data-rv="up" data-rv-d="1"><img loading="lazy" decoding="async" src="/experience-screen6/scienceclubsinternational.svg" alt="Science Clubs International" /></a>
+              <a href="https://www.linkedin.com/posts/tsmullaney_new-white-paper-over-6000-of-the-activity-7432847139535241216-dw5x" target="_blank" rel="noopener noreferrer" className="press-card" data-rv="up" data-rv-d="2"><img loading="lazy" decoding="async" src="/experience-screen6/HAIpaper.svg" alt="HAI Paper Acknowledgment" /></a>
+              <a href="https://www.instagram.com/p/DXq0wv6G6nv/" target="_blank" rel="noopener noreferrer" className="press-card" data-rv="up" data-rv-d="3"><img loading="lazy" decoding="async" src="/experience-screen6/stanfordperuVSO.svg" alt="Stanford Peru VSO" /></a>
+              <a href="https://www.linkedin.com/feed/update/urn:li:activity:7439346856062693376/" target="_blank" rel="noopener noreferrer" className="press-card" data-rv="up" data-rv-d="0"><img loading="lazy" decoding="async" src="/experience-screen6/africacenterfellows.svg" alt="Africa Center Fellows" /></a>
+              <a href="https://www.instagram.com/abundantintelligences/" target="_blank" rel="noopener noreferrer" className="press-card" data-rv="up" data-rv-d="1"><img loading="lazy" decoding="async" src="/experience-screen6/abundanttechnologies.svg" alt="Abundant Technologies" /></a>
+              <a href="https://www.linkedin.com/feed/update/urn:li:activity:7439375355313844225/" target="_blank" rel="noopener noreferrer" className="press-card" data-rv="up" data-rv-d="2"><img loading="lazy" decoding="async" src="/experience-screen6/Mwirelabs.svg" alt="MWIRE Labs" /></a>
             </div>
           </div>
 
         </div>
 
         {/* Articles & Publications */}
-        <img loading="lazy" decoding="async" src="/experience-screen6/articlesandpublications.svg" alt="Articles & Publications" className="press-header" style={{ width: "100%", height: "auto", display: "block", marginBottom: 24 }} />
-        <a href="https://drclas.harvard.edu/revista" target="_blank" rel="noopener noreferrer" className="press-card" style={{ maxWidth: 700 }}>
+        <img loading="lazy" decoding="async" src="/experience-screen6/articlesandpublications.svg" alt="Articles & Publications" className="press-header" data-rv="wipe" style={{ width: "100%", height: "auto", display: "block", marginBottom: 24 }} />
+        <a href="https://drclas.harvard.edu/revista" target="_blank" rel="noopener noreferrer" className="press-card" data-rv="up" data-rv-d="3" style={{ maxWidth: 700 }}>
           <img loading="lazy" decoding="async" src="/experience-screen6/harvardarticle.svg" alt="Harvard DRCLAS Revista" />
         </a>
 
@@ -294,7 +329,7 @@ export default function ExperiencePage() {
 
       {/* ── Screen 8: Contact (same as home) ── */}
       <div style={{ background: "#F5E6C0", textAlign: "center", padding: "clamp(32px,5vw,64px) 20px", lineHeight: 1 }}>
-        <a href="mailto:mathbecsan@gmail.com" style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontSize: "clamp(28px,6vw,88px)", fontWeight: 700, color: "#364153", textDecoration: "none", letterSpacing: "-.02em", transition: "color .2s" }}
+        <a href="mailto:mathbecsan@gmail.com" data-rv="up" style={{ display: "inline-block", fontFamily: "Georgia, 'Times New Roman', serif", fontSize: "clamp(28px,6vw,88px)", fontWeight: 700, color: "#364153", textDecoration: "none", letterSpacing: "-.02em", transition: "color .2s" }}
           onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = "#E7000B"; }}
           onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "#364153"; }}>
           mathbecsan@gmail.com
@@ -304,11 +339,11 @@ export default function ExperiencePage() {
       <div style={{ height: "clamp(90px, 12vw, 155px)", backgroundImage: "url('/bauhaus-pattern.svg')", backgroundSize: "cover", backgroundPosition: "center top" }} />
 
       <div style={{ background: "#FFE4B4", position: "relative", overflow: "hidden" }}>
-        <div style={{ position: "absolute", top: 0, left: 0, width: "clamp(100px,16vw,240px)", height: "clamp(100px,16vw,240px)", background: "#E7000B", borderRadius: "0 0 100% 0", zIndex: 0 }} />
+        <div className="xp-quarter" style={{ position: "absolute", top: 0, left: 0, width: "clamp(100px,16vw,240px)", height: "clamp(100px,16vw,240px)", background: "#E7000B", borderRadius: "0 0 100% 0", zIndex: 0 }} />
         <div style={{ position: "absolute", top: 0, right: 0, zIndex: 0, display: "flex", alignItems: "stretch" }}>
           <div style={{ width: "clamp(60px,8vw,120px)", background: "#E7000B" }} />
           <div style={{ width: "clamp(120px,18vw,280px)", background: "#155DFC", position: "relative", paddingBottom: "clamp(120px,18vw,280px)" }}>
-            <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)", width: "62%", height: "62%", borderRadius: "50%", background: "#F0B100", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div className="xp-eye" style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)", width: "62%", height: "62%", borderRadius: "50%", background: "#F0B100", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <div style={{ width: "38%", height: "38%", borderRadius: "50%", background: "#0d0d0d" }} />
             </div>
           </div>
@@ -317,10 +352,10 @@ export default function ExperiencePage() {
 
         <div style={{ position: "relative", zIndex: 1, maxWidth: 1100, margin: "0 auto", padding: "clamp(56px,8vw,100px) clamp(28px,6vw,80px) clamp(48px,7vw,80px)" }}>
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: "clamp(24px,4vw,56px)", marginBottom: "clamp(24px,4vw,40px)" }}>
-            <h2 style={{ fontFamily: "monospace", fontWeight: 900, fontSize: "clamp(56px,10vw,130px)", color: "#0d0d0d", margin: 0, lineHeight: .88, letterSpacing: "-.02em", flexShrink: 0 }}>
+            <h2 data-rv="left" style={{ fontFamily: "monospace", fontWeight: 900, fontSize: "clamp(56px,10vw,130px)", color: "#0d0d0d", margin: 0, lineHeight: .88, letterSpacing: "-.02em", flexShrink: 0 }}>
               LET&apos;S<br /><span style={{ color: "#E7000B" }}>TALK</span>
             </h2>
-            <p style={{ fontFamily: "Georgia, serif", fontSize: "clamp(16px,1.8vw,24px)", color: "#364153", lineHeight: 1.6, margin: "clamp(8px,1vw,16px) 0 0", maxWidth: 380, flex: "1 1 220px" }}>
+            <p data-rv="up" data-rv-d="2" style={{ fontFamily: "Georgia, serif", fontSize: "clamp(16px,1.8vw,24px)", color: "#364153", lineHeight: 1.6, margin: "clamp(8px,1vw,16px) 0 0", maxWidth: 380, flex: "1 1 220px" }}>
               Have a project in mind or just want to say hello?<br />I&apos;d love to hear from you.
             </p>
           </div>
