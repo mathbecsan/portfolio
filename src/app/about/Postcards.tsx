@@ -7,28 +7,30 @@ import s from "./about.module.css";
  * full size (arrow keys step through, Esc closes). */
 
 type Group = "community" | "peru" | "us" | "work";
-type Card = { src: string; w: number; h: number; caption: string; group: Group };
+type Card = { src: string; w: number; h: number; caption: string; group: Group; place?: string; year?: number };
 
+/* place and year: years come from the original files' dates; places only where
+ * the photo makes them certain. Add the missing ones here as they're confirmed. */
 const P = (f: string) => `/about/postcards/${f}.webp`;
 const CARDS: Card[] = [
-  { src: P("community-market"), w: 1600, h: 1200, caption: "Community visit at a local market", group: "community" },
-  { src: P("totora-sunset"),    w: 1100, h: 820,  caption: "Caballitos de totora at sunset, Huanchaco", group: "peru" },
+  { src: P("community-market"), w: 1600, h: 1200, caption: "Community visit at a local market", group: "community", year: 2025 },
+  { src: P("totora-sunset"),    w: 1100, h: 820,  caption: "Caballitos de totora at sunset", group: "peru", place: "Huanchaco, Peru" },
   { src: P("artisan-shop"),     w: 1200, h: 1600, caption: "Visiting an artisan's workshop", group: "community" },
-  { src: P("lighthouse"),       w: 1200, h: 1600, caption: "Point Bonita Lighthouse, California", group: "us" },
-  { src: P("colonial-street"),  w: 840,  h: 560,  caption: "Cusco, where I spent much of my childhood", group: "peru" },
-  { src: P("bauhaus-duo"),      w: 1381, h: 768,  caption: "Bauhaus × Duo: a colour-block sticker set I designed", group: "work" },
-  { src: P("hillside-street"),  w: 1200, h: 1600, caption: "Steep streets above Cusco", group: "peru" },
+  { src: P("lighthouse"),       w: 1200, h: 1600, caption: "Point Bonita Lighthouse", group: "us", place: "Marin Headlands, California", year: 2025 },
+  { src: P("colonial-street"),  w: 840,  h: 560,  caption: "Where I spent much of my childhood", group: "peru", place: "Cusco, Peru" },
+  { src: P("bauhaus-duo"),      w: 1381, h: 768,  caption: "Bauhaus × Duo: a colour-block sticker set", group: "work", year: 2026 },
+  { src: P("hillside-street"),  w: 1200, h: 1600, caption: "Steep streets above the city", group: "peru", place: "Cusco, Peru" },
   { src: P("friends"),          w: 900,  h: 1600, caption: "Catching up with a friend", group: "community" },
-  { src: P("downtown"),         w: 1200, h: 1600, caption: "Downtown, US", group: "us" },
-  { src: P("hand-monument"),    w: 1600, h: 1200, caption: "Red and white, Peru", group: "peru" },
+  { src: P("downtown"),         w: 1200, h: 1600, caption: "Downtown walk", group: "us", year: 2025 },
+  { src: P("hand-monument"),    w: 1600, h: 1200, caption: "Red and white", group: "peru", place: "Peru" },
   { src: P("crafts-table"),     w: 1200, h: 1600, caption: "Handmade crafts at a local market", group: "community" },
-  { src: P("marina"),           w: 1200, h: 1600, caption: "Masts at the marina", group: "us" },
-  { src: P("night-street"),     w: 1200, h: 1600, caption: "Cobblestones after the rain", group: "peru" },
+  { src: P("marina"),           w: 1200, h: 1600, caption: "Masts at the marina", group: "us", place: "California", year: 2025 },
+  { src: P("night-street"),     w: 1200, h: 1600, caption: "Cobblestones after the rain", group: "peru", year: 2025 },
   { src: P("lake-sunset"),      w: 1200, h: 1600, caption: "Sunset on the water", group: "us" },
   { src: P("forest"),           w: 1200, h: 1600, caption: "Into the green", group: "peru" },
-  { src: P("breakfast"),        w: 1600, h: 1200, caption: "Arepa breakfast, Latin America on a plate", group: "peru" },
-  { src: P("campus-park"),      w: 1200, h: 1600, caption: "City park, US", group: "us" },
-  { src: P("dog"),              w: 1200, h: 1600, caption: "Not everything is work", group: "community" },
+  { src: P("breakfast"),        w: 1600, h: 1200, caption: "Arepa breakfast, Latin America on a plate", group: "peru", year: 2025 },
+  { src: P("campus-park"),      w: 1200, h: 1600, caption: "City park", group: "us" },
+  { src: P("dog"),              w: 1200, h: 1600, caption: "Not everything is work", group: "community", year: 2025 },
 ];
 
 const TABS: { key: "all" | Group; label: string; color: string }[] = [
@@ -90,9 +92,20 @@ export default function Postcards() {
       <ul className={s.pcGrid} key={tab}>
         {shown.map((c, i) => (
           <li key={c.src} style={{ "--i": i, "--tint": TINT[c.group], "--r": `${((i * 37) % 7) - 3}deg` } as React.CSSProperties}>
-            <button type="button" className={s.pcCard} onClick={() => setOpen(i)} aria-label={`Open photo: ${c.caption}`}>
-              <img src={c.src} alt="" width={c.w} height={c.h} loading="lazy" decoding="async" />
-              <span className={s.pcCap}>{c.caption}</span>
+            <button type="button" className={s.pcCard} onClick={() => setOpen(i)} aria-label={`Open photo: ${[c.caption, c.place, c.year].filter(Boolean).join(", ")}`}>
+              <span className={s.pcPhoto}>
+                <img src={c.src} alt="" width={c.w} height={c.h} loading="lazy" decoding="async" />
+                {c.year && <span className={s.pcStamp} aria-hidden="true"><b>{c.year}</b></span>}
+              </span>
+              <span className={s.pcMeta}>
+                <span className={s.pcCap}>{c.caption}</span>
+                {c.place && (
+                  <span className={s.pcPlace}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" fill="currentColor" /></svg>
+                    {c.place}
+                  </span>
+                )}
+              </span>
             </button>
           </li>
         ))}
@@ -113,7 +126,7 @@ export default function Postcards() {
           <figure key={card.src}>
             <img src={card.src} alt={card.caption} width={card.w} height={card.h} />
             <figcaption>
-              <span>{card.caption}</span>
+              <span>{card.caption}{(card.place || card.year) && <em className={s.lbWhere}>{[card.place, card.year].filter(Boolean).join(" · ")}</em>}</span>
               <span className={s.lbNum}>{(open ?? 0) + 1} / {shown.length}</span>
             </figcaption>
           </figure>
