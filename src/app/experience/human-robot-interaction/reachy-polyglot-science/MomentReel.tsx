@@ -68,8 +68,8 @@ export default function MomentReel({ moments, label = "moments" }: { moments: Mo
         <div className="reel__stage">
           <video key={m.id} ref={video} src={m.src} poster={m.poster} controls playsInline preload="metadata"
             onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)} aria-label={m.title} />
-          <p className="reel__blurb">{m.blurb}</p>
-          <ol className="reel__script" aria-label="Transcript">
+          <p key={`b-${m.id}`} className="reel__blurb">{m.blurb}</p>
+          <ol key={`s-${m.id}`} className="reel__script" aria-label="Transcript">
             {m.lines.map((l, i) => (
               <li key={i} className={`is-${l.who}${i === active ? " is-on" : ""}`}>
                 <button type="button" onClick={() => seek(l.t)}>
@@ -106,7 +106,12 @@ const REEL_CSS = `
   .reel__list img { width: 96px; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 1px solid var(--ink); }
   .reel__list small { display: block; font-family: var(--font-geist-mono), monospace; font-size: 11px; color: rgba(31,41,55,0.6); margin-bottom: 3px; }
   .reel__list b { font-family: var(--font-body); font-size: 15px; line-height: 1.3; }
-  .reel__stage video { width: 100%; aspect-ratio: 16 / 9; display: block; background: #000; border: 2px solid var(--ink); }
+  .reel__stage video { width: 100%; aspect-ratio: 16 / 9; display: block; background: #000; border: 2px solid var(--ink); animation: reel-in 0.55s cubic-bezier(0.22,1,0.36,1) both; }
+  .reel__blurb, .reel__script { animation: reel-up 0.5s cubic-bezier(0.22,1,0.36,1) 0.08s both; }
+  @keyframes reel-in { from { opacity: 0; transform: scale(0.985); filter: brightness(0.6); } to { opacity: 1; transform: none; filter: none; } }
+  @keyframes reel-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .reel__list button { transition: transform 0.2s, box-shadow 0.25s, background 0.2s !important; }
+  @media (prefers-reduced-motion: reduce) { .reel__stage video, .reel__blurb, .reel__script { animation: none; } }
   .reel__blurb { font-family: var(--font-body); font-size: 15px; line-height: 1.6; margin: 12px 0 14px; color: rgba(31,41,55,0.8); }
   .reel__script { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .reel__script button { width: 100%; display: grid; grid-template-columns: 92px 1fr auto; gap: 12px; text-align: left; padding: 10px 12px; cursor: pointer;

@@ -393,7 +393,7 @@ export default function ConnectionCaseStudy() {
               to a second robot. That work is in the next case study, ending with what we explored and what we&apos;ll build next.
             </p>
             <Link href="/experience/human-robot-interaction/reachy-polyglot-science#explorations" className="cs-btn cs-btn--solid" transitionTypes={["nav-forward"]}>
-              Continue: Reachy × Polyglot Science →
+              Continue: Human-Centered Robotics →
             </Link>
           </div>
         </div>
@@ -409,7 +409,7 @@ export default function ConnectionCaseStudy() {
           </div>
           <div className="cs-next">
             <Link href="/experience/human-robot-interaction" className="cs-btn" transitionTypes={["nav-back"]}>← Human-Robot Interaction</Link>
-            <Link href="/experience/human-robot-interaction/reachy-polyglot-science" className="cs-btn cs-btn--solid" transitionTypes={["nav-forward"]}>Next: Reachy × Polyglot Science →</Link>
+            <Link href="/experience/human-robot-interaction/reachy-polyglot-science" className="cs-btn cs-btn--solid" transitionTypes={["nav-forward"]}>Next: Human-Centered Robotics →</Link>
           </div>
         </div>
       </section>

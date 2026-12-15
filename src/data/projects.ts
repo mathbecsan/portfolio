@@ -64,15 +64,15 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "reachy-polyglot-science",
-    title: "Reachy × Polyglot Science",
+    title: "Human-Centered Robotics: Immersive Language and STEM Learning in Extreme Environments with Interactive Embodied AI",
     href: "/experience/human-robot-interaction/reachy-polyglot-science",
     categories: ["human-robot-interaction", "community-education"],
     meta: "2026 · Embodied AI · Multilingual STEM",
     summary: "Conversations, experiments and reactions from our first Reachy Mini user sessions, on the way to co-teaching science workshops in rural schools in Junín, Peru.",
     blurb: "Teaching science in every language with a Reachy Mini robot. Conversations, experiments and reactions from our first user sessions, on the way to rural schools in Junín, Peru.",
     accent: "#FBBF24",
-    image: "/case-studies/reachy-polyglot/hero-conversation-poster-a90c1206.jpg",
-    video: "/case-studies/reachy-polyglot/hero-conversation-28a95774.mp4",
+    image: "/case-studies/reachy-polyglot/room-hands-poster.jpg",
+    video: "/case-studies/reachy-polyglot/room-hands.mp4",
   },
   {
     slug: "gita",
