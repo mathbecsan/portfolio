@@ -410,7 +410,7 @@ const BODY: BodyTag[] = [
     say: "¡Claro que sí!", who: "Reachy · after “Hablemos español”, Dec 1" },
   { tag: "thinking", gesture: "thinking", d: "A small head bob while a web search runs. Participants read it as Reachy thinking.", c: "#9CA3AF",
     say: "I'll find the best introductory robotics courses at Stanford for you.", who: "Reachy · before a web search, Dec 1" },
-  { tag: "heartbeat", gesture: "heartbeat", d: "In Heartsong, antennas twitch with the visitor's pulse; the BPM sets how lively Reachy sways. Drag the pulse to try it.", c: "#F472B6",
+  { tag: "heartbeat", gesture: "heartbeat", d: "Antennas twitch with the visitor's pulse; the BPM sets how lively Reachy sways. Drag the pulse to try it.", c: "#F472B6",
     say: "Wow, your heart just sped up to 74 beats a minute as you described that.", who: "Reachy · midpoint review" },
   { tag: "sleep", gesture: "sleep", d: "“Ve a dormir, Reachy.” It says goodnight, droops and waits for the next person.", c: "var(--bauhaus-blue)",
     say: "Ve a dormir, Reachy.", who: "What we say to end a session" },
@@ -427,7 +427,7 @@ const LEARNINGS = [
 
 const ROADMAP = [
   { when: "Ongoing", t: "Online workshops", d: "Polyglot Science coffee chats, mentorship and science sessions in Spanish, Quechua, Aymara, English, French and German." },
-  { when: "Oct–Nov 2026", t: "Programming Reachy", d: "Heartsong: a heartbeat-woken Reachy Mini that talks in 30 languages, with expressive voice and matching gestures." },
+  { when: "Oct–Nov 2026", t: "Programming Reachy", d: "A heartbeat-woken Reachy Mini that talks in 30 languages, with expressive voice and matching gestures." },
   { when: "Dec 1, 2026", t: "First user sessions", d: "Spoken learning in Spanish and English at Stanford, plus open-ended explorations: role play, math, music, heartbeat and two robots talking." },
   { when: "Dec 2026", t: "Curriculum in embodied AI", d: "Three workshop modules with Invivo Lab: languages, math as step-by-step instructions, and predicting robot motion." },
   { when: "Late Dec 2026", t: "Junín, Peru", d: "Reachy travels to rural schools in Junín for in-person workshops." },
@@ -494,7 +494,7 @@ export default function HumanCenteredRoboticsCaseStudy() {
             <div key={x.u} className="rp-fact rp-rv" style={{ "--i": i } as CSSProperties}><b>{x.n}</b><strong>{x.u}</strong><span>{x.d}</span></div>
           ))}
           <div className="rp-detail rp-rv" style={{ "--i": 0 } as CSSProperties}><small>Role</small><p>Co-founder of Polyglot Science; robot programming, study design, facilitation &amp; curriculum</p></div>
-          <div className="rp-detail rp-rv" style={{ "--i": 1 } as CSSProperties}><small>Partners</small><p>Invivo Lab (workshop funding) · Stanford · CS334 collaborator Victoria Virgen (Heartsong)</p></div>
+          <div className="rp-detail rp-rv" style={{ "--i": 1 } as CSSProperties}><small>Partners</small><p>Invivo Lab (workshop funding)</p></div>
           <div className="rp-detail rp-rv" style={{ "--i": 2 } as CSSProperties}><small>Timeline</small><p>Fall 2026 → Junín workshops, late December 2026</p></div>
           <div className="rp-detail rp-rv" style={{ "--i": 3 } as CSSProperties}><small>Tools</small><p>Reachy Mini SDK, ElevenLabs Agents, heart-rate sensor, Whisper, Google Forms</p></div>
         </div>
@@ -548,8 +548,8 @@ export default function HumanCenteredRoboticsCaseStudy() {
       {/* ── 02 The system ─────────────────────────────────────────────── */}
       <Section id="system" n={2} label="The system" title="Listen, think, move" tone="cream">
         <p className="cs-p">
-          To make Reachy a workshop partner, I programmed it as a multilingual conversational companion (<em>Reachy
-          Heartsong</em>, built for CS334 with Victoria Virgen). It listens, answers and acts out its replies with its body.
+          To make Reachy a workshop partner, I programmed it as a multilingual conversational companion. It listens,
+          answers and acts out its replies with its body.
         </p>
         <ol className="rp-trio">
           {[
@@ -747,7 +747,7 @@ export default function HumanCenteredRoboticsCaseStudy() {
         <div className="cs-sec__inner">
           <div className="cs-credits">
             <div><h3>Project</h3><p>{NAME}: {SUBTITLE}. Honors thesis with Polyglot Science, co-founded by Mathias Becerra</p></div>
-            <div><h3>With</h3><p>Invivo Lab (funding)<br />Victoria Virgen (Heartsong, CS334)<br />All our Dec 1 participants</p></div>
+            <div><h3>With</h3><p>Invivo Lab (funding)<br />All our Dec 1 participants</p></div>
             <div><h3>Music in the teaser</h3><p>“Notanico Merengue”, Kevin MacLeod (incompetech.com), CC BY 4.0</p></div>
           </div>
           <div className="cs-next">
