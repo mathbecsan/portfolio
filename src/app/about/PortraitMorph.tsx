@@ -2,20 +2,22 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import s from "./about.module.css";
 
-/* One portrait, six art styles. Every few seconds the next style is revealed
- * through a Bauhaus shape (circle → triangle → square → bar…). Hovering or
- * focusing pauses it, clicking advances, the dots jump. With reduced motion
- * there is no autoplay and styles simply cross-fade on click. */
+/* One portrait, six art styles. Every few seconds the next style washes in through
+ * a feathered reveal (a circle opening from the face, a diagonal sweep, a rise from
+ * below) while it settles from a slight zoom; the active dot fills as a timer.
+ * Hovering or focusing pauses it, clicking advances, the dots jump. With reduced
+ * motion there is no autoplay and styles simply cross-fade on click. */
 
 const STYLES = [
-  { key: "photo",     label: "Photo",          src: "/about/portrait-photo.webp" },
-  { key: "poster",    label: "Bauhaus poster", src: "/about/portrait-poster.webp" },
-  { key: "halftone",  label: "Halftone",       src: "/about/portrait-halftone.webp" },
-  { key: "pixel",     label: "8-bit",          src: "/about/portrait-pixel.webp" },
-  { key: "cyanotype", label: "Cyanotype",      src: "/about/portrait-cyanotype.webp" },
-  { key: "charcoal",  label: "Charcoal",       src: "/about/portrait-sketch.webp" },
+  { key: "photo",      label: "Photo",         src: "/about/portrait-photo.webp" },
+  { key: "watercolor", label: "Watercolor",    src: "/about/portrait-watercolor.webp" },
+  { key: "bauhaus",    label: "Bauhaus",       src: "/about/portrait-bauhaus.webp" },
+  { key: "pixel",      label: "8-bit",         src: "/about/portrait-pixel.webp" },
+  { key: "pencil",     label: "Pencil sketch", src: "/about/portrait-pencil.webp" },
+  { key: "halftone",   label: "Pop halftone",  src: "/about/portrait-halftone.webp" },
 ];
-const SHAPES = ["circle", "triangle", "square", "bar"] as const;
+const SHAPES = ["circle", "sweep", "rise"] as const;
+const DWELL_FIRST = 3200, DWELL = 2600;
 const RM = "(prefers-reduced-motion: reduce)";
 const subscribeRM = (cb: () => void) => {
   const mq = window.matchMedia(RM);
@@ -49,11 +51,11 @@ export default function PortraitMorph() {
 
   useEffect(() => {
     if (reduce || paused || !visible) return;
-    const t = window.setTimeout(next, cur === 0 ? 3200 : 2400);
+    const t = window.setTimeout(next, cur === 0 ? DWELL_FIRST : DWELL);
     return () => window.clearTimeout(t);
   }, [cur, paused, visible, reduce, next]);
 
-  const shape = reduce ? "fade" : SHAPES[step % SHAPES.length];
+  const shape = reduce ? "fade" : step === 0 ? "still" : SHAPES[(step - 1) % SHAPES.length];
   const style = STYLES[cur];
 
   return (
@@ -61,7 +63,8 @@ export default function PortraitMorph() {
       ref={root}
       className={s.pm}
       data-shape={shape}
-      style={{ "--sw": SWATCH[step % SWATCH.length] } as React.CSSProperties}
+      data-run={!reduce && !paused && visible ? "" : undefined}
+      style={{ "--sw": SWATCH[step % SWATCH.length], "--dwell": `${cur === 0 ? DWELL_FIRST : DWELL}ms` } as React.CSSProperties}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -80,8 +83,6 @@ export default function PortraitMorph() {
             fetchPriority={i === 0 ? "high" : "low"}
           />
         ))}
-        {/* A coloured shape that flashes in ahead of each reveal. */}
-        {!reduce && step > 0 && <span key={step} className={s.pmFlash} aria-hidden="true" />}
       </button>
       <div className={s.pmBar}>
         <span key={style.key} className={s.pmLabel} aria-live="polite">
@@ -95,7 +96,9 @@ export default function PortraitMorph() {
               aria-label={st.label}
               aria-pressed={i === cur}
               onClick={() => go(i)}
-            />
+            >
+              {i === cur && <i key={`${step}-${paused}-${visible}`} aria-hidden="true" />}
+            </button>
           ))}
         </div>
       </div>
