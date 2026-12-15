@@ -1,5 +1,12 @@
 "use client";
 
+import Link from "next/link";
+import type { CSSProperties, ReactNode } from "react";
+
+function Ext({ href, children }: { href: string; children: ReactNode }) {
+  return <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
+}
+
 export default function ThirdScreen() {
   return (
     <section style={{ overflow: "hidden", background: "#F5E6C0" }}>
@@ -264,6 +271,48 @@ export default function ThirdScreen() {
           </div>
         </div>
       </div>
+      {/* Professional profile — sits under the photo row */}
+      <div className="ts-bio">
+        <p className="ts-bio__title">What I do</p>
+        <div className="ts-bio__grid">
+          <p style={{ "--bar": "#E63329" } as CSSProperties}>
+            I design and build human-centered AI with, and for, multilingual and Indigenous communities. I move
+            from interviews and co-design sessions with learners and teachers, to UX research, to deployed
+            prototypes: embodied robots, VR experiences and AI apps for language and STEM learning.
+          </p>
+          <p style={{ "--bar": "#2952A3" } as CSSProperties}>
+            Recent work includes <Link href="/experience/human-robot-interaction/reachy-polyglot-science">a Reachy
+            Mini robot</Link> that co-teaches science for rural schools in Junín, Peru;{" "}
+            <Link href="/experience/human-robot-interaction/reachoreo">Reachoreo</Link>, a VR dance game for people
+            with mobility disabilities and older adults; and <Link href="/experience/app-development/speakio">Speak.io</Link>,
+            an AI language app that won Best Generative Research in Stanford&apos;s CS377U and a Learning Futures
+            grant. I&apos;ve spoken on Quechua transcreation at the{" "}
+            <Ext href="https://www.unicode.org/events/utw/2025/speakers/mathias-becerra-sanchez/">Unicode Technology
+            Workshop</Ext> and co-authored work on{" "}
+            <Ext href="https://scholar.google.com/citations?user=bP9qBVUAAAAJ&hl=en">Quechua activism online</Ext>.
+          </p>
+          <p style={{ "--bar": "#F5C500" } as CSSProperties}>
+            I founded <Link href="/about">Polyglot Science</Link>, a youth-led nonprofit for multilingual STEM
+            education, and serve as an ad hoc member of{" "}
+            <Ext href="https://unesdoc.unesco.org/ark:/48223/pf0000389644">UNESCO&apos;s IDIL Global Task
+            Force</Ext>. At Stanford I&apos;ve worked with <Ext href="https://vhil.stanford.edu/">VHIL</Ext>,{" "}
+            <Ext href="https://hai.stanford.edu/">HAI</Ext>, the <Ext href="https://ed.stanford.edu/">GSE</Ext> and
+            the <Ext href="https://hci.stanford.edu/">HCI Group</Ext>, and before that with{" "}
+            <Ext href="https://thequechua.org/">The Quechua Alliance</Ext> and{" "}
+            <Ext href="https://www.scienceclubsint.org/">Science Clubs International</Ext>.
+          </p>
+        </div>
+      </div>
+      <style>{`
+        .ts-bio { max-width: 1100px; margin: 0 auto; padding: clamp(8px, 1.5vw, 20px) clamp(20px, 3vw, 40px) clamp(36px, 5vw, 64px); }
+        .ts-bio__title { font-family: var(--font-bebas), sans-serif; font-size: clamp(20px, 2.6vw, 32px); letter-spacing: 0.04em; text-transform: uppercase; color: #0d0d0d; margin: 0 0 clamp(12px, 1.6vw, 20px); }
+        .ts-bio__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 36px); }
+        .ts-bio__grid p { margin: 0; padding-top: 14px; border-top: 4px solid var(--bar); font-family: var(--font-geist-sans), sans-serif; font-size: clamp(14.5px, 1.15vw, 16.5px); line-height: 1.65; color: #364153; }
+        .ts-bio a { color: #0d0d0d; font-weight: 600; text-decoration: none; background: linear-gradient(#F5C500, #F5C500) 0 100% / 100% 2px no-repeat; transition: background-size .3s ease; }
+        .ts-bio a:hover, .ts-bio a:focus-visible { background-size: 100% 100%; }
+        @media (max-width: 860px) { .ts-bio__grid { grid-template-columns: 1fr; } }
+        @media (prefers-reduced-motion: reduce) { .ts-bio a { transition: none; } }
+      `}</style>
       {/* Bottom Bauhaus strip */}
       <div
         style={{

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
 import { data } from "../brain-data";
 import ThirdScreen from "./ThirdScreen";
+import FactTicker from "./FactTicker";
 import FeaturedProjects from "./FeaturedProjects";
 import SeventhScreen from "./SeventhScreen";
 import ScrollReveal from "./ScrollReveal";
@@ -584,85 +585,8 @@ export default function HomeScreen({ visible }: { visible: boolean }) {
         );
       })}
 
-      {/* ══════════════════════════════════════════════
-          TICKER — Quick facts marquee
-      ══════════════════════════════════════════════ */}
-      <div
-        style={{
-          background: "#111",
-          overflow: "hidden",
-          borderTop: "3px solid #E63329",
-          borderBottom: "3px solid #E63329",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            whiteSpace: "nowrap",
-            animation: "ticker 28s linear infinite",
-            willChange: "transform",
-          }}
-        >
-          {[...Array(2)].map((_, rep) => (
-            <div
-              key={rep}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 0,
-                flexShrink: 0,
-              }}
-            >
-              {[
-                {
-                  text: "Rising Senior @ Stanford University 🌲",
-                  color: "#E63329",
-                },
-                { text: "Symbolic Systems · HCI / HAI", color: "#F5C500" },
-                { text: "UX/UI Engineer and Product Designer", color: "#2952A3" },
-                { text: "From Lambayeque, Peru 🇵🇪", color: "#E63329" },
-                { text: "AI Enthusiast & Builder", color: "#F5C500" },
-                { text: "10+ Products Shipped", color: "#2952A3" },
-                { text: "Open for 2026 Opportunities ✦", color: "#E63329" },
-                { text: "Human-Centered Design", color: "#F5C500" },
-                { text: "Always Seeking Impact", color: "#2952A3" },
-              ].map((item, i) => (
-                <span
-                  key={i}
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 0,
-                  }}
-                >
-                  <span
-                    style={{
-                      fontFamily: "var(--font-geist-sans), sans-serif",
-                      fontWeight: 700,
-                      fontSize: "clamp(11px, 1.1vw, 14px)",
-                      letterSpacing: "0.08em",
-                      color: item.color,
-                      padding: "clamp(9px,1.2vw,14px) clamp(16px,2.5vw,32px)",
-                      textTransform: "uppercase",
-                    }}
-                  >
-                    {item.text}
-                  </span>
-                  <span
-                    style={{
-                      color: "rgba(255,255,255,0.15)",
-                      fontSize: 18,
-                      padding: "0 4px",
-                    }}
-                  >
-                    •
-                  </span>
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
+      {/* TICKER — tilted quick-facts band */}
+      <FactTicker />
 
       {/* ══════════════════════════════════════════════
           SECTION 2 — Profile card (scroll reveal)
