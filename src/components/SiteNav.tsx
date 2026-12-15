@@ -11,6 +11,7 @@ import NavGlyph from "./NavGlyph";
 
 export const SITE_LINKS = [
   { label: "Experience",         href: "/experience", cta: true },
+  { label: "About",              href: "/about" },
   { label: "Projects",           href: "/projects" },
   { label: "Playground",         href: "/playground" },
   { label: "Blog",               href: "/blog" },
