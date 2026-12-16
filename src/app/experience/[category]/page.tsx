@@ -2,7 +2,7 @@ import CategoryPageClient from "./CategoryPageClient";
 
 const CATEGORY_KEYS = [
   "music-production", "data-visualization", "digital-fabrication", "photography",
-  "immersive-technologies", "visual-arts-crafting", "uxui", "personal-artifacts", "physical-digital-animation",
+  "immersive-technologies", "visual-arts-crafting", "uxui", "physical-digital-animation",
   "game-development", "app-development", "web-development",
   "physical-computing-hardware", "ai-governance-research", "community-education",
 ];
