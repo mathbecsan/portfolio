@@ -219,6 +219,37 @@ export const STORIES: Record<string, Story> = {
       { type: "image", src: "/studio/stories/nightfall-shield-7b6c78d7.webp", w: 1200, h: 822, alt: "Sketch of the camouflage shield mechanic" },
     ],
   },
+  print: {
+    title: "PERU · Risograph poster",
+    text: "My final personal poster: the Andes in flat color, separated into four risograph inks (cornflower, fluorescent pink, yellow and black). See every plate on the Personal Artifacts page.",
+    media: [
+      { type: "image", src: "/artifacts/peru-poster-bcfd47a1.webp", w: 1111, h: 1652, alt: "PERU poster: a pink peak, orange and yellow mountains, green hills and a purple road running toward them" },
+    ],
+  },
+  controller: {
+    title: "Keep Up, Gita! · Gitandem",
+    text: "Gameplay from the pixel-art maze game I built for Gitandem: walk the hallway at a pace Gita, the following robot, can keep up with, and reach the dock together.",
+    media: [
+      { type: "video", src: "/studio/stories/gitandem-gameplay-b51f8e51.mp4", poster: "/studio/stories/gitandem-gameplay-poster-9c863eb0.webp", w: 1008, h: 672, alt: "Pixel-art maze: a walker leads a small yellow robot through the hallway to the dock" },
+    ],
+  },
+  marionette: {
+    title: "Robotic Elmo",
+    text: "Puppetry meets robotics: a plush Elmo head and feet on a jointed robot frame, with spring-loaded arms.",
+    media: [
+      { type: "image", src: "/studio/stories/elmo-marionette-11463810.webp", w: 900, h: 1200, alt: "An Elmo puppet head on a black jointed robot body with spring-loaded arms, standing on a pedestal behind glass" },
+    ],
+  },
+  "circuit-board": {
+    title: "Working with sensors",
+    text: "At the electronics bench: a microcontroller on a breadboard, jumper wires and the soldering station, then checking the circuit on the bench supply (5.01 V).",
+    media: [
+      { type: "video", src: "/studio/stories/sensors-1-e89e9c63.mp4", poster: "/studio/stories/sensors-1-poster-3a311793.webp", w: 1280, h: 720, alt: "A microcontroller on a breadboard, its red LED blinking" },
+      { type: "video", src: "/studio/stories/sensors-2-90b262d6.mp4", poster: "/studio/stories/sensors-2-poster-a94bcecf.webp", w: 1280, h: 720, alt: "Probe leads on the breadboard, then a bench power supply reading 5.01 volts" },
+      { type: "image", src: "/studio/stories/sensors-bench-1-08b98bc7.webp", w: 1200, h: 900, alt: "Jumper wires, a parts box and a USB cable on a green electronics bench next to a laptop" },
+      { type: "image", src: "/studio/stories/sensors-bench-2-0c305931.webp", w: 1200, h: 900, alt: "A soldering iron, flux paste and a breadboard circuit on the electronics bench" },
+    ],
+  },
   tablet: {
     title: "Kawsay Ripuy · Short film",
     text: "My animated short film, sped up 8×: the whole four-minute story in 30 seconds. The full version, with narration, is on my YouTube channel.",
